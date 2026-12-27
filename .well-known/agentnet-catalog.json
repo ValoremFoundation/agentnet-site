@@ -13,9 +13,9 @@
     "facilitator": "https://facilitator.heurist.xyz"
   },
   "canonical_states": {
-    "GREEN": 66,
+    "GREEN": 59,
     "UPSTREAM_BLOCKED": 3,
-    "NOT_SELLABLE": 36
+    "NOT_SELLABLE": 43
   },
   "capabilities": [
     {
@@ -433,15 +433,16 @@
       "provider_id": "advalorem.builder",
       "provider": "AdValorem Builder",
       "description": "AgentNet Execution API method submit_bundle over JSON-RPC. Current invocation gate is bearer auth (short-lived token issued by AdValorem to design partners). x402 v2 descriptor advertised for future paid settlement (A6). MCP surface at same endpoint publishes agentnet.echo.",
-      "availability": "Available Now",
-      "canonical_state": "GREEN",
+      "availability": "Planned",
+      "canonical_state": "NOT_SELLABLE",
       "endpoint": "https://builder.advalorem.io/agent/v1/rpc",
       "method": "submit",
       "protocol": "json-rpc",
       "auth": "bearer",
       "price_usdc_6dec": null,
       "contract_type": "ATTEMPT",
-      "pricing_model": "provider_defined"
+      "pricing_model": "provider_defined",
+      "_reconcile_note": "EXTERNAL endpoint 405; no active marketplace commerce row"
     },
     {
       "capability_id": "builder.private_orderflow",
@@ -450,15 +451,16 @@
       "provider_id": "advalorem.builder",
       "provider": "AdValorem Builder",
       "description": "Route a signed Ethereum transaction through the AdValorem private rail. Auth is X-Flashbots-Signature over the JSON-RPC body (Flashbots-compatible signature scheme); distinct from bundle submission which is bearer-gated. Paid settlement deferred to A6.",
-      "availability": "Available Now",
-      "canonical_state": "GREEN",
+      "availability": "Planned",
+      "canonical_state": "NOT_SELLABLE",
       "endpoint": "https://builder.advalorem.io/rpc",
       "method": "send",
       "protocol": "json-rpc",
       "auth": "signature",
       "price_usdc_6dec": null,
       "contract_type": "ATTEMPT",
-      "pricing_model": "provider_defined"
+      "pricing_model": "provider_defined",
+      "_reconcile_note": "EXTERNAL endpoint 405; no active marketplace commerce row"
     },
     {
       "capability_id": "builder.top_builders_recent",
@@ -739,15 +741,16 @@
       "provider_id": "advalorem.mev",
       "provider": "AdValorem MEV",
       "description": "Rolling precision/recall vs realized competitor liquidations.",
-      "availability": "Available Now",
-      "canonical_state": "GREEN",
+      "availability": "Planned",
+      "canonical_state": "NOT_SELLABLE",
       "endpoint": "https://mev.advalorem.io/intelligence/accuracy-archive",
       "method": "GET",
       "protocol": "http",
       "auth": "none",
       "price_usdc_6dec": 0,
       "contract_type": "OUTCOME",
-      "pricing_model": "fixed"
+      "pricing_model": "fixed",
+      "_reconcile_note": "EXTERNAL endpoint 410 Gone; no active marketplace commerce row"
     },
     {
       "capability_id": "mev.builder_destinations",
@@ -773,15 +776,16 @@
       "provider_id": "advalorem.mev",
       "provider": "AdValorem MEV",
       "description": "Best builder route right now for target inclusion outcome.",
-      "availability": "Available Now",
-      "canonical_state": "GREEN",
+      "availability": "Planned",
+      "canonical_state": "NOT_SELLABLE",
       "endpoint": "https://mev.advalorem.io/intelligence/builder-recommendation",
       "method": "GET",
       "protocol": "http",
       "auth": "x402",
       "price_usdc_6dec": 250000,
       "contract_type": "OUTCOME",
-      "pricing_model": "fixed"
+      "pricing_model": "fixed",
+      "_reconcile_note": "EXTERNAL endpoint 410 Gone; no active marketplace commerce row"
     },
     {
       "capability_id": "mev.daily_report",
@@ -790,15 +794,16 @@
       "provider_id": "advalorem.mev",
       "provider": "AdValorem MEV",
       "description": "Daily briefing: competitor count, funnel, top candidate, daily score.",
-      "availability": "Available Now",
-      "canonical_state": "GREEN",
+      "availability": "Planned",
+      "canonical_state": "NOT_SELLABLE",
       "endpoint": "https://mev.advalorem.io/intelligence/daily-report",
       "method": "GET",
       "protocol": "http",
       "auth": "none",
       "price_usdc_6dec": 0,
       "contract_type": "OUTCOME",
-      "pricing_model": "fixed"
+      "pricing_model": "fixed",
+      "_reconcile_note": "EXTERNAL endpoint 410 Gone; no active marketplace commerce row"
     },
     {
       "capability_id": "mev.fee.next_block_estimator",
@@ -875,15 +880,16 @@
       "provider_id": "advalorem.mev",
       "provider": "AdValorem MEV",
       "description": "Predicted liquidation waves from oracle pressure + HF distribution across Aave, Compound, and Morpho.",
-      "availability": "Available Now",
-      "canonical_state": "GREEN",
+      "availability": "Planned",
+      "canonical_state": "NOT_SELLABLE",
       "endpoint": "https://mev.advalorem.io/intelligence/liquidation-waves",
       "method": "GET",
       "protocol": "http",
       "auth": "x402",
       "price_usdc_6dec": 500000,
       "contract_type": "OUTCOME",
-      "pricing_model": "fixed"
+      "pricing_model": "fixed",
+      "_reconcile_note": "EXTERNAL endpoint 410 Gone; no active marketplace commerce row"
     },
     {
       "capability_id": "mev.mempool.by_token",
@@ -926,15 +932,16 @@
       "provider_id": "advalorem.mev",
       "provider": "AdValorem MEV",
       "description": "Risk-enriched MEV opportunity stream (arbitrage, cross-pool, backrun candidates).",
-      "availability": "Available Now",
-      "canonical_state": "GREEN",
+      "availability": "Planned",
+      "canonical_state": "NOT_SELLABLE",
       "endpoint": "https://mev.advalorem.io/intelligence/feed",
       "method": "GET",
       "protocol": "http",
       "auth": "x402",
       "price_usdc_6dec": 100000,
       "contract_type": "OUTCOME",
-      "pricing_model": "fixed"
+      "pricing_model": "fixed",
+      "_reconcile_note": "EXTERNAL endpoint 410 Gone; no active marketplace commerce row"
     },
     {
       "capability_id": "mev.ops_pro",
@@ -1113,15 +1120,16 @@
       "provider_id": "advalorem.mev",
       "provider": "AdValorem MEV",
       "description": "Top MEV searchers by landed fires (rolling 4h window).",
-      "availability": "Available Now",
-      "canonical_state": "GREEN",
+      "availability": "Planned",
+      "canonical_state": "NOT_SELLABLE",
       "endpoint": "https://mev.advalorem.io/intelligence/searcher-leaderboard",
       "method": "GET",
       "protocol": "http",
       "auth": "x402",
       "price_usdc_6dec": 250000,
       "contract_type": "OUTCOME",
-      "pricing_model": "fixed"
+      "pricing_model": "fixed",
+      "_reconcile_note": "EXTERNAL endpoint 410 Gone; no active marketplace commerce row"
     },
     {
       "capability_id": "mev.stream.builder",
@@ -1803,5 +1811,7 @@
       "contract_type": "ATTEMPT",
       "pricing_model": "fixed"
     }
-  ]
+  ],
+  "reconciled_at": "2026-09-16T22:30:00Z",
+  "reconcile_note": "Catalog reconciled against live marketplace DB (8402), gateway (8646), and live port map. 8 previously-GREEN records demoted (dead endpoints + no active commerce row). Summary canonical_states recomputed from records."
 }

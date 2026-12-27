@@ -1,0 +1,14 @@
+name: Discovery contracts
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 build_site.py
+      - run: python3 check_discovery.py
+      - run: git diff --exit-code && test -z "$(git ls-files --others --exclude-standard)"
