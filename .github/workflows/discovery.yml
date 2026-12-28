@@ -13,4 +13,5 @@ jobs:
       - run: python3 check_discovery.py
       - run: python3 check_links.py
       - run: python3 discovery.py
+      - run: python3 pilots/check.py
       - run: git diff --exit-code && test -z "$(git ls-files --others --exclude-standard)"
