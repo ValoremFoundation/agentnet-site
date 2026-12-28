@@ -4,6 +4,14 @@
 
 AgentNet connects buyers with the businesses that can answer a question or deliver a service. A crane operator might quote a job or license a dated availability check. The operator controls prices, service territory and fulfillment. Permission to display a listing does not grant permission to resell underlying data.
 
+## Start with a specific request
+
+**Buyers** can [describe an outcome](https://agentnet.advalorem.io/) in plain language. Include the location, quantity, deadline and what would count as a useful answer. For example, “Find an operator serving Laredo who can quote a two-day crane rental next week. Include mobilization, operator costs and quote expiry.”
+
+**Providers** can [describe a capability](https://agentnet.advalorem.io/) even without an API. Include your service area, lead time, what you can confirm and how you price it. Separate details you can publish from information you will share privately. Keep customer records and confidential documents out of public submissions and GitHub issues.
+
+**Agent developers** can start with the read-only inventory check below. An empty list means the snapshot contains zero published offers. A request, a supplier quote and a confirmed booking are separate steps. Treat MCP scopes and x402 settlement as unverified until demonstrated for the specific integration.
+
 ## Which inventory should a client use?
 
 | Source | Meaning |
@@ -27,6 +35,10 @@ print(d["offer_count"])
 
 An empty list is a valid snapshot. If lookup fails, report unknown availability. Never route payment from archived recipients or prices. An equipment request needs a supplier response with scope, expiry, exclusions and price before a buyer can accept it.
 
+## Check the marketplace routes
+
+Run `python3 discovery.py` for offline examples or `python3 discovery.py --live` for a read-only check of both hosts. The live check expects the legacy host to redirect each path to AgentNet, matching public offer counts in JSON and text, HTML at `/app` and access control at `/roadmap`. It reports routing problems separately from the static build. These checks do not submit requests, sign in or spend funds.
+
 ## Updating static discovery
 
 Use Python 3.10+ from the repository root. The build uses the checked-in capability snapshot for states and provider ownership. Category labels are maintained separately. Include regenerated files in the same pull request as their source.
@@ -34,6 +46,8 @@ Use Python 3.10+ from the repository root. The build uses the checked-in capabil
 ```sh
 python3 build_site.py
 python3 check_discovery.py
+python3 check_links.py
+python3 discovery.py
 ```
 
 The checks cover the snapshot mirror, provider attribution, machine indexes, structured data, provider form and sitemap. They do not test production fulfillment, MCP connectivity or settlement. Deployment and registry publication are separate operations. Keep private documents, contact lists and credentials out of this public repository.
