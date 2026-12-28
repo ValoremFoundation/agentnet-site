@@ -4,6 +4,20 @@
 
 AgentNet connects buyers with the businesses that can answer a question or deliver a service. A crane operator might quote a job or license a dated availability check. The operator controls prices, service territory and fulfillment. Permission to display a listing does not grant permission to resell underlying data.
 
+## Request a sourcing pilot
+
+[Request a pilot](https://agentnet.advalorem.io/?create=buyer) by including its ID, location, deadline and a short description. [Suppliers can offer a capability here](https://agentnet.advalorem.io/?create=provider).
+
+| Pilot ID | Proposed fee per report | What you receive |
+| --- | ---: | --- |
+| `supplier-shortlist` | $29 | Three local suppliers with dated sources, contact routes and evidence of fit |
+| `rfq-brief` | $9 | One supplier-ready quote request with missing details flagged |
+| `quote-comparison` | $49 | A side-by-side comparison of two or three quotes for one job |
+
+These are requests for review. Confirm the fee and delivery date before work begins. No supplier availability, reservation or payment is implied. Omit sensitive documents from the initial request.
+
+[Machine-readable pilot terms](pilots/offers.json) · [Local MCP setup](pilots/README.md)
+
 ## Start with a specific request
 
 **Buyers** can [describe an outcome](https://agentnet.advalorem.io/) in plain language. Include the location, quantity, deadline and what would count as a useful answer. For example, “Find an operator serving Laredo who can quote a two-day crane rental next week. Include mobilization, operator costs and quote expiry.”

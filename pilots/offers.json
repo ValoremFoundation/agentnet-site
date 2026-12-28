@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "status": "request_only",
+  "buyer_url": "https://agentnet.advalorem.io/?create=buyer",
+  "provider_url": "https://agentnet.advalorem.io/?create=provider",
+  "currency": "USD",
+  "price_basis": "Proposed fee per completed report. Confirm scope, price and timing before work begins.",
+  "x402": {"enabled": false, "accepts": []},
+  "offers": [
+    {
+      "id": "rfq-brief",
+      "title": "Supplier-ready quote request",
+      "usd_cents": 900,
+      "scope": "One item or service at one site. Receive an edited request with deliverables, missing details, quote fields and acceptance criteria.",
+      "acceptance": "Return a sendable request plus a checklist. Flag every unresolved assumption. No supplier outreach included.",
+      "historical_candidates": ["ai.classify", "perplexity.data_extract"]
+    },
+    {
+      "id": "supplier-shortlist",
+      "title": "Local supplier shortlist",
+      "usd_cents": 2900,
+      "scope": "One service in one geographic area. Receive three relevant businesses with public business contact routes, cited sources and a reason each fits.",
+      "acceptance": "Three distinct suppliers with dated evidence of service and coverage. No implied availability, endorsement or reservation.",
+      "historical_candidates": ["search.web", "perplexity.entity_lookup", "perplexity.research_brief"]
+    },
+    {
+      "id": "quote-comparison",
+      "title": "Compare supplier quotes",
+      "usd_cents": 4900,
+      "scope": "Compare two or three authorized quotes for the same job. Receive a table of costs, timing, exclusions and open questions.",
+      "acceptance": "Trace amounts to supplied quotes. Separate confirmed totals from unknown charges. Flag expired terms and missing cost items. No purchase or booking.",
+      "historical_candidates": ["perplexity.data_extract", "perplexity.research_brief"]
+    }
+  ]
+}
