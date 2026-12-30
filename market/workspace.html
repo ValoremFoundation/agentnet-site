@@ -3,8 +3,8 @@
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'; base-uri 'none'">
 
 <title>Your workspace · AgentNet</title><meta name="description" content="Prepare a buyer mission, preview a provider listing or inspect a local demo receipt.">
-<link rel="canonical" href="https://agentic.advalorem.io/market/workspace.html"><link rel="stylesheet" href="market.css"><script defer src="logic.js"></script><script defer src="workspace.js"></script></head>
-<body><header><a class="brand" href="index.html"><i>◈</i> AgentNet</a><nav><a href="index.html#directory">Services</a><a href="workspace.html">Workspace</a><a href="tools.html">Tools</a><a href="playground.html">API &amp; MCP</a><a href="orders.html">Orders</a></nav><a class="action" href="../explore/en/index.html#checkout">Review demo ↗</a></header><main><section><small>Private workspace / Local preview</small><h1>Plan your next order.</h1>
+<meta property="og:title" content="Your workspace · AgentNet"><meta property="og:description" content="Prepare a buyer mission, preview a provider listing or inspect a local demo receipt."><meta property="og:url" content="https://agentic.advalorem.io/market/workspace.html"><link rel="canonical" href="https://agentic.advalorem.io/market/workspace.html"><link rel="stylesheet" href="market.css"><script defer src="logic.js"></script><script defer src="workspace.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html"><i>◈</i> AgentNet</a><nav aria-label="Marketplace"><a href="languages.html">Languages</a><a href="index.html#directory">Services</a><a href="workspace.html">Workspace</a><a href="tools.html">Tools</a><a href="playground.html">API &amp; MCP</a><a href="orders.html">Orders</a></nav><a class="action" href="../explore/en/index.html#checkout">Review demo ↗</a></header><main id="main"><section><small>Private workspace / Local preview</small><h1>Plan your next order.</h1>
 <p>No sign-in, upload or dispatch. Use sample data. History lasts only for this page session. A downloaded draft stays on your device.</p>
 <nav aria-label="Workspace"><a href="#mission">Buyer mission</a><a href="#provider">Provider storefront</a><a href="#history">Order history</a><a href="#connections">Connected agents</a></nav></section>
 <section id="mission" class="grid two"><article><small>01 / Buyer</small><h2>Draft a mission</h2>
@@ -20,6 +20,8 @@
 <article><small>02 / Review</small><h2>Negotiation brief</h2><p>See how far the quote is from your limit. Your internal budget is kept out of the message draft.</p><output id="assessment"></output><pre id="message"></pre><button id="export" hidden>Save message</button>
 <p>Draft only. No authority to contact, negotiate or book. Confirm identity, permission, opt-outs, price and terms before acting.</p><a href="../explore/en/index.html#suppliers">Explore suppliers →</a></article></section>
 <section id="provider" class="grid two"><article><small>Provider / Private draft</small><h2>Build a storefront</h2>
+<label>Start with a service template<select id="template"><option value="">Choose a template</option><option>Inventory verification</option><option>Equipment rental</option><option>Document review</option><option>Local delivery</option><option>Data service</option></select></label>
+<button type="button" id="apply-template">Fill empty fields</button><p id="template-note" role="status">Use only authorized terms. Templates leave price, rights and dates for you to confirm.</p>
 <form id="listing" autocomplete="off"><label>Business name<input name="business" maxlength="80" required></label>
 <label>Service and delivery terms<textarea name="service" maxlength="450" required></textarea></label>
 <label>Territory<input name="area" maxlength="100" required></label>

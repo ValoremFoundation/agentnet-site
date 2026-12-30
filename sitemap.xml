@@ -29,6 +29,12 @@
   <url><loc>https://agentic.advalorem.io/market/procurement_requirements.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://agentic.advalorem.io/market/commercial_report.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://agentic.advalorem.io/market/transaction_facilitation.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/invoice-to-json.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/duplicate-invoices.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/rental-rfq.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/compare-delivered-cost.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/sell-stock-checks.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/agent-invoice-review.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://agentic.advalorem.io/market/network.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://agentic.advalorem.io/market/orders.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://agentic.advalorem.io/market/partners.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>

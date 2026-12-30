@@ -104,6 +104,28 @@ with sync_playwright() as pw:
         assert p.is_disabled('#review') and not p.inner_text('#output')
         p.click('#clear')
         assert p.locator('[hreflang]').count()==21
+        p.fill('#query','supplier_search')
+        assert json.loads(p.inner_text('#example'))['params']['arguments']['offer']=='supplier_search'
+        p.click('#calculate')
+        assert 'USD' in p.inner_text('#comparison')
+        for field in p.locator('#provider input').all():
+            field.fill('Example')
+        p.click('#preview')
+        assert p.is_visible('#download')
+        p.click('#discard')
+        assert not p.inner_text('#listing') and p.is_hidden('#download')
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),lang.name
+    p.goto((root/'workspace.html').as_uri())
+    for i in range(1,6):
+        p.fill('#listing textarea','')
+        p.select_option('#template',index=i)
+        p.click('#apply-template')
+        assert p.input_value('#listing textarea')
+    p.fill('#listing textarea','Preserve this')
+    p.click('#apply-template')
+    assert p.input_value('#listing textarea')=='Preserve this'
+    p.goto((root.parent/'explore/en/index.html').as_uri()+'#batch')
+    assert p.locator('#batch textarea').is_visible()
     assert not failures,failures
     browser.close()
 print('PASS marketplace layouts, inspection, calculators, drafts and receipt rejection')
