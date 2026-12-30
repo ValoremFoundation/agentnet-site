@@ -12,7 +12,7 @@ function refresh(){
   by('rpc').textContent=by('cmd').textContent=by('terms').textContent='';
   if(!row){by('result').textContent='Unknown operation. Choose a listed ID.';return}
   const [key,group,status]=row;
-  method.options[2].disabled=key!=='document_extract';
+  method.options[2].toggleAttribute('disabled',key!=='document_extract');
   if(method.selectedIndex===2&&method.options[2].disabled)method.selectedIndex=0;
   const name=method.value;
   const args=name==='agentnet.discover'?{query:key,limit:5}:{offer:key};

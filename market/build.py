@@ -70,16 +70,6 @@ page('trust','Privacy and service terms','How the local tools handle data, draft
 <article><h3>Recovery</h3><p>Demo receipts cannot be redeemed or refunded. If a separate order is interrupted, retain its order ID and reconcile settlement and delivery through the original provider before retrying. Never share wallet keys or a payment signature with support.</p></article></div>''')
 for slug,title,desc in [('tools','Free planning tools','Check job quantities, timing, negotiation limits and cash flow.'),('workspace','Your workspace','Prepare a buyer mission, preview a provider listing or inspect a local demo receipt.')]:
     page(slug,title,desc,(root/(slug+'.template')).read_text(encoding='utf8'),'<script defer src="logic.js"></script><script defer src="'+slug+'.js"></script>')
-drafts=[line.split('|') for line in (root/'languages.txt').read_text(encoding='utf8').splitlines()]
-if len(drafts)!=14 or len({row[0] for row in drafts})!=14:
-    raise ValueError('Unexpected draft locale set')
-entries=''
-for lang,name,note,cta in drafts:
-    direction='rtl' if lang in ('ar','he') else 'ltr'
-    entries+=f'<article lang="{lang}" dir="{direction}"><h3>{esc(name)}</h3><p>{esc(note)}</p><a hreflang="en" href="../explore/en/index.html#check">{esc(cta)} →</a></article>'
-page('languages','Languages','Choose a localized invoice demo or review proposed translations.',f'''<section><small>Choose a language</small><h1>Check an invoice.</h1><p>Open the free checker in one of six languages. The technical directory uses English operation names.</p><div class="languages">{languages}</div></section>
-<h2>Translation previews</h2><p>Draft 1 · Awaiting language review. Only these introductions are translated. All fourteen links below open the English tool.</p><div class="grid">{entries}</div>''')
-
 def records(file,n):
     result={}
     for row in (root/file).read_text(encoding='utf8').splitlines():
@@ -147,3 +137,25 @@ page('network','Network activity','Dated public catalog and commercial evidence.
 <article><small>Public catalog state</small><h2>0 payable</h2><p>2 local tests · 3 request only · 293 planned</p></article>
 <article><small>Commercial data · {stamp}</small><h2>{metric(commerce['external_fulfilled'])} fulfilled</h2><p>Externally funded purchases in the reported baseline</p><b>{metric(commerce['verified_revenue_usd_micros'],True)}</b><p>Verified revenue in that report. Current revenue and contribution are unknown.</p></article></div>
 <section><h2>How a purchase counts</h2><p>Only externally funded orders with confirmed settlement, delivery, receipt and reconciliation qualify. Samples, failed orders, self-payments and test networks are excluded. Refunds reduce recognized revenue.</p><a href="https://github.com/ValoremFoundation/agentnet/blob/main/catalog/commerce.json">View the latest source record →</a></section>''')
+locales=records('locales.txt',14)
+draftlangs=records('languages.txt',4)
+assert set(locales)==set(draftlangs)|{'en','es','pt','fr','de','zh-Hans'} and len(locales)==20
+choices=''.join(f'<a lang="{code}" href="check-{code}.html">{words[0]}</a>' for code,words in locales.items())
+page('languages','Languages','Explore the six localized journeys or test the 20-language invoice form.',
+     f'<section><small>Choose a language</small><h1>Check an invoice.</h1><h2>Full explorer</h2><div class="languages">{languages}</div><h2>Invoice form · 20 language previews</h2><p>Drafts for review. These five-field demos stay on your device. Other pages may use English.</p><div class="directory">{choices}</div></section>')
+for code,words in locales.items():
+    name,title,*rest=words
+    labels=rest[:5]
+    sample,check,review,clear,error,desc=rest[5:]
+    fields=''.join(f'<label>{label}<input type="{kind}" maxlength="100" autocomplete="off" spellcheck="false" dir="auto" placeholder="{hint}"></label>' for label,kind,hint in zip(labels,['text','date','text','text','text'],['INV-304','','Example Works','245.00','USD']))
+    alts=''.join(f'<link rel="alternate" hreflang="{lang}" href="{origin}check-{lang}.html">' for lang in locales)+f'<link rel="alternate" hreflang="x-default" href="{origin}languages.html">'
+    direction='rtl' if code in ('ar','he') else 'ltr'
+    html=f'''<!doctype html><html lang="{code}" dir="{direction}"><head><meta charset="utf-8"><title>{title} · AgentNet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="{desc}">
+<link rel="canonical" href="{origin}check-{code}.html">{alts}<link rel="stylesheet" href="market.css"><script defer src="locale.js"></script></head>
+<body><header><a class="brand" href="index.html">◈ AgentNet</a><a href="languages.html">◎ {name}</a></header>
+<main><section><small lang="en">Translation preview · v1</small><h1>{title}</h1><p>{desc} · <bdi>0.01 USDC</bdi></p></section>
+<div class="grid two"><article><button id="sample">{sample}</button>{fields}<button id="check">{check}</button> <button id="clear">{clear}</button></article>
+<article class="ticket"><h2><bdi>0 USDC</bdi></h2><output id="output" data-error="{error}" aria-live="polite" dir="auto"></output><button disabled id="review">{review}</button></article></div>
+</main><footer>{choices}</footer></body></html>'''
+    (root/f'check-{code}.html').write_text(html,encoding='utf8')

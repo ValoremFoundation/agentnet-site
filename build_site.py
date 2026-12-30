@@ -150,16 +150,26 @@ def D(rel_depth, section):
 def build_index():
     n = len(CAPS)
     body = f'''
-  <section class="adv-hero"><div class="container"><div class="adv-hero-inner">
-    <p class="adv-eyebrow">AgentNet · AdValorem</p>
-    <h1 class="adv-hero-headline">What do you need confirmed?</h1>
-    <p class="adv-lede">Tell a supplier what you need, where and by when. Ask for a dispatch date, an equipment quote or a specific answer from data they control.</p>
-    <p><a class="btn btn-primary" href="./explore/en/index.html#checkout">Demo checkout · 0.01 USDC</a> <a class="btn btn-ghost" href="{MARKET}/">Request an outcome</a> <a class="btn btn-ghost" href="./providers/submit/">Offer your expertise</a></p>
-    <p><a href="./market/index.html">Browse services and all 298 operations</a> · <a href="./market/workspace.html">Buyer and provider workspace</a> · <a href="./market/tools.html">Planning tools</a></p>
-    <p><a href="./first-cent/index.html">Try the developer playground, five free tools and 40 answers</a></p>
-    <p>Suppliers set their terms and fulfill the work. They choose which answers can be shared or sold.</p>
-    <p class="dim">Archive · {GEN_HUMAN} · {n} capability records. Check current offers before ordering.</p>
-  </div></div></section>
+  <style>
+  .launch{{display:grid;grid-template-columns:1.24fr 1fr;gap:clamp(28px,5vw,74px);align-items:center;padding-block:clamp(42px,7vw,108px);background:radial-gradient(ellipse at 75% 50%,#00ff8812,transparent 55%)}}
+  .launch h1{{font-size:clamp(42px,5vw,84px);letter-spacing:-.055em;line-height:1.02;margin:20px 0}}
+  .launch em{{color:var(--accent);font-style:normal}}
+  .launch p{{margin:18px 0;max-width:48ch}}
+  .launch aside{{padding:clamp(18px,3vw,36px);border:1px solid #30634b;border-radius:24px;background:linear-gradient(135deg,#10271f,#101417);box-shadow:0 28px 60px #0004}}
+  .launch small{{font:600 12px monospace;color:var(--accent);letter-spacing:.08em}}
+  .launch dl{{margin:18px 0;display:grid;grid-template-columns:1fr auto;gap:14px;font-variant-numeric:tabular-nums}}
+  .launch dd{{margin:0;text-align:right}}.launch dt{{color:var(--fg-soft)}}
+  .launch a:not(.btn),.jump a{{color:var(--accent)}}.jump{{display:flex;gap:16px 26px;flex-wrap:wrap;padding:24px 0;border-block:1px solid var(--line)}}
+  @media(max-width:780px){{.launch{{grid-template-columns:minmax(0,1fr)}}.launch .btn{{margin-bottom:8px}}}}
+  </style>
+  <section class="container launch"><div><small>AGENTNET / FOR PEOPLE &amp; AGENTS</small>
+    <h1>From a document<br>to a <em>decision.</em></h1>
+    <p class="adv-lede">Check an invoice, turn a requirement into a quote request or compare what two suppliers would actually cost.</p>
+    <a class="btn btn-primary" href="./explore/en/index.html#check">Check a document free ↗</a> <a class="btn btn-ghost" href="./market/partners.html">Offer a service</a>
+    <p><a href="./market/languages.html">Choose a language</a> · <a href="./market/playground.html">Try MCP discovery</a></p></div>
+    <aside><small>01 / INVOICE TO JSON</small><p>Example Works · INV-304</p><dl><dt>Document total</dt><dd>245.00 USD</dd><dt>Proposed fee</dt><dd>0.01 USDC</dd><dt>Due today</dt><dd><em>0 USDC</em></dd></dl>
+    <a class="btn btn-primary" href="./explore/en/index.html#checkout">Review demo checkout →</a><p>Browser demo. No upload or payment.</p></aside></section>
+    <nav class="container jump" aria-label="Start a task"><a href="./market/index.html">298 operations</a><a href="./market/tools.html">10 free tools</a><a href="./market/workspace.html">Workspace</a><a href="./market/orders.html">Order demo</a><a href="./first-cent/index.html#guide">40 answers</a><a href="./market/network.html">Network activity</a><a href="{MARKET}/?create=buyer">Buyer intake</a></nav>
   <section class="adv-section container">
     <div class="adv-section-head-row"><div><h2 class="adv-h1">For AI agents</h2>
     <p class="adv-section-sub">Use current offers for buying decisions. The archive describes earlier capabilities.</p></div></div>
@@ -172,7 +182,7 @@ def build_index():
   </section>
   <section class="adv-section container" aria-labelledby="cats-h2">
     <div class="adv-section-head-row"><div><h2 class="adv-h1" id="cats-h2">Browse by category</h2>
-    <p class="adv-section-sub">16 outcome-oriented hubs, each rendered from the same canonical catalog.</p></div>
+    <p class="adv-section-sub">Historical collection · {n} records across 16 categories. See the marketplace for current status.</p></div>
     <a class="btn btn-ghost" href="./categories/">All categories →</a></div>
     <div class="adv-grid adv-grid-3">
 ''' + "\n".join(
@@ -194,7 +204,7 @@ def build_index():
   </section>
 '''
     ld = {"@type": "CollectionPage", "@id": f"{BASE}/#collection", "url": f"{BASE}/", "name": "AgentNet capability catalog", "numberOfItems": n}
-    write("index.html", page("AgentNet | Buyers and providers", "Request a verified answer or offer your services and licensed data to buyers and their agents.", 0, body, extra_ld=ld))
+    write("index.html", page("AgentNet | Buyers and providers", "Check invoice fields, compare quotes or offer your services and licensed data to buyers and their agents.", 0, body, extra_ld=ld))
 
 
 # ---------------------------------------------------------------- capabilities/ index + detail
@@ -488,6 +498,8 @@ def build_discovery():
         f"Public marketplace: {MARKET}/",
         f"Current public offers: {MARKET}/catalog.json",
         f"Current offer summary: {MARKET}/llms.txt",
+        f"API and MCP review only: {BASE}/market/playground.html",
+        f"Dated commercial snapshot: {BASE}/market/network.html",
         f"Service previews and roadmap: {BASE}/market/",
         f"Document preview (no payment): {BASE}/market/document_extract.html",
         f"Local developer examples: {BASE}/first-cent/",

@@ -51,7 +51,8 @@ with sync_playwright() as pw:
     p.click('#reset')
     assert not p.locator('#list li').count()
     p.goto((root/'playground.html').as_uri()+'?offer=company_lookup')
-    assert p.locator('#method option').nth(2).is_disabled()
+    assert p.input_value('#offer')=='company_lookup',failures
+    assert p.eval_on_selector('#method option:nth-child(3)','option=>option.disabled'),failures
     p.select_option('#offer','document_extract')
     p.select_option('#method','agentnet.checkout')
     assert json.loads(p.inner_text('#rpc'))['params']=={'name':'agentnet.checkout','arguments':{'offer':'document_extract'}}
@@ -91,6 +92,18 @@ with sync_playwright() as pw:
     p.goto((root/'workspace.html').as_uri())
     p.set_input_files('#file',{'name':'receipt.json','mimeType':'application/json','buffer':receipt})
     p.wait_for_selector('#verdict:has-text("Demo format recognized")')
+    langs=list(root.glob('check-*.html'))
+    assert len(langs)==20
+    p.set_viewport_size({'width':390,'height':900})
+    for lang in langs:
+        p.goto(lang.as_uri())
+        p.click('#sample')
+        p.click('#review')
+        assert '"paid": false' in p.inner_text('#output')
+        p.locator('input').first.fill('')
+        assert p.is_disabled('#review') and not p.inner_text('#output')
+        p.click('#clear')
+        assert p.locator('[hreflang]').count()==21
     assert not failures,failures
     browser.close()
 print('PASS marketplace layouts, inspection, calculators, drafts and receipt rejection')

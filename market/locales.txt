@@ -1,0 +1,20 @@
+en|English|Check an invoice|Reference|Date|Issuer|Total|Currency|Use example|Check fields|Review demo|Clear|Missing or invalid|Free local demo. No upload or payment. Proposed price per document
+es|Español|Revisa una factura|Referencia|Fecha|Emisor|Total|Moneda|Usar ejemplo|Comprobar campos|Ver demostración|Borrar|Falta o no es válido|Demostración local gratuita. Sin envío de datos ni cobros. Precio propuesto por documento
+pt|Português|Confira uma fatura|Referência|Data|Emissor|Total|Moeda|Usar exemplo|Verificar campos|Ver demonstração|Limpar|Ausente ou inválido|Demonstração local gratuita. Sem envio de dados ou cobrança. Preço proposto por documento
+fr|Français|Vérifier une facture|Référence|Date|Émetteur|Total|Devise|Exemple|Vérifier les champs|Voir la démo|Effacer|Absent ou invalide|Démo locale gratuite. Aucun envoi ni paiement. Prix proposé par document
+de|Deutsch|Rechnung prüfen|Referenz|Datum|Aussteller|Gesamt|Währung|Beispiel laden|Felder prüfen|Demo anzeigen|Löschen|Fehlt oder ungültig|Kostenlose lokale Demo. Kein Upload und keine Zahlung. Geplanter Preis pro Dokument
+zh-Hans|简体中文|检查发票|编号|日期|开票方|总额|币种|使用示例|检查字段|查看演示|清除|缺失或无效|免费本地演示，无需上传或付款。每份文档拟定价格
+ja|日本語|請求書を確認|参照番号|日付|発行者|合計|通貨|サンプルを使う|項目を確認|デモを見る|クリア|未入力または無効|無料のローカルデモです。アップロードも支払いもありません。文書ごとの予定価格
+ko|한국어|청구서 확인|참조 번호|날짜|발행자|합계|통화|예시 사용|항목 확인|데모 보기|지우기|누락 또는 오류|무료 로컬 데모입니다. 업로드나 결제가 없습니다. 문서당 예상 가격
+ar|العربية|فحص فاتورة|المرجع|التاريخ|المُصدر|الإجمالي|العملة|استخدام المثال|فحص الحقول|عرض التجربة|مسح|مفقود أو غير صالح|تجربة محلية مجانية دون رفع الملفات أو الدفع. السعر المقترح لكل مستند
+hi|हिन्दी|इनवॉइस जाँचें|संदर्भ|तारीख|जारीकर्ता|कुल|मुद्रा|उदाहरण लें|फ़ील्ड जाँचें|डेमो देखें|मिटाएँ|अनुपलब्ध या अमान्य|मुफ़्त स्थानीय डेमो। कोई अपलोड या भुगतान नहीं। प्रति दस्तावेज़ प्रस्तावित मूल्य
+it|Italiano|Controlla una fattura|Riferimento|Data|Emittente|Totale|Valuta|Usa esempio|Verifica campi|Vedi demo|Cancella|Mancante o non valido|Demo locale gratuita. Nessun caricamento o pagamento. Prezzo proposto per documento
+ru|Русский|Проверить счёт|Номер|Дата|Поставщик|Итого|Валюта|Загрузить пример|Проверить поля|Посмотреть демо|Очистить|Нет данных или ошибка|Бесплатная локальная демонстрация без загрузки и оплаты. Предлагаемая цена за документ
+zh-Hant|繁體中文|檢查發票|編號|日期|開票方|總額|幣別|使用範例|檢查欄位|查看示範|清除|缺少或無效|免費本機示範，不會上傳或收費。每份文件的預定價格
+nl|Nederlands|Controleer een factuur|Referentie|Datum|Uitgever|Totaal|Valuta|Voorbeeld laden|Velden controleren|Demo bekijken|Wissen|Ontbreekt of ongeldig|Gratis lokale demo zonder upload of betaling. Voorgestelde prijs per document
+pl|Polski|Sprawdź fakturę|Numer|Data|Wystawca|Suma|Waluta|Użyj przykładu|Sprawdź pola|Pokaż demo|Wyczyść|Brak lub błąd|Bezpłatne demo lokalne bez przesyłania i płatności. Proponowana cena za dokument
+tr|Türkçe|Fatura kontrolü|Referans|Tarih|Düzenleyen|Toplam|Para birimi|Örnek kullan|Alanları kontrol et|Demoyu gör|Temizle|Eksik veya geçersiz|Ücretsiz yerel demo. Yükleme ve ödeme yok. Belge başına önerilen fiyat
+vi|Tiếng Việt|Kiểm tra hóa đơn|Mã tham chiếu|Ngày|Bên phát hành|Tổng cộng|Tiền tệ|Dùng ví dụ|Kiểm tra trường|Xem bản demo|Xóa|Thiếu hoặc không hợp lệ|Bản demo miễn phí trên thiết bị. Không tải lên hoặc thanh toán. Giá đề xuất mỗi tài liệu
+id|Bahasa Indonesia|Periksa faktur|Referensi|Tanggal|Penerbit|Total|Mata uang|Gunakan contoh|Periksa kolom|Lihat demo|Hapus|Kosong atau tidak valid|Demo lokal gratis tanpa unggahan atau pembayaran. Usulan harga per dokumen
+th|ไทย|ตรวจสอบใบแจ้งหนี้|เลขอ้างอิง|วันที่|ผู้ออก|ยอดรวม|สกุลเงิน|ใช้ตัวอย่าง|ตรวจสอบข้อมูล|ดูตัวอย่าง|ล้าง|ขาดหายหรือไม่ถูกต้อง|สาธิตฟรีบนอุปกรณ์ ไม่มีการอัปโหลดหรือชำระเงิน ราคาที่เสนอต่อเอกสาร
+he|עברית|בדיקת חשבונית|אסמכתא|תאריך|מנפיק|סכום|מטבע|שימוש בדוגמה|בדיקת שדות|הצגת הדגמה|ניקוי|חסר או לא תקין|הדגמה מקומית בחינם ללא העלאה או תשלום. מחיר מוצע למסמך
