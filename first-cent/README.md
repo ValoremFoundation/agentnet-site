@@ -33,3 +33,23 @@ From a clean checkout of the release candidate run `python first-cent/check_rele
 After the site owner reports deployment, run `python first-cent/check_routes.py --public` and then `python first-cent/check_release.py --public` for a small public sample. Add `--full` to the second command for all release comparisons. The public checks issue HTTPS GETs only. Compare against the exact deployed revision. Record both the expected and returned hashes and inspect content differences such as CDN transformations. A generic app shell, dropped path or unexpected redirect is a failure. Exit 2 means unavailable evidence when no mismatch is confirmed.
 
 For acceptance, open the deployed guide in English and a right-to-left locale. Check question deep links, locale switching, the document preview and the return to review. Verify the deployed build independently of GitHub. Keep the local preview separate from any later authorized checkout. Never publish customer inputs, payment proofs or secrets to this repository.
+
+## Runtime discovery and checkout links
+
+Keep the runtime routes for /catalog.json and /llms.txt ahead of the static
+file handler on EC2. The public offer count can change without a site build.
+Run `python discovery.py --live` from the site root and compare the two
+counts on the same deployment. A zero count can pass consistency checks
+even when no purchase is available. Check the actual document_extract
+offer against the signed-off runtime terms before enabling checkout.
+
+The release comparison checks both historical registry copies and both
+links below through each hostname. Preserve each query through redirects.
+
+- /market/operation.html?id=document_extract
+- /market/playground.html?offer=document_extract
+
+The 105-record archive cannot authorize a payment. Use the verified
+runtime challenge for payment terms. Keep review free. For production
+acceptance, record the deployed revisions, order ID, settlement, delivered
+JSON, retrievable receipt and ledger reconciliation in restricted evidence.

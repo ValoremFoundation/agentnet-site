@@ -10,7 +10,10 @@ PATHS = ('/', '/market/', '/market/document_extract.html', '/market/orders.html'
          '/market/languages.html', '/market/check-es.html', '/market/check-ar.html',
          '/market/market.css', '/market/locale.js', '/market/orders.js',
          '/market/playground.js', '/explore/catalog.js', '/explore/checker.js',
-         '/explore/en/index.html', '/first-cent/', '/sitemap.xml', '/llms.txt')
+         '/explore/en/index.html', '/first-cent/', '/sitemap.xml',
+         '/market/operation.html?id=document_extract',
+         '/market/playground.html?offer=document_extract',
+         '/agentnet-catalog.json', '/.well-known/agentnet-catalog.json')
 
 # Keep the default public comparison small. The full set is opt-in.
 PATHS += ('/market/guide-en.html', '/market/guide-ar.html', '/market/guide.js',
@@ -51,6 +54,13 @@ def run(public, full):
             (lambda url:(301,'https://example.invalid/market/',''),'FAIL unexpected destination')]:
             assert check(ORIGIN,'/market/',mock)['status']==reason
     if not public:
+        def canonical(url):
+            return (301, DEST + url[len(ORIGIN):], '') if url.startswith(ORIGIN) else local_get(url)
+
+        for path in (p for p in PATHS if '?' in p):
+            assert check(ORIGIN, path, canonical)['status'] == 'PASS'
+            for wrong in (path.split('?')[0], path.replace('document_extract', 'supplier_search')):
+                assert check(ORIGIN, path, lambda url: (301, DEST + wrong, ''))['status'] == 'FAIL unexpected destination'
         full_paths=set(release_paths(True))
         assert set(PATHS)<=full_paths
         assert sum(p.startswith('/market/guide-') for p in full_paths)==20
