@@ -155,6 +155,7 @@ def build_index():
     <h1 class="adv-hero-headline">What do you need confirmed?</h1>
     <p class="adv-lede">Tell a supplier what you need, where and by when. Ask for a dispatch date, an equipment quote or a specific answer from data they control.</p>
     <p><a class="btn btn-primary" href="./explore/en/index.html#checkout">Demo checkout · 0.01 USDC</a> <a class="btn btn-ghost" href="{MARKET}/">Request an outcome</a> <a class="btn btn-ghost" href="./providers/submit/">Offer your expertise</a></p>
+    <p><a href="./first-cent/index.html">Try the developer playground, five free tools and 40 answers</a></p>
     <p>Suppliers set their terms and fulfill the work. They choose which answers can be shared or sold.</p>
     <p class="dim">Archive · {GEN_HUMAN} · {n} capability records. Check current offers before ordering.</p>
   </div></div></section>
@@ -529,6 +530,7 @@ def build_sitemap():
         (f"{BASE}/providers/submit/", 0.9, "monthly"),
         (f"{BASE}/research/", 0.8, "monthly"),
         (f"{BASE}/agent/", 0.8, "monthly"),
+        (f"{BASE}/first-cent/", 0.8, "weekly"),
         (f"{BASE}/llms.txt", 0.6, "weekly"),
         (f"{BASE}/llms-full.txt", 0.5, "weekly"),
         (f"{BASE}/agentnet-catalog.json", 0.5, "weekly"),

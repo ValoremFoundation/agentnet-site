@@ -1,0 +1,40 @@
+What does one cent buy?|The proposed offer converts one eligible document into structured fields for 0.01 USDC. Today you can inspect a free local preview. Paid processing is disabled.
+How much will the demo charge?|Zero. The proposed price describes a future service. The local review has no payment requirements and cannot authorize a transfer.
+Can I try AgentNet without a wallet?|Yes. Choose the sample in the document checker to see which fields it recognizes. Download the field report before deciding whether extraction would help.
+How do I know whether a service is live?|Check its individual catalog status and release evidence. A listed operation, a working sample and a confirmed production delivery are separate milestones.
+What counts as a completed purchase?|An external buyer pays, the service delivers the agreed output, the buyer can retrieve a receipt and the ledger reconciles. A demonstration ID does not qualify.
+How should I format an invoice for the checker?|Use plain text with one labeled value per line. Try Reference, Date, Issuer, Total and Currency. Put a colon after each label and use YYYY-MM-DD dates.
+Can I upload a PDF?|The free checker accepts pasted text or a UTF-8 text file up to 32 KiB. Copy the relevant text from a document you may use and review it for missing lines.
+What happens if two totals disagree?|The checker flags repeated total labels for review. Separate the subtotal from the final total, then compare the result with the original before relying on it.
+Does the field report include my invoice values?|The field report contains detection flags. The separate demo result download includes detected values. Keep that file private and use Clear when you finish.
+Can I check an invoice without sending it to an AI provider?|Yes. The free browser checker uses local rules. It checks labels and formats and cannot establish document authenticity or confirm that the invoice is owed.
+How do I ask for comparable supplier quotes?|Specify the same quantity, site, dates and scope for every bidder. Ask each to separate transport, taxes, surcharges, excluded work and quote validity.
+What goes into an equipment RFQ?|Include the task, site constraints, service window, operator needs and who arranges transport. Ask the provider to confirm suitability before making a commitment.
+How do I set a reply deadline?|Work backward from the service date. Leave time for clarification and scheduling. The free generator rejects replies due after the service date.
+Does creating an RFQ email suppliers?|No. You get a private draft. Review it and choose your own approved contact route. Saving a draft does not submit an order.
+How does the free RFQ differ from the proposed $9 brief?|The generator formats what you provide. The request-only brief proposes a reviewed scope with missing details and acceptance criteria. Confirm the fee and timing before work starts.
+How do I find a crane provider in Laredo?|Search the supplier directory for Laredo. Read the source for each reference and confirm the exact equipment, location and date directly with the business.
+Is a warehouse crane suitable for a job at another site?|A facility listing establishes only what is described at that facility. Ask if the provider offers mobile dispatch to your site and obtain a written scope.
+Can I assume a listed supplier is available?|No. Ask for dated confirmation covering the specific equipment, quantity, territory and service period. A business listing is a starting point.
+What makes a useful supplier shortlist?|Each entry should explain the fit, cite current evidence and provide an authorized way to follow up. Mark any unanswered capacity or timing questions explicitly.
+What if the supplier search returns nothing?|Check spelling and try a broader service term. The starter directory has limited coverage. An empty result does not establish that the market lacks suppliers.
+How do I compare two bids with different delivery charges?|Use the quote calculator to add each transport charge to its base quote. Check that currency, quantity and exclusions match before choosing a bid.
+Which cost matters when suppliers use different pack sizes?|Divide the delivered total by usable units. Compare the same unit of measure and account for minimum order sizes or unused stock.
+Should I select the lowest quote?|Check timing, scope, support and exclusions before comparing totals. A cheaper bid that omits required mobilization may cost more once complete.
+How can I spot an invoice arithmetic issue?|Add the stated subtotal and taxes, subtract the stated discount, then compare against the stated total. Review any other fees separately before treating a difference as an error.
+How can I estimate the cost of repeated document requests?|Multiply the eligible document count by the proposed unit price. The estimator excludes network and third-party fees. It does not reserve funds or issue a binding quote.
+What can a business offer through AgentNet?|Start with one service or data product you have the right to supply. Explain its coverage, typical turnaround, deliverable and limitations.
+How do I preview a provider storefront?|Choose Offer a service, enter the business name, territory and a specific service description, then preview it. You can export a private JSON draft.
+Does exporting a storefront publish it?|No. The file is marked unpublished. Use the separate provider intake route to begin review. Publication requires verification and authorization.
+Can I sell availability information separately?|Only offer information you are authorized to distribute. Define the timestamp, scope, expiry and how the buyer should interpret changes after delivery.
+What should a provider disclose about pricing?|Specify the billing unit, included scope, exclusions, minimums and expiration. A rate per hour is hard to compare without the minimum booking and transport charge.
+How do I connect an agent locally?|Clone the flagship repository and run python3 review_checkout.py at its root. The client starts the stdio server, initializes MCP and reads the proposed offer.
+What is the shortest path to checkout for an agent?|After initialization, call agentnet.checkout with the document_extract offer. It returns review terms in one call. This tool does not authorize a payment.
+How do I search without loading hundreds of tools?|Use agentnet.discover with a short query. Ask for a small page, follow next_offset and describe only the operation relevant to the task.
+Can I send invoice text in the MCP checkout call?|No. The checkout arguments contain only the offer identifier. Use the browser checker for local text and keep documents out of the discovery request.
+What is the difference between an operation and an offer?|An operation names a capability. An offer adds a defined deliverable, availability and commercial terms. An operation can remain on the roadmap without a payable offer.
+Why does the price appear as 10000?|The proposed USDC price uses six decimal places. Dividing 10000 atomic units by 1000000 gives 0.01 USDC. The review separately reports zero due.
+What does a missing payment challenge mean?|Stop the purchase. A price description alone gives no instruction to pay. The current local example intentionally returns null payment requirements.
+What should an agent check before authorizing payment?|Check the service, exact amount, asset, network, recipient and expiry against the approved order and delegated limits. Stop on a mismatch.
+What if a future purchase times out?|Recover the original order status before authorizing another attempt. A lost browser response does not tell you whether settlement already occurred.
+How can I distinguish a demo receipt from a paid receipt?|The local receipt has a DEMO identifier, zero amount, paid and settled set to false, and no payment reference. It is only a record of the rehearsal.

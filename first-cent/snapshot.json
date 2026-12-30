@@ -1,0 +1,18 @@
+{
+  "id": "document_extract",
+  "mode": "review_only",
+  "status": "Local tests",
+  "planned_price": {
+    "asset": "USDC",
+    "amount_atomic": "10000",
+    "decimals": 6,
+    "basis": "per_document"
+  },
+  "due_now_atomic": "0",
+  "checkout_enabled": false,
+  "payment_requirements": null,
+  "browser_path": "/explore/en/#checkout",
+  "accepts_documents_over_mcp": false,
+  "submitted": false,
+  "paid": false
+}
