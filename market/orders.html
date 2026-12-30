@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'; base-uri 'none'">
+
+<title>Order recovery demo · AgentNet</title><meta name="description" content="Rehearse a checkout, delivery recovery and refund without moving money.">
+<link rel="canonical" href="https://agentic.advalorem.io/market/orders.html"><link rel="stylesheet" href="market.css"><script defer src="orders.js"></script></head>
+<body><header><a class="brand" href="index.html"><i>◈</i> AgentNet</a><nav><a href="index.html#directory">Services</a><a href="workspace.html">Workspace</a><a href="tools.html">Tools</a><a href="playground.html">API &amp; MCP</a><a href="orders.html">Orders</a></nav><a class="action" href="../explore/en/index.html#checkout">Review demo ↗</a></header><main><section><small>Buyer dashboard / Isolated rehearsal</small><h1>From invoice to receipt.</h1><p>Try a completed order, a lost response or a refund. Every action is simulated in this tab with sample data. There is no payment or persistent account.</p><a class="action" href="../explore/en/index.html#checkout">Review your own sample ↗</a></section>
+<div class="grid two"><article><small>Document extraction · 01</small><h2>Example invoice</h2><pre>Example Works
+INV-304 · 2026-12-20
+245.00 USD</pre><dl><dt>Proposed</dt><dd>0.01 USDC</dd><dt>Due now</dt><dd>0 USDC</dd></dl><label>Simulate a journey<select id="scenario"><option value="ok">Normal delivery</option><option value="invalid">Unsupported document</option><option value="decline">Authorization declined</option><option value="unknown">Lost settlement response</option><option value="fail">Delivery interrupted</option><option value="refund">Refund after failed fulfillment</option></select></label>
+<button id="start">Review sample</button></article>
+<article class="ticket" aria-live="polite"><small id="ref">No order selected</small><h2 id="state">Ready to review</h2><p id="message">Only a demo. Never send funds here.</p><div id="actions"></div><pre id="result" hidden></pre><button id="receipt" hidden>Download demo receipt</button></article></div>
+<section><small>Session only</small><h2>Order history</h2><p id="empty">No demo orders yet.</p><div id="orders"></div><button id="clear">Clear demo history</button> <a href="workspace.html#history">Inspect a downloaded receipt →</a></section>
+</main><footer><a href="network.html">Network</a><a href="partners.html">Providers</a><a href="languages.html">Languages</a><a href="trust.html">Privacy &amp; service terms</a><a href="../first-cent/index.html#guide">40 answers</a><a href="workspace.html#provider">Offer a service</a><a href="https://github.com/ValoremFoundation/agentnet">GitHub ↗</a></footer></body></html>

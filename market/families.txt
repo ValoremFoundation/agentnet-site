@@ -1,0 +1,17 @@
+Data conversion|Prepare structured records for import|an invoice export|Keep the original and reconcile row counts, units and invalid values.
+Language and AI|Turn unstructured material into reviewable fields|a bilingual supplier quote|Retain source passages and flag uncertain interpretations.
+Information|Collect evidence for a buying decision|a parts request in Newark|Record provenance, usage rights and freshness before reuse.
+Discovery|Inspect a service before committing|an agent reviewing document extraction|Treat missing terms as unknown. Discovery confers no spending authority.
+Commercial intelligence|Compare a requirement with market evidence|a warehouse repair contract|Separate estimates from confirmed prices, capacity and demand.
+Provider onboarding|Manage a provider account and its representatives|a repair business adding a dispatcher|Check account ownership, current roles and approval history.
+Provider subsites|Maintain a discoverable storefront|a mobile welding service|Publish only approved fields and preserve a way to withdraw them.
+Provider offers and data|Control how a service or dataset is offered|a regional parts inventory|Verify license scope, expiration and access for each recipient.
+Email|Manage a permissioned email conversation|a quote inquiry|Check recipient permissions, suppression and thread ownership before delivery.
+Voice|Manage a voice interaction|a requested delivery callback|Check calling permission, timing, identity and recording consent separately.
+Text messaging|Manage a permissioned text exchange|a scheduled pickup|Check consent, local time and opt-outs before any text is sent.
+Conversation controls|Keep a commercial conversation within scope|a buyer requesting a human response|Apply channel restrictions and record the decision before further contact.
+Negotiation|Work within a buyer or seller mandate|a three-day equipment rental|Check amount, expiry and authority before making any commitment.
+Scheduling|Coordinate timing across participants|a warehouse inspection|Recheck the timezone, slot owner and conflicts before confirming.
+Agent orchestration|Coordinate delegated work|a multi-supplier sourcing task|Keep scope, budget, expiry, deduplication and cancellation attached to the task.
+Commercial outcomes|Track a commercial commitment|a replacement equipment order|Match the order, accepted terms and evidence of delivery.
+Settlement and recovery|Reconcile a payment or recover an order|a one-cent extraction order|Check the authorized amount, settlement reference and ledger before retrying.

@@ -11,6 +11,28 @@
   <url><loc>https://agentic.advalorem.io/llms.txt</loc><priority>0.6</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://agentic.advalorem.io/llms-full.txt</loc><priority>0.5</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://agentic.advalorem.io/agentnet-catalog.json</loc><priority>0.5</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/company_lookup.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/website_extract.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/business_verify.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/rfq_search.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/price_lookup.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/opportunity_match_preview.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/supplier_verify.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/procurement_monitor.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/new_requirement.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/opportunity_match.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/supplier_territory_match.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/supplier_availability.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/price_history.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/buyer_supplier_fit.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/distressed_inventory.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/procurement_requirements.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/commercial_report.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/transaction_facilitation.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/network.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/orders.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/partners.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/market/playground.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://agentic.advalorem.io/market/</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://agentic.advalorem.io/market/document_extract.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://agentic.advalorem.io/market/supplier_search.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>

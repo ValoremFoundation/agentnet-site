@@ -47,3 +47,12 @@ textarea{min-height:110px;resize:vertical}
 :focus-visible{outline:3px solid #a7cbff;outline-offset:3px}
 [hidden]{display:none!important}
 @media(max-width:760px){.grid,.hero,.directory{grid-template-columns:1fr;gap:16px}nav{gap:10px;order:3;width:100%}section{padding:24px 0}header{gap:14px 6px}header .action{font-size:.8rem;padding:9px}.languages{gap:12px}.hero p{font-size:1rem}.brand{font-size:1.2rem}}
+#orders button,#actions button{margin:5px 8px 10px 0}
+button{max-width:100%;overflow-wrap:anywhere}
+#operation article{max-width:760px;margin:24px auto}
+#all{display:grid;gap:14px}
+#all article{content-visibility:auto}
+[dir=rtl]{text-align:start;letter-spacing:normal}
+section[id]{scroll-margin-top:18px}
+.hero>div,.grid>*{min-width:0}
+.hero .action,.plain{margin:5px 0}
