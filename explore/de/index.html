@@ -20,8 +20,27 @@
     <button id="download" hidden>Bericht laden</button>
     <div class="price"><div class="row"><strong>0.01 USDC</strong><small>Preisvorschlag pro Dokument</small></div>
     <p>Preisvorschlag für die JSON-Extraktion ansehen. Der Bericht ist kostenlos.</p><button id="review" aria-expanded="false" aria-controls="terms">Extraktion ansehen</button>
-    <div id="terms" hidden><h3>Strukturierte Extraktion</h3><code>document_extract · 10,000 / 10⁶ USDC</code>
-    <p>Zahlung nicht verfügbar. Kein Dokument gesendet, keine Zahlung erfolgt.</p><button id="back">Zurück zu Ergebnissen</button></div></div></aside></div>
+    <div id="terms" hidden>
+      <div class="row"><h3>Zahlung simulieren</h3><span>Zahlung nicht verfügbar</span></div>
+      <div class="steps"><b>Prüfung</b><b>Ergebnis</b><b>Beleg</b></div>
+      <div class="bill"><div class="row">Strukturierte Extraktion<em>Ein Dokument</em></div>
+      <div class="row">Heute fällig<strong>0.00 USDC</strong></div></div>
+      <p>Zahlung nicht verfügbar. Kein Dokument gesendet, keine Zahlung erfolgt.</p><p id="hint">Prüfen Sie zuerst mindestens ein Feld oder laden Sie das Beispiel.</p>
+      <button id="demo" class="primary" disabled>Kostenlos testen</button>
+      <button id="back">Zurück zu Ergebnissen</button>
+    </div></div></aside></div>
+    <section id="delivery" hidden aria-labelledby="resultTitle">
+      <div class="row"><h2 id="resultTitle" tabindex="-1">Extraktionsergebnis</h2><small>Zahlung simulieren</small></div>
+      <div class="workspace"><div class="editor">
+        <div id="values"></div>
+        <details id="raw"><summary>JSON anzeigen</summary><pre></pre></details>
+        <button id="save" class="primary">JSON mit Werten speichern</button><p class="privacy">Die Datei enthält erkannte Werte. Löschen Sie anschließend das Dokument.</p>
+      </div><aside class="ticket"><div class="row"><h3>Demobeleg</h3><small>AgentNet</small></div>
+        <dl><dt>Demo-ID</dt><dd id="demoId"></dd><dt>Erstellt</dt><dd id="created"></dd></dl>
+        <div class="row">Belastet<strong>0.00 USDC</strong></div>
+        <p>Kein Geldtransfer. Die lokale Vorschau ist kein Zahlungsnachweis.</p><button id="receipt">Beleg herunterladen</button>
+      </aside></div><button id="again">Weiteres Dokument prüfen</button>
+    </section>
     </section>
     <section id="buyer"><p>Wählen Sie einen Bericht und erstellen Sie Ihre Anfrage. Bestätigen Sie Preis und Termin vorab mit dem Team.</p><div class="cards"><article><div class="row"><b>01</b><span>Nur auf Anfrage</span></div>
         <h2>Angebotsanfrage</h2><p>Erstellen Sie eine Anfrage für einen Auftrag an einem Standort und erkennen Sie fehlende Angaben.</p><small>Preisvorschlag</small>

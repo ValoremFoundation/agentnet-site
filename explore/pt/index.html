@@ -20,8 +20,27 @@
     <button id="download" hidden>Baixar relatório</button>
     <div class="price"><div class="row"><strong>0.01 USDC</strong><small>Preço proposto por documento</small></div>
     <p>Confira o preço proposto para extração em JSON. O relatório é gratuito.</p><button id="review" aria-expanded="false" aria-controls="terms">Ver extração</button>
-    <div id="terms" hidden><h3>Extração estruturada</h3><code>document_extract · 10,000 / 10⁶ USDC</code>
-    <p>Pagamento indisponível. Nenhum documento foi enviado e não houve cobrança.</p><button id="back">Voltar aos resultados</button></div></div></aside></div>
+    <div id="terms" hidden>
+      <div class="row"><h3>Simulação de pagamento</h3><span>Pagamento indisponível</span></div>
+      <div class="steps"><b>Revisão</b><b>Resultado</b><b>Recibo</b></div>
+      <div class="bill"><div class="row">Extração estruturada<em>Um documento</em></div>
+      <div class="row">Total de hoje<strong>0.00 USDC</strong></div></div>
+      <p>Pagamento indisponível. Nenhum documento foi enviado e não houve cobrança.</p><p id="hint">Verifique ao menos um campo ou use o exemplo.</p>
+      <button id="demo" class="primary" disabled>Testar grátis</button>
+      <button id="back">Voltar aos resultados</button>
+    </div></div></aside></div>
+    <section id="delivery" hidden aria-labelledby="resultTitle">
+      <div class="row"><h2 id="resultTitle" tabindex="-1">Resultados da extração</h2><small>Simulação de pagamento</small></div>
+      <div class="workspace"><div class="editor">
+        <div id="values"></div>
+        <details id="raw"><summary>Ver JSON</summary><pre></pre></details>
+        <button id="save" class="primary">Salvar JSON com valores</button><p class="privacy">O arquivo inclui os valores detectados. Limpe o documento ao terminar.</p>
+      </div><aside class="ticket"><div class="row"><h3>Recibo de teste</h3><small>AgentNet</small></div>
+        <dl><dt>ID de teste</dt><dd id="demoId"></dd><dt>Criado em</dt><dd id="created"></dd></dl>
+        <div class="row">Cobrado<strong>0.00 USDC</strong></div>
+        <p>Nenhum valor foi transferido. A prévia local não comprova pagamento.</p><button id="receipt">Baixar recibo</button>
+      </aside></div><button id="again">Verificar outro documento</button>
+    </section>
     </section>
     <section id="buyer"><p>Escolha um relatório e prepare o pedido. Confirme o preço e o prazo com a equipe antes de começar.</p><div class="cards"><article><div class="row"><b>01</b><span>Apenas solicitações</span></div>
         <h2>Pedido de cotação</h2><p>Prepare um pedido para um serviço em um local e identifique as informações que faltam.</p><small>Preço proposto</small>

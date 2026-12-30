@@ -23,7 +23,7 @@ with sync_playwright() as p:
         page.click('#back')
         page.click('#clear')
         assert not page.is_visible('#download')
-        page.click('summary')
+        page.click('#catalog summary')
         page.fill('#search','invoice')
         page.click('#results a[href="#check"]')
         assert page.is_visible('#document')
@@ -43,7 +43,7 @@ with sync_playwright() as p:
     assert 'Confidential' not in text and 'INV-X' not in text and not json.loads(text)['charged']
     page.set_input_files('#file',{'name':'order.pdf','mimeType':'application/pdf','buffer':b'%PDF'})
     assert page.inner_text('#error') and not page.is_visible('#download')
-    page.click('summary')
+    page.click('#catalog summary')
     page.select_option('#family',label='Information')
     assert 'Information' in page.inner_text('#results')
     assert not errors and not outbound,(errors,outbound)
