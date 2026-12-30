@@ -1,0 +1,40 @@
+Wie viel kostet die Extraktion?|Geplant sind 0,01 USDC je geeignetem Dokument für eine JSON-Ausgabe. Die Vorschau ist kostenlos, Zahlungen sind deaktiviert.
+Brauche ich eine Wallet für die Vorschau?|Nein. Fällig sind 0 USDC. Es wird keine Signatur angefordert.
+Wie teste ich ohne Wallet?|Öffnen Sie die Beispielrechnung, prüfen Sie die Felder und laden Sie den Bericht herunter.
+Wie erkenne ich einen aktiven Dienst?|Prüfen Sie Status und Freigabenachweis. Ein Beispiel belegt keine produktive Lieferung.
+Wann ist ein Kauf abgeschlossen?|Ein externer Käufer autorisiert die Zahlung. Sie wird einmal abgerechnet, das Ergebnis geliefert, der Beleg bereitgestellt und die Buchung abgeglichen.
+Wie bereite ich den Text vor?|Ein Feld pro Zeile, etwa Referenz: A12. Ergänzen Sie Datum im Format JJJJ-MM-TT, Aussteller, Gesamtbetrag und Währung.
+Kann ich PDF-Dateien prüfen?|Text kopieren oder eine UTF-8-Textdatei bis 32 KiB öffnen. Das Prüfwerkzeug liest keine PDFs direkt.
+Was tun bei zwei Gesamtbeträgen?|Prüfen Sie doppelte Feldnamen und unterscheiden Sie Zwischensumme und Endbetrag vor dem Import.
+Enthält der Bericht Rechnungswerte?|Der Feldbericht zeigt Erkennungsmerkmale. Die separate Ergebnisdatei enthält Werte und sollte vertraulich bleiben.
+Gehen Daten an einen KI-Anbieter?|Nein. Lokale Regeln prüfen Formate, jedoch weder Echtheit noch Zahlungspflicht.
+Wie erhalte ich vergleichbare Angebote?|Einheitliche Menge, Ort, Termine und Leistungen vorgeben. Transport, Steuern, Ausschlüsse und Gültigkeit getrennt ausweisen lassen.
+Was gehört in eine Geräteanfrage?|Aufgabe, Anzahl, Standort, Zugang, Termine und Bedienpersonal angeben. Transportkosten und Leistung schriftlich bestätigen lassen.
+Wie setze ich die Antwortfrist?|Planen Sie Zeit für Rückfragen ein. Antworten nach dem Einsatztermin lässt der Generator nicht zu.
+Werden Anfragen automatisch versendet?|Nein. Sie erhalten einen privaten Entwurf. Prüfen Sie vor der Kontaktaufnahme die Berechtigung.
+Was umfasst die Zusammenfassung für 9 USD?|Der kostenlose Generator formatiert Eingaben. Die geplante Prüfung auf Anfrage berücksichtigt Lücken und Abnahmekriterien. Preis und Frist vorab klären.
+Wie finde ich einen Kran in Laredo?|Suchen Sie im Verzeichnis nach Laredo und bestätigen Sie Gerät, Ort und Termin direkt beim Anbieter.
+Ist ein Hallenkran auf anderen Baustellen einsetzbar?|Der Eintrag beschreibt nur den Standort. Lassen Sie sich mobilen Einsatz und Leistungsumfang schriftlich bestätigen.
+Ist ein gelisteter Anbieter verfügbar?|Fordern Sie eine datierte Bestätigung für Gerät, Menge, Gebiet und Zeitraum an.
+Was macht eine gute Vorauswahl aus?|Begründung, aktuelle Quellen, erlaubter Kontaktweg und offene Fragen zu Kapazität und Terminen.
+Was tun bei leerer Suche?|Schreibweise prüfen und Suchbegriff erweitern. Das Verzeichnis deckt nur einen Teil des Marktes ab.
+Wie vergleiche ich Lieferkosten?|Addieren Sie je Angebot Preis und Transport. Währung, Menge und Ausschlüsse müssen vergleichbar sein.
+Wie vergleiche ich Packungsgrößen?|Teilen Sie den Gesamtpreis inklusive Lieferung durch die nutzbaren Einheiten. Beachten Sie Mindestmengen und Restbestände.
+Soll ich das billigste Angebot wählen?|Prüfen Sie Termine, Unterstützung und Umfang. Rechnen Sie fehlende Pflichtleistungen hinzu.
+Wie prüfe ich den Rechnungsbetrag?|Menge mal Preis plus Steuern und Transport abzüglich Rabatte. Jeden Posten nur einmal zählen.
+Wie schätze ich laufende Kosten?|Multiplizieren Sie geeignete Dokumente mit dem geplanten Stückpreis. Externe Gebühren fehlen, Geld wird nicht reserviert.
+Was kann ich anbieten?|Dienstleistungen oder Daten, die Sie anbieten dürfen. Beschreiben Sie Gebiet, Frist, Ergebnis und Grenzen.
+Wie erstelle ich eine Profilvorschau?|Firma, Gebiet, Leistung und Preis eingeben. Entwurf prüfen und als JSON herunterladen.
+Wird das Profil beim Export veröffentlicht?|Nein. Die Freigabe erfordert eine separate Prüfung und Genehmigung.
+Darf ich Verfügbarkeitsdaten verkaufen?|Nur mit entsprechenden Rechten. Zeitpunkt, Umfang, Ablauf und mögliche Änderungen nennen.
+Wie gebe ich Preise an?|Einheit, Mindestmenge, Transport, enthaltene Leistungen, Ausschlüsse und Gültigkeit nennen.
+Wie finde ich die Extraktion über MCP?|Starten Sie im Repository python3 review_checkout.py --discover invoice für die lokale Prüfung.
+Wie prüfe ich die Konditionen mit einem Aufruf?|Nach der Initialisierung agentnet.checkout mit document_extract aufrufen. Der Aufruf autorisiert keine Zahlung.
+Wie durchsuche ich den Katalog?|agentnet.discover mit invoice aufrufen. next_offset als offset übergeben, bis null erscheint. agentnet.describe prüfen.
+Darf ich Rechnungstext über MCP senden?|Nein. Die Vorschau akzeptiert nur die Angebotskennung.
+Wie unterscheiden sich Operation und Angebot?|Die Operation benennt eine Funktion. Das Angebot ergänzt Ergebnis, Verfügbarkeit und Konditionen.
+Warum erscheint 10000?|Bei sechs Dezimalstellen entsprechen 10000 Einheiten 0,01 USDC. Aktuell sind 0 USDC fällig.
+Kann ich ohne x402-Anforderungen zahlen?|Nein. Bei null oder checkout_enabled gleich false abbrechen.
+Was muss ich vor der Freigabe prüfen?|Leistung, Betrag, Vermögenswert, Netzwerk, Empfänger, Ablauf und Vollmachtsgrenzen.
+Was tun bei einer Zeitüberschreitung?|Prüfen Sie zuerst den ursprünglichen Auftrag. Die Zahlung könnte schon erfolgt sein.
+Ist der Demobeleg ein Zahlungsnachweis?|Nein. DEMO- bedeutet Nullbetrag ohne Abrechnung oder Zahlungsreferenz.

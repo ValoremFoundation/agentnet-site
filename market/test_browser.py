@@ -104,6 +104,10 @@ with sync_playwright() as pw:
         assert p.is_disabled('#review') and not p.inner_text('#output')
         p.click('#clear')
         assert p.locator('[hreflang]').count()==21
+        p.fill('#query','')
+        assert p.inner_text('#found')=='12 / 298'
+        p.click('#expand')
+        assert p.locator('#matches a').count()==24
         p.fill('#query','supplier_search')
         assert json.loads(p.inner_text('#example'))['params']['arguments']['offer']=='supplier_search'
         p.click('#calculate')
@@ -112,6 +116,10 @@ with sync_playwright() as pw:
             field.fill('Example')
         p.click('#preview')
         assert p.is_visible('#download')
+        p.click('#restart')
+        assert p.input_value('#query')=='document_extract'
+        assert not p.inner_text('#comparison')
+        assert not p.locator('#provider input').first.input_value()
         p.click('#discard')
         assert not p.inner_text('#listing') and p.is_hidden('#download')
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),lang.name
@@ -126,6 +134,20 @@ with sync_playwright() as pw:
     assert p.input_value('#listing textarea')=='Preserve this'
     p.goto((root.parent/'explore/en/index.html').as_uri()+'#batch')
     assert p.locator('#batch textarea').is_visible()
+    p.set_viewport_size({'width':390,'height':844})
+    for path in sorted(root.glob('guide-*.html')):
+        p.goto(path.as_uri()+'#q-40')
+        assert p.locator('#q-40[open]').count() and 'DEMO-' in p.inner_text('#q-40')
+        assert p.locator('#langs a[href$="#q-40"]').count()==20
+        assert p.locator('details').count()==40 and p.locator('[data-offer]').count()==23
+        p.fill('input','document_extract')
+        assert p.locator('[data-offer]:visible').count()==1
+        assert p.locator('#product-document_extract a[href$="#invoice"]').is_visible()
+        p.fill('input','no-such-product-999')
+        assert p.locator('[data-offer]:visible, details:visible').count()==0
+        p.click('button[type=reset]')
+        assert p.locator('details:visible').count()==40
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),path.name
     assert not failures,failures
     browser.close()
 print('PASS marketplace layouts, inspection, calculators, drafts and receipt rejection')

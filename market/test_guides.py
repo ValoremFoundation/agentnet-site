@@ -1,0 +1,38 @@
+"""Offline language coverage and commercial invariants for review copies."""
+from pathlib import Path
+import re,json
+from html import escape
+root=Path(__file__).resolve().parent
+keys=json.loads((root/'guides/products.json').read_text())
+labels=[line.split('|') for line in (root/'guides/names.txt').read_text().splitlines()]
+languages={row[0] for row in labels}
+assert len(languages)==20 and len(set(keys))==23
+assert len(list(root.glob('guide-*.html')))==20
+for code,guide,faq,planned,local,request,*names in labels:
+    file=f'guide-{code}.html'
+    s=(root/file).read_text()
+    assert f'href="{file}"' in (root/f'check-{code}.html').read_text()
+    assert f'href="{file}"' in (root/'languages.html').read_text()
+    assert 'content="noindex"' in s and file not in (root.parent/'sitemap.xml').read_text()
+    assert set(re.findall(r'hreflang="([^"]+)"',s))==languages|{'x-default'}
+    assert ('dir="rtl"' in s)==(code in ('he','ar'))
+    assert '0 USDC</bdi>' in s
+    assert re.findall('data-offer="([^"]+)"',s)==keys
+    for key,title in zip(keys,names,strict=True):
+        content=s.split(f'data-offer="{key}">')[1].split('</article>')[0]
+        price={'rfq-brief':'USD 9','quote-comparison':'USD 49','supplier-shortlist':'USD 29',
+               'document_extract':'0.01 USDC'}.get(key,'')
+        state=request if price.startswith('USD ') else local if key in ('document_extract','supplier_search') else planned
+        assert f'<small>{escape(state)} <bdi>{price}</bdi></small>' in content
+        assert f'<h3>{escape(title)}</h3>' in content and f'href="{key}.html"' in content
+    answers=re.findall(r'<details id="q-(\d+)"><summary>.*?</summary><p dir="auto">(.+?)</p>',s)
+    assert [int(n) for n,_ in answers]==list(range(1,41))
+    assert len(set(a for n,a in answers))==40
+    for n,term in [(7,'32'),(15,'9'),(31,'review_checkout.py --discover invoice'),(32,'document_extract'),(32,'agentnet.checkout'),(33,'next_offset'),(36,'10000'),(37,'checkout_enabled'),(40,'DEMO-')]:
+        assert term in s.split(f'id="q-{n}"')[1].split("</details>")[0],(code,n,term)
+    for path in re.findall(r'href="([^"]+)"',s):
+        if path.startswith('https://'): continue
+        name,_,anchor=path.partition('#')
+        target=root/(name or file)
+        assert target.is_file() and (not anchor or f'id="{anchor}"' in target.read_text()),(code,path)
+print('PASS 20 review guides, 800 answers, 460 product entries, prices, availability, anchors and noindex')

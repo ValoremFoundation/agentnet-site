@@ -1,0 +1,40 @@
+Belge çıkarma ücreti nedir?|Uygun belge başına JSON için öneri 0,01 USDC. Önizleme ücretsiz, ödeme kapalı.
+Cüzdan gerekli mi?|Hayır. Şu an 0 USDC, imza yok.
+Nasıl denerim?|Örnek faturayı seçip alan raporunu indirin.
+Hizmet yayında mı?|Durumu ve üretim kanıtını kontrol edin. Demo yeterli değildir.
+Satın alma ne zaman tamamlanır?|Harici alıcı onayı, tek tahsilat, teslimat, makbuz ve hesap mutabakatı gerekir.
+Metin biçimi?|Her satırda Reference: A12 gibi bir alan. Tarih YYYY-MM-DD.
+PDF olur mu?|Metni kopyalayın veya en çok 32 KiB UTF-8 metin kullanın.
+İki toplam varsa?|Ara toplamı ayırıp asıl belgeyi kontrol edin.
+Raporda değerler var mı?|Yalnızca alan işaretleri bulunur. Değerleri içeren ayrı dosyayı koruyun.
+Yapay zekâya gönderilir mi?|Hayır. Yerel biçim kontrolü gerçekliği doğrulamaz.
+Karşılaştırılabilir teklif nasıl alınır?|Aynı miktar, yer, tarih ve kapsamı kullanın. Nakliye, vergi ve istisnaları ayırın.
+Ekipman talebinde ne yazılır?|İş, miktar, saha koşulları, tarih, operatör ve taşıma.
+Yanıt tarihi?|Hizmet öncesinde açıklamalar için süre bırakın.
+Otomatik gönderilir mi?|Hayır, yalnızca taslak. İletişim iznini kontrol edin.
+9 USD özetin farkı nedir?|Eksikler ve kabul ölçütleri incelenebilir. Önce ücret ve zamanı doğrulayın.
+Laredo’da vinç?|Laredo araması yapıp ekipman, yer ve tarihi doğrulayın.
+Depo vinci sahaya gelir mi?|Mobil hizmeti yazılı olarak doğrulatın.
+Tedarikçi müsait mi?|Miktar, bölge ve dönem için tarihli onay alın.
+İyi bir liste nedir?|Gerekçe, güncel kaynak, izinli iletişim ve açık sorular.
+Sonuç yoksa?|Aramayı genişletin. Dizin sınırlıdır.
+Nakliye farklıysa?|Her fiyata nakliyeyi ekleyip para birimini ve miktarı eşitleyin.
+Paketler farklıysa?|Teslim toplamını kullanılabilir birimlere bölün.
+En ucuzu mu seçmeli?|Süre, destek ve eksik maliyetleri kontrol edin.
+Fatura nasıl doğrulanır?|Miktar çarpı fiyat artı vergi ve nakliye eksi indirim.
+Tekrarlanan maliyet?|Belge sayısı çarpı önerilen fiyat. Harici ücretler hariç.
+Ne sunabilirim?|Yetkili olduğunuz hizmet veya verileri bölge, süre ve sınırlarla açıklayın.
+Profil önizleme?|İşletme, bölge, hizmet ve fiyat girip JSON taslağını kaydedin.
+Dışa aktarma yayımlar mı?|Hayır. Ayrı inceleme ve izin gerekir.
+Müsaitlik bilgisi satılabilir mi?|Dağıtım hakkı varsa zaman, kapsam ve geçerlilik belirtin.
+Fiyat nasıl belirtilir?|Birim, asgari miktar, taşıma, kapsam, istisnalar ve geçerlilik.
+MCP ile nasıl bulunur?|Depoda python3 review_checkout.py --discover invoice çalıştırın.
+Tek çağrı mümkün mü?|Başlatma sonrası agentnet.checkout ile document_extract koşullarını görüntüleyin. Ödeme yapılmaz.
+Katalog araması?|agentnet.discover kullanın. null gelene kadar next_offset değerini offset olarak iletin. agentnet.describe ile inceleyin.
+Fatura metni gönderilir mi?|Hayır, yalnızca teklif kimliğini kullanın.
+İşlem ve teklif farkı?|Teklif işlevin yanı sıra sonuç, müsaitlik ve şartları tanımlar.
+Neden 10000?|Altı ondalıkla 0,01 USDC eder. Şu an borç yoktur.
+x402 koşulları yoksa?|null veya checkout_enabled false ise durun.
+Onaydan önce?|Hizmet, tutar, varlık, ağ, alıcı, süre ve yetkiyi doğrulayın.
+Zaman aşımında?|Yeniden denemeden önce ilk siparişi kontrol edin.
+Demo makbuzu ödeme kanıtı mı?|Hayır. DEMO- tutarı sıfırdır ve tahsilat yoktur.

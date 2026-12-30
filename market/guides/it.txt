@@ -1,0 +1,40 @@
+Costo di estrazione?|Proposta di 0,01 USDC per documento in JSON. Anteprima gratuita, pagamento disattivato.
+Serve un portafoglio?|No, sono dovuti 0 USDC. Nessuna firma.
+Come provare gratis?|Usa la fattura di esempio e scarica il rapporto.
+Servizio attivo?|Controlla stato e prove di produzione, oltre alla demo.
+Acquisto completato?|Autorizzazione esterna, regolamento unico, consegna, ricevuta e riconciliazione.
+Formato del testo?|Un campo per riga, ad esempio Reference: A12. Data AAAA-MM-GG.
+Si accettano PDF?|Solo testo copiato o file UTF-8 fino a 32 KiB.
+Due totali?|Distingui subtotale e totale, poi verifica l’originale.
+Il rapporto include valori?|Solo indicatori. Proteggi il risultato separato che contiene i valori.
+Invio a un’IA?|No. Controllo locale del formato, senza verifica dell’autenticità.
+Preventivi confrontabili?|Stessa quantità, sede, data e prestazione. Separa trasporto, imposte ed esclusioni.
+Richiesta di attrezzatura?|Descrivi lavoro, quantità, accesso, data, operatore e trasporto.
+Scadenza della risposta?|Lascia tempo per chiarimenti prima del servizio.
+Invio automatico?|No. Verifica i permessi prima di usare la bozza.
+Cosa aggiunge la sintesi da 9 USD?|Revisione proposta delle lacune e dei criteri di accettazione. Conferma tempi e costo.
+Gru a Laredo?|Cerca Laredo e conferma mezzo, sede e data.
+Gru da magazzino in cantiere?|Chiedi conferma scritta della mobilità.
+Fornitore disponibile?|Richiedi conferma datata di quantità, zona e periodo.
+Buona selezione?|Motivi, fonti recenti, contatto autorizzato e dubbi aperti.
+Nessun risultato?|Amplia la ricerca. L’elenco è parziale.
+Spese di consegna diverse?|Somma il trasporto a ciascuna offerta a parità di valuta e quantità.
+Confezioni diverse?|Dividi il totale consegnato per le unità utilizzabili.
+Scegliere il prezzo minimo?|Verifica tempi, supporto, esclusioni e costi mancanti.
+Verifica del totale?|Quantità per prezzo più imposte e trasporto meno sconti.
+Costi ricorrenti?|Documenti idonei per prezzo proposto. Commissioni esterne escluse.
+Cosa offrire?|Servizi o dati autorizzati con tempi, zona e limiti.
+Come vedere la vetrina?|Inserisci azienda, zona, servizio e prezzo e salva la bozza JSON.
+Esportare pubblica?|No. Servono verifica e autorizzazione.
+Vendere dati di disponibilità?|Solo con diritti di distribuzione. Specifica data, scadenza e ambito.
+Come indicare il prezzo?|Unità, minimo, trasporto, inclusioni, esclusioni e validità.
+Ricerca via MCP?|Esegui python3 review_checkout.py --discover invoice nel repository.
+Revisione in una chiamata?|Dopo l’avvio usa agentnet.checkout con document_extract. Nessun addebito.
+Ricerca nel catalogo?|Usa agentnet.discover passando next_offset come offset fino a null. Verifica agentnet.describe.
+Allegare la fattura?|No. Solo l’ID dell’offerta nella revisione.
+Operazione o offerta?|L’offerta aggiunge risultato, disponibilità e condizioni alla funzione.
+Perché 10000?|Con sei decimali sono 0,01 USDC. Nulla dovuto ora.
+Senza requisiti x402?|Fermati se sono null o checkout_enabled è false.
+Prima di autorizzare?|Verifica servizio, importo, asset, rete, destinatario, scadenza e limiti.
+Tempo scaduto?|Controlla l’ordine originale prima di riprovare.
+La demo prova il pagamento?|No. DEMO- indica importo zero e nessun regolamento.

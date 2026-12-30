@@ -21,19 +21,23 @@ ui('clear').onclick=()=>{inputs.forEach(el=>el.value='');invalidate()};
 window.addEventListener('pagehide',()=>ui('clear').click());
 const locale=document.documentElement.lang;
 const matches=ui('matches');
+let limit=12;
 function query(){
  const q=ui('query').value.trim().toLowerCase().replaceAll(' ','_');
  matches.replaceChildren();
  const hits=catalog.filter(([id])=>id.includes(q));
  if(!hits.length)matches.textContent=matches.dataset.empty;
- for(const [key] of hits.slice(0,12)){
+ for(const [key] of hits.slice(0,limit)){
   const link=document.createElement('a');
   link.href='operation.html?id='+encodeURIComponent(key);
   link.lang='en';link.dir='ltr';link.textContent=key+' ↗ EN';matches.append(link);
  }
+ ui('expand').hidden=limit>=hits.length;
+ ui('found').textContent=hits.length?Math.min(hits.length,limit)+' / '+hits.length:'';
  ui('example').textContent=hits.length?JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'agentnet.describe',arguments:{offer:hits[0][0]}}},null,2):matches.dataset.empty;
 }
-ui('query').value='document_extract';ui('query').oninput=query;query();
+ui('query').value='document_extract';ui('query').oninput=()=>{limit=12;query()};
+ui('expand').onclick=()=>{const i=limit;limit+=12;query();matches.children[i]?.focus()};query();
 const amounts=[...document.querySelectorAll('#quotes input')];
 const comparison=ui('comparison');
 function cents(v){
@@ -65,4 +69,10 @@ ui('download').onclick=()=>{
  a.download='listing-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 ui('discard').onclick=()=>{fields.forEach(i=>i.value='');hide()};
-window.addEventListener('pagehide',()=>{ui('discard').click();ui('query').value='';query();amounts.forEach(i=>i.value=i.defaultValue);comparison.textContent=''});
+function resetSession(){
+ ui('clear').click();ui('discard').click();
+ ui('query').value='document_extract';limit=12;query();
+ amounts.forEach(i=>i.value=i.defaultValue);comparison.textContent='';
+}
+ui('restart').onclick=()=>{resetSession();ui('sample').focus()};
+window.addEventListener('pagehide',resetSession);

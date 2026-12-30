@@ -23,3 +23,13 @@ After an authorized preview deployment, run `python3 first-cent/check_routes.py 
 Open the [landing page](https://agentic.advalorem.io/first-cent/) and choose **Review checkout**. Compare the [browser link](https://agentic.advalorem.io/explore/en/index.html#checkout) with the [MCP destination](https://agentic.advalorem.io/explore/en/#checkout). Both must show the same free review. A homepage ending in `/#checkout` fails even if it loads successfully. Keep the page paths and relative script paths intact across hostname changes.
 
 These checks cover the preview only. A paid release needs separate evidence of authorization, external settlement, delivery, a retrievable receipt and reconciled revenue for the same order.
+
+## Release handoff for Qwen and Muse
+
+Record the site and flagship commit IDs from the **Compare site with flagship MCP** job. It runs on pull requests and after merge to main. Review any differences before deployment. A green result covers the local preview contract only.
+
+From a clean checkout of the release candidate run `python first-cent/check_release.py --full` for offline coverage. This includes the market guides, translated forms, explorer locales, static checkout and associated scripts. Local mode uses files for both hostnames.
+
+After the site owner reports deployment, run `python first-cent/check_routes.py --public` and then `python first-cent/check_release.py --public` for a small public sample. Add `--full` to the second command for all release comparisons. The public checks issue HTTPS GETs only. Compare against the exact deployed revision. Record both the expected and returned hashes and inspect content differences such as CDN transformations. A generic app shell, dropped path or unexpected redirect is a failure. Exit 2 means unavailable evidence when no mismatch is confirmed.
+
+For acceptance, open the deployed guide in English and a right-to-left locale. Check question deep links, locale switching, the document preview and the return to review. Verify the deployed build independently of GitHub. Keep the local preview separate from any later authorized checkout. Never publish customer inputs, payment proofs or secrets to this repository.

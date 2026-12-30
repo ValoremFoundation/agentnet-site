@@ -1,0 +1,40 @@
+¿Cuánto cuesta la extracción?|Se proponen 0,01 USDC por documento apto en JSON. La prueba es gratuita y el cobro está desactivado.
+¿Necesito una cartera para ver el pago?|No. El importe actual es 0 USDC. No se pide firma.
+¿Cómo lo pruebo sin cartera?|Usa la factura de ejemplo, revisa los campos y descarga el informe.
+¿Cómo sé si funciona en producción?|Comprueba el estado del servicio y las pruebas de publicación. Una demostración no garantiza la entrega.
+¿Qué es una compra completada?|Un comprador externo autoriza el pago, se liquida una vez, se entrega el resultado y se concilian el recibo y las cuentas.
+¿Cómo preparo el texto?|Usa una línea por campo, por ejemplo Referencia: A12. Añade fecha en formato AAAA-MM-DD, emisor, total y moneda.
+¿Se admiten archivos PDF?|Copia el texto o abre un archivo de texto UTF-8 de hasta 32 KiB en el comprobador. No lee PDF directamente.
+¿Y si hay dos totales?|Comprueba las etiquetas repetidas y distingue el subtotal del importe final antes de importar.
+¿El informe incluye los valores?|El informe marca campos detectados. El archivo de resultados sí contiene valores. Guárdalo en privado.
+¿Se envía el texto a un servicio de IA?|No. La comprobación local revisa formatos, pero no certifica la autenticidad ni la deuda.
+¿Cómo pido ofertas comparables?|Usa las mismas cantidades, ubicación, fechas y alcance. Pide transporte, impuestos, exclusiones y vigencia por separado.
+¿Qué debe incluir una solicitud de maquinaria?|Tarea, cantidad, lugar, restricciones, fechas, operador, transporte y capacidad por escrito.
+¿Cómo fijo el plazo de respuesta?|Reserva tiempo para aclaraciones antes del servicio. El generador rechaza fechas de respuesta posteriores.
+¿Se avisa a proveedores automáticamente?|No. Obtienes un borrador privado. Revisa los permisos antes de contactar.
+¿Qué añade el resumen de 9 USD?|El generador gratuito ordena tus datos. El servicio bajo solicitud propone revisar omisiones y criterios de aceptación. Confirma precio y plazo.
+¿Cómo busco una grúa en Laredo?|Busca Laredo en el directorio y verifica el equipo, la ubicación y la fecha con cada empresa.
+¿Una grúa de almacén sirve para otra obra?|No lo des por hecho. Pide confirmación escrita del desplazamiento y alcance.
+¿Figurar en la lista garantiza disponibilidad?|No. Pide confirmación fechada del equipo, cantidad, zona y periodo.
+¿Qué debe incluir una preselección?|Motivos de selección, fuentes recientes, contacto autorizado y dudas sobre capacidad o plazos.
+¿Y si no hay resultados?|Revisa la ortografía y amplía la búsqueda. El directorio es limitado y no representa todo el mercado.
+¿Cómo comparo gastos de envío distintos?|Suma el envío al precio de cada oferta y verifica moneda, cantidades y exclusiones.
+¿Y si cambia el tamaño del paquete?|Divide el coste entregado por las unidades útiles. Incluye mínimos y sobrantes.
+¿Elijo el presupuesto más bajo?|Compara plazos, asistencia y alcance. Añade cualquier coste obligatorio omitido.
+¿Cómo compruebo el total?|Multiplica unidades por precio, suma impuestos y envío y resta descuentos una sola vez.
+¿Cómo estimo el coste mensual?|Multiplica los documentos aptos por la tarifa propuesta. No incluye comisiones externas ni reserva fondos.
+¿Qué puedo ofrecer?|Un servicio o dato que puedas distribuir. Indica zona, plazo, resultado y límites.
+¿Cómo pruebo mi perfil?|Indica empresa, zona, servicio y tarifa. Revisa el borrador y descarga el JSON.
+¿Descargar el perfil lo publica?|No. La publicación requiere una revisión y autorización independientes.
+¿Puedo vender información sobre disponibilidad?|Solo con derechos suficientes. Indica fecha, alcance, caducidad y posibles cambios.
+¿Cómo explico mi tarifa?|Especifica unidad, mínimos, transporte, inclusiones, exclusiones y vigencia.
+¿Cómo descubro la extracción por MCP?|Ejecuta python3 review_checkout.py --discover invoice en el repositorio. Solo consulta condiciones.
+¿Cómo llego al pago en una llamada?|Tras iniciar MCP, usa agentnet.checkout con document_extract. Solo revisa las condiciones.
+¿Cómo busco en el catálogo?|Usa agentnet.discover con factura. Pasa next_offset como offset hasta recibir null y revisa agentnet.describe.
+¿Puedo enviar la factura por MCP?|No. El ejemplo de pago solo acepta el identificador del servicio.
+¿Operación y oferta son lo mismo?|Una operación identifica una función. La oferta define entrega, disponibilidad y condiciones comerciales.
+¿Por qué aparece 10000?|Con seis decimales, 10000 unidades equivalen a 0,01 USDC. Ahora se deben 0 USDC.
+¿Puedo pagar si faltan los requisitos x402?|No. Si los requisitos son null o checkout_enabled es false, detente.
+¿Qué debo comprobar antes de autorizar?|Servicio, importe exacto, activo, red, destinatario, vencimiento y límites del mandato.
+¿Qué hago si se agota el tiempo?|Consulta el estado del pedido original antes de reintentar para evitar un pago duplicado.
+¿El recibo de prueba acredita el pago?|No. DEMO- identifica un ejemplo sin liquidación, con importe cero y sin referencia de pago.

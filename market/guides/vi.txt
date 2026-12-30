@@ -1,0 +1,40 @@
+Trích xuất giá bao nhiêu?|Dự kiến 0,01 USDC mỗi tài liệu sang JSON. Xem trước miễn phí, chưa mở thanh toán.
+Cần ví không?|Không. Phải trả 0 USDC, không cần ký.
+Thử thế nào?|Chọn hóa đơn mẫu và tải báo cáo.
+Dịch vụ đã hoạt động?|Kiểm tra trạng thái và bằng chứng vận hành thực tế.
+Khi nào mua thành công?|Khách ngoài ủy quyền, quyết toán một lần, giao kết quả, cấp biên nhận và đối soát.
+Định dạng nào?|Mỗi dòng một trường như Reference: A12. Ngày YYYY-MM-DD.
+Nhận PDF không?|Dán văn bản hoặc dùng tệp UTF-8 tối đa 32 KiB.
+Hai tổng tiền?|Phân biệt tạm tính và tổng cuối với bản gốc.
+Báo cáo có giá trị gốc?|Chỉ có chỉ báo. Bảo vệ tệp kết quả riêng có dữ liệu.
+Gửi cho AI không?|Không. Kiểm tra định dạng tại máy, không xác thực chứng từ.
+So báo giá thế nào?|Cùng số lượng, nơi, ngày và phạm vi. Tách thuế và vận chuyển.
+Yêu cầu thiết bị cần gì?|Việc, số lượng, lối vào, ngày, người vận hành và vận chuyển.
+Hạn phản hồi?|Dành thời gian làm rõ trước ngày dùng.
+Tự gửi không?|Không. Kiểm tra quyền liên hệ trước khi gửi bản nháp.
+Bản tóm tắt 9 USD thêm gì?|Dự kiến rà soát thiếu sót và tiêu chí nghiệm thu. Xác nhận giá và hạn.
+Cần cẩu ở Laredo?|Tìm Laredo rồi xác nhận loại máy, vị trí và ngày.
+Cẩu kho ra công trường?|Yêu cầu xác nhận bằng văn bản về khả năng di chuyển.
+Có hàng không?|Xin xác nhận có ngày về lượng, khu vực và thời hạn.
+Danh sách tốt cần gì?|Lý do, nguồn mới, liên hệ được phép và điểm chưa rõ.
+Không có kết quả?|Mở rộng tìm kiếm. Danh mục chưa đầy đủ.
+Phí giao khác nhau?|Cộng phí vào từng giá cùng tiền tệ và số lượng.
+Quy cách khác nhau?|Chia tổng giao tận nơi cho số đơn vị dùng được.
+Chọn rẻ nhất?|Xét thời gian, hỗ trợ, khoản loại trừ và phí thiếu.
+Kiểm tổng thế nào?|Lượng nhân đơn giá cộng thuế và vận chuyển trừ chiết khấu.
+Chi phí lặp lại?|Số tài liệu hợp lệ nhân giá dự kiến, chưa gồm phí ngoài.
+Có thể bán gì?|Dịch vụ hoặc dữ liệu được phép với thời gian, khu vực và giới hạn.
+Xem gian hàng?|Nhập công ty, khu vực, dịch vụ và giá rồi lưu nháp JSON.
+Xuất là đăng?|Không. Cần xác minh và cho phép.
+Bán dữ liệu tồn kho?|Cần quyền phân phối. Ghi thời điểm, hạn và phạm vi.
+Ghi giá thế nào?|Đơn vị, tối thiểu, vận chuyển, khoản gồm và loại trừ, hiệu lực.
+Tìm qua MCP?|Chạy python3 review_checkout.py --discover invoice trong kho mã.
+Xem bằng một lệnh?|Sau khi khởi tạo gọi agentnet.checkout với document_extract. Không thu phí.
+Duyệt danh mục?|Gọi agentnet.discover với next_offset làm offset đến null. Kiểm tra agentnet.describe.
+Đính kèm hóa đơn?|Không. Chỉ gửi mã dịch vụ để xem.
+Thao tác hay sản phẩm?|Sản phẩm bổ sung kết quả, trạng thái và điều kiện cho thao tác.
+Vì sao 10000?|Sáu chữ số thập phân cho 0,01 USDC. Hiện không phải trả.
+Thiếu yêu cầu x402?|Dừng nếu là null hoặc checkout_enabled là false.
+Trước khi cho phép?|Kiểm tra dịch vụ, số tiền, tài sản, mạng, bên nhận, hạn và giới hạn.
+Hết thời gian?|Kiểm tra đơn gốc trước khi thử lại.
+Demo chứng minh thanh toán?|Không. DEMO- có giá trị bằng không và không quyết toán.

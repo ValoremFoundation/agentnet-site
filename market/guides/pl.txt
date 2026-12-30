@@ -1,0 +1,40 @@
+Ile kosztuje odczyt?|Proponowana cena za dokument w JSON to 0,01 USDC. Podgląd bezpłatny, płatności wyłączone.
+Czy potrzebuję portfela?|Nie. Teraz 0 USDC, bez podpisu.
+Jak wypróbować?|Wybierz przykładową fakturę i pobierz raport pól.
+Czy usługa działa?|Sprawdź status i dowody wdrożenia. Demo nie wystarcza.
+Kiedy zakup jest zakończony?|Zewnętrzny nabywca zatwierdził płatność, rozliczono ją raz, dostarczono wynik i pokwitowanie oraz uzgodniono księgi.
+Format tekstu?|Jedno pole w wierszu, np. Reference: A12. Data RRRR-MM-DD.
+Czy można użyć PDF?|Skopiuj tekst lub użyj pliku UTF-8 do 32 KiB.
+Dwie sumy?|Odróżnij sumę częściową od końcowej i porównaj z oryginałem.
+Czy raport zawiera dane?|Tylko oznaczenia pól. Chroń osobny plik z wartościami.
+Czy dane trafiają do AI?|Nie. Lokalna kontrola formatu nie potwierdza autentyczności.
+Jak porównać oferty?|Podaj tę samą ilość, miejsce, daty i zakres. Rozdziel transport, podatki i wyłączenia.
+Zapytanie o sprzęt?|Podaj zadanie, ilość, dojazd, daty, operatora i transport.
+Termin odpowiedzi?|Zostaw czas na pytania przed usługą.
+Wysyłka automatyczna?|Nie. To szkic. Sprawdź uprawnienia do kontaktu.
+Co daje skrót za 9 USD?|Proponowana weryfikacja braków i kryteriów odbioru. Ustal koszt i termin.
+Dźwig w Laredo?|Wyszukaj Laredo i potwierdź sprzęt, miejsce oraz termin.
+Suwnica poza magazynem?|Uzyskaj pisemne potwierdzenie obsługi mobilnej.
+Czy dostawca jest dostępny?|Poproś o datowane potwierdzenie ilości, obszaru i okresu.
+Co zawiera lista kandydatów?|Uzasadnienie, aktualne źródła, dozwolony kontakt i niewiadome.
+Brak wyników?|Poszerz wyszukiwanie. Katalog jest ograniczony.
+Różny transport?|Dodaj koszt dostawy do każdej ceny przy tej samej walucie i ilości.
+Różne opakowania?|Podziel koszt z dostawą przez liczbę użytecznych sztuk.
+Najtańsza oferta?|Sprawdź terminy, wsparcie i pominięte koszty.
+Jak przeliczyć fakturę?|Ilość razy cena plus podatki i transport minus rabaty.
+Stałe koszty użycia?|Liczba dokumentów razy proponowana cena bez opłat zewnętrznych.
+Co oferować?|Usługi lub dane, do których masz prawa. Podaj zasięg, termin i ograniczenia.
+Podgląd profilu?|Wpisz firmę, obszar, usługę i cenę. Zapisz szkic JSON.
+Czy eksport publikuje?|Nie. Potrzebne są osobna kontrola i zgoda.
+Sprzedaż informacji o dostępności?|Tylko z prawem dystrybucji. Podaj czas, zakres i ważność.
+Jak podać cenę?|Jednostka, minimum, dostawa, zakres, wyłączenia i ważność.
+Wyszukiwanie przez MCP?|Uruchom python3 review_checkout.py --discover invoice w repozytorium.
+Jedno wywołanie?|Po inicjalizacji użyj agentnet.checkout z document_extract. Bez płatności.
+Jak przeszukać katalog?|Użyj agentnet.discover i przekazuj next_offset jako offset do null. Sprawdź agentnet.describe.
+Czy przesłać fakturę?|Nie. Do podglądu wystarczy identyfikator oferty.
+Operacja czy oferta?|Oferta dodaje wynik, dostępność i warunki do funkcji.
+Dlaczego 10000?|Przy sześciu miejscach po przecinku to 0,01 USDC. Teraz zero.
+Brak wymagań x402?|Przerwij przy null lub gdy checkout_enabled ma wartość false.
+Co sprawdzić przed zgodą?|Usługę, kwotę, aktywo, sieć, odbiorcę, termin i uprawnienia.
+Upłynął czas?|Przed ponowieniem sprawdź pierwotne zamówienie.
+Czy demo potwierdza płatność?|Nie. DEMO- oznacza zerową kwotę bez rozliczenia.

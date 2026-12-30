@@ -141,14 +141,18 @@ page('network','Network activity','Dated public catalog and commercial evidence.
 locales=records('locales.txt',14)
 draftlangs=records('languages.txt',4)
 assert set(locales)==set(draftlangs)|{'en','es','pt','fr','de','zh-Hans'} and len(locales)==20
+guide_names=records('guides/names.txt',29)
 choices=''.join(f'<a lang="{code}" href="check-{code}.html">{words[0]}</a>' for code,words in locales.items())
+guide_choices=''.join(f'<a lang="{code}" href="guide-{code}.html">{words[0]} · {guide_names[code][0]}</a>' for code,words in locales.items())
 page('languages','Languages','Explore the six localized journeys or test the 20-language invoice form.',
-     f'<section><small>Choose a language</small><h1>Check an invoice.</h1><h2>Full explorer</h2><div class="languages">{languages}</div><h2>20 language previews</h2><p>Drafts for review. Check an invoice, compare two quotes, draft a listing and inspect a service. Technical identifiers stay in English.</p><div class="directory">{choices}</div></section>')
+     f'<section><small>Choose a language</small><h1>Check an invoice.</h1><h2>Full explorer</h2><div class="languages">{languages}</div><h2>20 language previews</h2><p>Drafts for review. Check an invoice, compare two quotes, draft a listing and inspect a service. Technical identifiers stay in English.</p><div class="directory">{choices}</div><h2>Service guides and answers · Translation previews</h2><div class="directory">{guide_choices}</div></section>')
 journeys=records('journeys.txt',22)
-assert set(journeys)==set(locales)
+safety=records('review-copy.txt',8)
+assert set(journeys)==set(locales)==set(safety)
 local_template=(root/'locale_extra.template').read_text(encoding='utf8')
 def local_views(code,error,clear):
     find,quotes,profile,dev,price,delivery,calculate,company,service,area,preview,draft,confirm,search,empty,demo,paid,no,download,more,sum_label=journeys[code]
+    intro,privacy,recovery,files,expand,restart,language=safety[code]
     quote_fields=''.join(f'<article><small>{letter} · USD</small><label>{price}<input inputmode="decimal" maxlength="10" value="{p}"></label><label>{delivery}<input inputmode="decimal" maxlength="10" value="{d}"></label></article>' for letter,p,d in [('A',500,120),('B',570,25)])
     listing=''.join(f'<label>{label}<input autocomplete="off" dir="auto" maxlength="120"></label>' for label in (company,service,area,price))
     tabs=''.join(f'<a href="#{anchor}">{label}</a>' for anchor,label in [('invoice',locales[code][1]),('services',find),('quotes',quotes),('provider',profile),('developers',dev)])
@@ -161,15 +165,17 @@ for code,words in locales.items():
     fields=''.join(f'<label>{label}<input type="{kind}" maxlength="100" autocomplete="off" spellcheck="false" dir="auto" placeholder="{hint}"></label>' for label,kind,hint in zip(labels,['text','date','text','text','text'],['INV-304','','Example Works','245.00','USD']))
     alts=''.join(f'<link rel="alternate" hreflang="{lang}" href="{origin}check-{lang}.html">' for lang in locales)+f'<link rel="alternate" hreflang="x-default" href="{origin}languages.html">'
     direction='rtl' if code in ('ar','he') else 'ltr'
+    intro,privacy,recovery,files,expand,restart,language=safety[code]
     tabs,views,status=local_views(code,error,clear)
+    tabs+=f'<a href="guide-{code}.html">{guide_names[code][0]}</a>'
     html=f'''<!doctype html><html lang="{code}" dir="{direction}"><head><meta charset="utf-8"><title>{title} · AgentNet</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="{desc}">
 <link rel="canonical" href="{origin}check-{code}.html">{alts}<link rel="stylesheet" href="market.css"><script defer src="../explore/catalog.js"></script><script defer src="locale.js"></script></head>
 <body><header><a class="brand" href="index.html">◈ AgentNet</a><a href="languages.html">◎ {name}</a></header>
-<main id="main"><nav>{tabs}</nav><section id="invoice"><small lang="en">Translation preview · v2</small><h1>{title}</h1><p>{desc} · <bdi>0.01 USDC</bdi></p></section>
+<main id="main"><nav>{tabs}</nav><section id="invoice"><small lang="en">Translation preview · v3</small><h1>{title}</h1><p>{desc} · <bdi>0.01 USDC</bdi></p><details><summary>{intro}</summary><p>{privacy}</p><p>{files}</p></details></section>
 <div class="grid two"><article><button id="sample">{sample}</button>{fields}<button id="check">{check}</button> <button id="clear">{clear}</button></article>
-<article class="ticket"><p>{status}</p><h2><bdi>0 USDC</bdi></h2><output id="output" data-error="{error}" aria-live="polite" dir="auto"></output><button disabled id="review">{review}</button></article></div>
-{views}</main><footer>{choices}</footer></body></html>'''
+<article class="ticket"><p>{status}</p><h2><bdi>0 USDC</bdi></h2><output id="output" data-error="{error}" aria-live="polite" dir="auto"></output><button disabled id="review">{review}</button><p>{recovery}</p></article></div>
+{views}<button id="restart">{restart}</button></main><footer>{choices}</footer></body></html>'''
     (root/f'check-{code}.html').write_text(html,encoding='utf8')
 answers=(site/'first-cent/answers.txt').read_text(encoding='utf8').splitlines()
 for slug,(title,audience,desc,problem,sample,tip,cta,link,n) in segments.items():
@@ -181,3 +187,44 @@ for slug,(title,audience,desc,problem,sample,tip,cta,link,n) in segments.items()
     <section class="grid two"><article><h2>What to check next</h2><p>{esc(tip)}</p><a href="trust.html">How the preview handles data →</a></article>
     <article><h2>{esc(question)}</h2><p>{esc(answer)}</p><a href="../first-cent/index.html#answer-{n}">Read related answers →</a></article></section>'''
     page(slug,title,desc,section,'<script type="application/ld+json">'+json.dumps(schema).replace('<',r'\u003c')+'</script>')
+
+# Noindex until individual language review. Preserve technical IDs across locales.
+product_ids=json.loads((root/'guides/products.json').read_text(encoding='utf8'))
+assert len(product_ids)==23 and set(product_ids)==set(pages)|set(planned)
+assert set(guide_names)==set(locales)
+for code,words in locales.items():
+    guide,faq,soon,local,request,*titles=guide_names[code]
+    status_labels={'Planned':soon,'Local tests':local,'Request only':request}
+    source=site/'first-cent/answers.txt' if code=='en' else root/f'guides/{code}.txt'
+    rows=records(source,2)
+    assert len(rows)==40,code
+    direction='rtl' if code in ('ar','he') else 'ltr'
+    find,quotes,profile,dev=journeys[code][:4]
+    links={'invoice':words[1],'services':find,'quotes':quotes,'provider':profile,'developers':dev}
+    def back(anchor):
+        return f'<a href="check-{code}.html#{anchor}">{esc(links[anchor])} ↗</a>'
+    entries=[]
+    for key,title in zip(product_ids,titles,strict=True):
+        state=status_labels[index[key][1]]
+        price='0.01 USDC' if key=='document_extract' else (f"USD {reports[key]['usd_cents']//100}" if key in reports else '')
+        action={'document_extract':'invoice','supplier_search':'services','quote-comparison':'quotes'}.get(key)
+        entries.append(f'''<article id="product-{key}" data-offer="{key}"><small>{esc(state)} <bdi>{price}</bdi></small>
+<h3>{esc(title)}</h3><a href="{key}.html"><bdi dir="ltr">{key} ↗ EN</bdi></a><p>{back(action) if action else ''}</p></article>''')
+    answers=[]
+    for n,(q,(a,)) in enumerate(rows.items(),1):
+        anchor=['invoice','invoice','services','services','quotes','provider','developers','developers'][(n-1)//5]
+        answers.append(f'<details id="q-{n}"><summary>{n} · {esc(q)}</summary><p dir="auto">{esc(a)}</p>{back(anchor)} · <a href="#q-{n}">#{n}</a></details>')
+    alts=''.join(f'<link rel="alternate" hreflang="{lang}" href="{origin}guide-{lang}.html">' for lang in locales)
+    switch=''.join(f'<a lang="{lang}" href="guide-{lang}.html">{esc(w[0])}</a>' for lang,w in locales.items())
+    html=f'''<!doctype html><html lang="{code}" dir="{direction}"><head><meta charset="utf-8"><title>{guide} · {faq} · AgentNet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="canonical" href="{origin}guide-{code}.html">{alts}<link rel="alternate" hreflang="x-default" href="{origin}languages.html">
+<link rel="stylesheet" href="market.css"><script defer src="guide.js"></script><style>main{{overflow-wrap:anywhere}}summary{{cursor:pointer;padding-block:1rem;font-weight:600}}details{{border-bottom:1px solid #7775;padding-bottom:.6rem}}[hidden]{{display:none!important}}:target{{outline:2px solid currentColor;outline-offset:3px;scroll-margin-top:6rem}}</style></head>
+<body><header><a class="brand" href="index.html">◈ AgentNet</a><a href="#langs">◎ {words[0]}</a></header>
+<main id="main"><nav>{back('invoice')}<a href="#faq">{faq} · 40</a><a href="#offers">{find} · 23</a></nav>
+<section><small lang="en">Translation preview</small><h1>{guide}</h1><p>{journeys[code][15]} · <bdi>0 USDC</bdi> · {journeys[code][16]} — {journeys[code][17]}</p>
+<form hidden role="search"><label>{faq} / {find}<input type="search" dir="auto" maxlength="100" placeholder="document_extract"></label><button type="reset">{words[10]}</button> <output aria-live="polite" data-empty="{journeys[code][14]}"></output></form></section>
+<section id="faq"><h2>{faq}</h2>{''.join(answers)}</section>
+<section id="offers"><h2>{find}</h2><p>{journeys[code][19]}</p><div class="grid">{''.join(entries)}</div></section>
+<section id="langs"><h2>◎ {words[0]}</h2><div class="directory">{switch}</div></section></main></body></html>'''
+    (root/f'guide-{code}.html').write_text(html,encoding='utf8')
