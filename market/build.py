@@ -145,10 +145,12 @@ choices=''.join(f'<a lang="{code}" href="check-{code}.html">{words[0]}</a>' for 
 page('languages','Languages','Explore the six localized journeys or test the 20-language invoice form.',
      f'<section><small>Choose a language</small><h1>Check an invoice.</h1><h2>Full explorer</h2><div class="languages">{languages}</div><h2>20 language previews</h2><p>Drafts for review. Check an invoice, compare two quotes, draft a listing and inspect a service. Technical identifiers stay in English.</p><div class="directory">{choices}</div></section>')
 journeys=records('journeys.txt',22)
-assert set(journeys)==set(locales)
+safety=records('review-copy.txt',8)
+assert set(journeys)==set(locales)==set(safety)
 local_template=(root/'locale_extra.template').read_text(encoding='utf8')
 def local_views(code,error,clear):
     find,quotes,profile,dev,price,delivery,calculate,company,service,area,preview,draft,confirm,search,empty,demo,paid,no,download,more,sum_label=journeys[code]
+    intro,privacy,recovery,files,expand,restart,language=safety[code]
     quote_fields=''.join(f'<article><small>{letter} · USD</small><label>{price}<input inputmode="decimal" maxlength="10" value="{p}"></label><label>{delivery}<input inputmode="decimal" maxlength="10" value="{d}"></label></article>' for letter,p,d in [('A',500,120),('B',570,25)])
     listing=''.join(f'<label>{label}<input autocomplete="off" dir="auto" maxlength="120"></label>' for label in (company,service,area,price))
     tabs=''.join(f'<a href="#{anchor}">{label}</a>' for anchor,label in [('invoice',locales[code][1]),('services',find),('quotes',quotes),('provider',profile),('developers',dev)])
@@ -161,15 +163,16 @@ for code,words in locales.items():
     fields=''.join(f'<label>{label}<input type="{kind}" maxlength="100" autocomplete="off" spellcheck="false" dir="auto" placeholder="{hint}"></label>' for label,kind,hint in zip(labels,['text','date','text','text','text'],['INV-304','','Example Works','245.00','USD']))
     alts=''.join(f'<link rel="alternate" hreflang="{lang}" href="{origin}check-{lang}.html">' for lang in locales)+f'<link rel="alternate" hreflang="x-default" href="{origin}languages.html">'
     direction='rtl' if code in ('ar','he') else 'ltr'
+    intro,privacy,recovery,files,expand,restart,language=safety[code]
     tabs,views,status=local_views(code,error,clear)
     html=f'''<!doctype html><html lang="{code}" dir="{direction}"><head><meta charset="utf-8"><title>{title} · AgentNet</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="{desc}">
 <link rel="canonical" href="{origin}check-{code}.html">{alts}<link rel="stylesheet" href="market.css"><script defer src="../explore/catalog.js"></script><script defer src="locale.js"></script></head>
 <body><header><a class="brand" href="index.html">◈ AgentNet</a><a href="languages.html">◎ {name}</a></header>
-<main id="main"><nav>{tabs}</nav><section id="invoice"><small lang="en">Translation preview · v2</small><h1>{title}</h1><p>{desc} · <bdi>0.01 USDC</bdi></p></section>
+<main id="main"><nav>{tabs}</nav><section id="invoice"><small lang="en">Translation preview · v3</small><h1>{title}</h1><p>{desc} · <bdi>0.01 USDC</bdi></p><details><summary>{intro}</summary><p>{privacy}</p><p>{files}</p></details></section>
 <div class="grid two"><article><button id="sample">{sample}</button>{fields}<button id="check">{check}</button> <button id="clear">{clear}</button></article>
-<article class="ticket"><p>{status}</p><h2><bdi>0 USDC</bdi></h2><output id="output" data-error="{error}" aria-live="polite" dir="auto"></output><button disabled id="review">{review}</button></article></div>
-{views}</main><footer>{choices}</footer></body></html>'''
+<article class="ticket"><p>{status}</p><h2><bdi>0 USDC</bdi></h2><output id="output" data-error="{error}" aria-live="polite" dir="auto"></output><button disabled id="review">{review}</button><p>{recovery}</p></article></div>
+{views}<button id="restart">{restart}</button></main><footer>{choices}</footer></body></html>'''
     (root/f'check-{code}.html').write_text(html,encoding='utf8')
 answers=(site/'first-cent/answers.txt').read_text(encoding='utf8').splitlines()
 for slug,(title,audience,desc,problem,sample,tip,cta,link,n) in segments.items():

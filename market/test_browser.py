@@ -104,6 +104,10 @@ with sync_playwright() as pw:
         assert p.is_disabled('#review') and not p.inner_text('#output')
         p.click('#clear')
         assert p.locator('[hreflang]').count()==21
+        p.fill('#query','')
+        assert p.inner_text('#found')=='12 / 298'
+        p.click('#expand')
+        assert p.locator('#matches a').count()==24
         p.fill('#query','supplier_search')
         assert json.loads(p.inner_text('#example'))['params']['arguments']['offer']=='supplier_search'
         p.click('#calculate')
@@ -112,6 +116,10 @@ with sync_playwright() as pw:
             field.fill('Example')
         p.click('#preview')
         assert p.is_visible('#download')
+        p.click('#restart')
+        assert p.input_value('#query')=='document_extract'
+        assert not p.inner_text('#comparison')
+        assert not p.locator('#provider input').first.input_value()
         p.click('#discard')
         assert not p.inner_text('#listing') and p.is_hidden('#download')
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),lang.name

@@ -27,6 +27,7 @@ jobs:
           node explore/test_market.mjs
           python first-cent/test_pair.py
           python first-cent/check_routes.py
+          python first-cent/check_release.py > "$RUNNER_TEMP/release-local.json"
       - run: |
           python -m pip install playwright==1.52.0
           python -m playwright install --with-deps chromium
