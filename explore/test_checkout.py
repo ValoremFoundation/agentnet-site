@@ -9,6 +9,35 @@ def save(page,button):
         page.click(button)
     return json.loads(event.value.path().read_text(encoding='utf8'))
 
+def direct_checkout(page, path):
+    page.set_viewport_size({'width':320,'height':720})
+    page.goto(path.resolve().as_uri()+'#checkout')
+    assert page.is_visible('#terms') and page.is_visible('#reviewSample')
+    assert page.is_hidden('#demo') and page.is_disabled('#demo')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.click('#reviewSample')
+    assert page.is_visible('#delivery') and page.is_hidden('#reviewStart')
+    assert page.evaluate('document.activeElement.id')=='resultTitle'
+    result=save(page,'#save')
+    receipt=save(page,'#receipt')
+    assert result['sample'] and result['fields']['reference']=='INV-2048'
+    assert receipt['sample'] and receipt['paid'] is False and receipt['amount_atomic']=='0'
+    page.click('#again')
+    assert page.is_visible('#reviewSample') and page.is_hidden('#delivery')
+    page.click('#reviewInput')
+    assert page.evaluate('document.activeElement.id')=='document'
+    private='Invoice: AN-0001\nIssuer: AgentNet Test Supplier\nDate: 2026-12-30\nTotal: 1250.00\nCurrency: USD'
+    page.fill('#document',private)
+    assert page.is_hidden('#reviewSample') and not page.text_content('#demoId')
+    page.click('#reviewInput')
+    assert page.input_value('#document')==private
+    page.click('#run')
+    page.click('#demo')
+    assert save(page,'#save')['fields']==dict(reference='AN-0001',issuer='AgentNet Test Supplier',
+        date='2026-12-30',total='1250.00',currency='USD')
+    assert 'AN-0001' not in json.dumps(save(page,'#receipt'))
+    page.click('#again')
+
 def exercise(page):
     page.click('#review')
     assert page.is_disabled('#demo')
@@ -59,6 +88,7 @@ if __name__=='__main__':
         for path in paths:
             page.goto(path.resolve().as_uri())
             exercise(page)
+            direct_checkout(page,path)
         assert errors==[],errors
         browser.close()
         print('6 locales, 24 layouts, repeat demo, result/receipt, reset and no HTTP passed')
