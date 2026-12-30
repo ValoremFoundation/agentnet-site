@@ -106,6 +106,14 @@
       fields:Object.fromEntries(keys.map((k,i)=>[k,flags[i]?'detected':'review']))}:null;
   }
   let extraction=null, receipt=null;
+  // A checkout deep link can arrive without a document. Keep the sample
+  // action separate from any future purchase and preserve any user draft.
+  function reviewStart(){
+    el('reviewStart').hidden=!!extraction;
+    el('reviewSample').hidden=input.value.length!==0;
+    el('demo').hidden=!extraction;
+    el('back').hidden=!extraction;
+  }
   function resetOrder(){
     extraction=null;
     receipt=null;
@@ -127,6 +135,7 @@
     el('terms').hidden=location.hash!=='#checkout';
     el('review').setAttribute('aria-expanded',String(!el('terms').hidden));
     paint(null);
+    reviewStart();
   }
   function run(){
     const value=input.value;
@@ -145,6 +154,7 @@
           needs_review:keys.filter((key,i)=>!flags[i])
         };
         el('demo').disabled=false;
+        reviewStart();
         el('hint').hidden=true;
       }
     }
@@ -157,6 +167,15 @@
     input.value=['INV-2048','2026-12-29','Example Co.','125.00','USD'].map((v,i)=>words[10+i]+': '+v).join('\n');
     invalidate(true);
     run();
+  };
+  el('reviewSample').onclick=()=>{
+    if(input.value || extraction) return;
+    el('sample').click();
+    if(sample && extraction?.mode==='local_demo') showDemo();
+  };
+  el('reviewInput').onclick=()=>{
+    input.focus({preventScroll:true});
+    input.scrollIntoView({block:'center'});
   };
   el('file').onchange=async e=>{
     const file=e.target.files[0];
@@ -189,7 +208,7 @@
   el('save').onclick=()=>download(receipt && extraction,'agentnet-demo-result.json');
   el('receipt').onclick=()=>download(receipt,'agentnet-demo-receipt.json');
   el('again').onclick=()=>el('clear').click();
-  el('demo').onclick=()=>{
+  function showDemo(){
     if(!extraction) return;
     if(!receipt){
       const bytes=crypto.getRandomValues(new Uint8Array(8));
@@ -216,6 +235,7 @@
     el('resultTitle').focus({preventScroll:true});
     el('delivery').scrollIntoView({block:'start'});
   };
+  el('demo').onclick=showDemo;
   el('review').onclick=()=>{
     el('terms').hidden=!el('terms').hidden;
     el('review').setAttribute('aria-expanded',String(!el('terms').hidden));

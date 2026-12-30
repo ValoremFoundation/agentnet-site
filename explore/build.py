@@ -82,6 +82,10 @@ for raw in langs:
       <div class="bill"><div class="row">{c[18]}<em>{d[16]}</em></div>
       <div class="row">{d[2]}<strong>0.00 USDC</strong></div></div>
       <p>{c[20]}</p><p id="hint">{d[4]}</p>
+      <div id="reviewStart" hidden>
+        <button id="reviewSample" class="primary" aria-controls="delivery">{c[4]}</button>
+        <button id="reviewInput" aria-controls="document">{c[25]}</button>
+      </div>
       <button id="demo" class="primary" disabled>{d[3]}</button>
       <button id="back">{c[26]}</button>
     </div></div></aside></div>
