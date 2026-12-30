@@ -1,5 +1,8 @@
 name: Public preview browser tests
-on: pull_request
+on:
+  pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -28,7 +31,7 @@ jobs:
           node explore/test_market.mjs
           python first-cent/test_pair.py
           python first-cent/check_routes.py
-          python first-cent/check_release.py > "$RUNNER_TEMP/release-local.json"
+          python first-cent/check_release.py --full > "$RUNNER_TEMP/release-local.json"
       - run: |
           python -m pip install playwright==1.52.0
           python -m playwright install --with-deps chromium
@@ -40,3 +43,27 @@ jobs:
           python explore/test_sourcing.py
           python explore/test_market.py
           python first-cent/test_launch.py
+  registry:
+    name: Compare site with flagship MCP
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: site
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: ValoremFoundation/agentnet
+          ref: main
+          path: registry
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          git -C site rev-parse HEAD
+          git -C registry rev-parse HEAD
+          cmp site/market/guides/products.json registry/catalog/products.json
+          python registry/check_public.py site --release
+          python site/first-cent/check_pair.py registry
