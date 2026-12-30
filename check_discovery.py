@@ -19,7 +19,11 @@ def require(condition, message):
 
 catalog = read("agentnet-catalog.json")
 require(catalog == read(".well-known/agentnet-catalog.json"), "stale mirror")
-records = json.loads(catalog)["capabilities"]
+archive = json.loads(catalog)
+require(archive["historical_only"] is True and archive["checkout_enabled"] is False
+        and archive["payment"] is None and archive["current_offers"] == "https://agentnet.advalorem.io/catalog.json",
+        "historical registry must not publish payment instructions")
+records = archive["capabilities"]
 owners = {}
 short, full = read("llms.txt"), read("llms-full.txt")
 for surface in (short, full):

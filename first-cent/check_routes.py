@@ -95,7 +95,7 @@ def fetch(target, get):
         if not expected.path.endswith('.js'):
             path_ok = parsed.path.removesuffix('index.html') == expected.path.removesuffix('index.html')
         if (parsed.scheme != 'https' or parsed.netloc not in {urlsplit(ORIGIN).netloc, urlsplit(DEST).netloc}
-                or parsed.query or not path_ok
+                or parsed.query != expected.query or not path_ok
                 or parsed.fragment != expected.fragment):
             return 'FAIL unexpected destination'
         try:

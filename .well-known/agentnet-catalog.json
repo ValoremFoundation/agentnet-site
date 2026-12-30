@@ -3,15 +3,10 @@
   "content_frozen_at": "2026-08-31T19:28:39+00:00",
   "property": "agentic.advalorem.io",
   "record_count": 105,
-  "payment": {
-    "protocol": "x402",
-    "version": "1",
-    "network": "eip155:8453",
-    "network_label": "Base",
-    "token": "USDC",
-    "pay_to": "0x467032Df0e31198ccAC0EF4457B08C65e74C49Db",
-    "facilitator": "https://facilitator.heurist.xyz"
-  },
+  "historical_only": true,
+  "checkout_enabled": false,
+  "current_offers": "https://agentnet.advalorem.io/catalog.json",
+  "payment": null,
   "canonical_states": {
     "GREEN": 59,
     "UPSTREAM_BLOCKED": 3,
