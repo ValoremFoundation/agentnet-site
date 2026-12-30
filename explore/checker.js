@@ -6,7 +6,7 @@
   const size=value=>new TextEncoder().encode(value).length;
   const limit=32768;
   const keys=['reference','date','issuer','total','currency'];
-  const labels=[
+  const fieldPatterns=[
     /^(?:reference|ref\.?|invoice(?:\s*(?:no\.?|number|#))?|po(?: number)?|purchase order|rfq|quote|referencia|referência|référence|referenz|rechnungsnummer|编号|发票号)$/iu,
     /^(?:date|invoice date|issue date|fecha|data|datum|日期|开票日期)$/iu,
     /^(?:issuer|vendor|supplier|seller|emisor|emissor|émetteur|aussteller|lieferant|开票方|供应商)$/iu,
@@ -26,7 +26,7 @@
     for(const line of text.normalize('NFKC').split(/[\r\n]+/)){
       const pair=/^([^:]{1,45}):(.*)$/.exec(line.trim());
       if(!pair) continue;
-      const i=labels.findIndex(re=>re.test(pair[1].trim()));
+      const i=fieldPatterns.findIndex(re=>re.test(pair[1].trim()));
       if(i>=0) buckets[i].push(pair[2].trim());
     }
     const single=buckets.map(list=>list.length===1 && !placeholder.test(list[0])?list[0]:'');
@@ -42,6 +42,50 @@
     single[4]=codes[0];
     return {flags, values:keys.map((key,i)=>flags[i]?single[i]:null)};
   }
+  // Batch review shares the single-document parser. Discard values after comparison.
+  function batchFlags(text){
+    if(size(text)>limit || /[\x00-\x08\x0B\x0C\x0E-\x1F]/.test(text))return null;
+    const docs=text.split(/^[ \t]*---[ \t]*\r?$/m);
+    if(docs.length<2 || docs.length>10 || docs.some(d=>!d.trim()))return null;
+    const seen=new Map();
+    return docs.map((doc,i)=>{
+      const {flags,values}=analyze(doc);
+      const key=flags[0] && flags[2] ? JSON.stringify([values[2],values[0]]).toLowerCase():null;
+      const duplicate=key && seen.get(key);
+      if(key && !duplicate)seen.set(key,i+1);
+      return {missing:keys.filter((_,j)=>!flags[j]),duplicate:duplicate||null};
+    });
+  }
+  const batch=element('details','');
+  batch.id='batch';
+  const area=element('textarea','');
+  area.spellcheck=false;
+  area.autocomplete='off';
+  area.setAttribute('aria-label',labels[17]);
+  const sampleBatch=element('button',labels[23]);
+  const checkBatch=element('button',labels[19]);
+  const clearBatch=element('button',labels[22]);
+  const result=element('pre','');
+  result.setAttribute('aria-live','polite');
+  area.oninput=()=>{result.textContent=''};
+  sampleBatch.onclick=()=>{
+    const demo='Reference: INV-110\nDate: 2026-12-01\nIssuer: Example Co\nTotal: 12 USD';
+    area.value=[demo,demo,'Issuer: Example Co\nReference: INV-111'].join('\n---\n');
+    area.oninput();
+  };
+  clearBatch.onclick=()=>{area.value='';area.oninput()};
+  checkBatch.onclick=()=>{
+    const report=batchFlags(area.value);
+    result.textContent=report?report.map(({missing,duplicate},i)=>
+      '#'+(i+1)+' · '+labels[24]+' '+(5-missing.length)+'/5'+
+      (duplicate?' · '+labels[20]+' #'+duplicate:'')+
+      (missing.length?' · '+labels[21]+' '+missing.map(k=>words[10+keys.indexOf(k)]).join(', '):'')
+    ).join('\n'):labels[18];
+  };
+  batch.append(element('summary',labels[17]),element('p',labels[18]+' '+labels[16]),
+    area,sampleBatch,checkBatch,clearBatch,result);
+  el('check').append(batch);
+  window.addEventListener('pagehide',clearBatch.onclick);
   let report=null, revision=0, sample=false;
   function paint(flags){
     const count=flags?.filter(Boolean).length||0;

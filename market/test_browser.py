@@ -1,0 +1,55 @@
+"""Local browser regression. Run with Playwright and Chromium."""
+from pathlib import Path
+import os, json
+from playwright.sync_api import sync_playwright
+
+root=Path(__file__).resolve().parent
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+    p=browser.new_page()
+    p.set_default_timeout(5000)
+    failures=[]
+    p.on('pageerror',lambda e:failures.append(str(e)))
+    p.on('request',lambda r:failures.append(r.url) if r.url.startswith('http') else None)
+    p.route('http*://**/*',lambda r:r.abort())
+    for width in [390,768,1440]:
+        p.set_viewport_size({'width':width,'height':844})
+        for path in sorted(root.glob('*.html')):
+            p.goto(path.as_uri())
+            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width,path.name)
+    p.goto((root/'operation.html').as_uri()+'?id=document_extract')
+    assert json.loads(p.inner_text('#operation pre'))['params']=={'name':'agentnet.describe','arguments':{'offer':'document_extract'}}
+    p.goto((root/'operation.html').as_uri()+'?id=bogus')
+    assert not p.locator('#operation pre').count()
+    p.goto((root/'tools.html').as_uri())
+    assert p.locator('#menu button').count()==5
+    for b in p.locator('#menu button').all():
+        b.click()
+        assert p.inner_text('#answer')
+        p.locator('#inputs input').first.fill('')
+        assert not p.inner_text('#answer')
+    p.goto((root/'workspace.html').as_uri())
+    for form,fields,button in [('request',dict(need='Lift',area='TX',deadline='2099-01-01',budget='4242',price='4500'),'export'),
+                               ('listing',dict(business='Example',service='Lift',area='TX',terms='By request',checked='2026-01-01',rights='Sample'),'save')]:
+        for name,value in fields.items():
+            p.fill(f'#{form} [name={name}]',value)
+        p.click(f'#{form} button')
+        assert p.is_visible('#'+button)
+        assert '4242' not in p.inner_text('#message')
+        with p.expect_download() as d:
+            p.click('#'+button)
+        content=d.value.path().read_text(encoding='utf8')
+        if form=='listing':
+            listing=json.loads(content)
+            assert listing['published'] is False and listing['verified'] is False
+        else:
+            assert '4242' not in content and 'Lift' in content
+        p.fill(f'#{form} [name=area]','NY')
+        assert p.is_hidden('#'+button) and p.eval_on_selector('#'+button,'b=>b.onclick===null')
+    p.set_input_files('#file',{'name':'paid.json','mimeType':'application/json','buffer':b'{"paid":true}'})
+    p.wait_for_selector('#verdict:has-text("Choose a valid")')
+    p.click('#reset')
+    assert not p.locator('#list li').count()
+    assert not failures,failures
+    browser.close()
+print('PASS marketplace layouts, inspection, calculators, drafts and receipt rejection')

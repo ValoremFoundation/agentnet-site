@@ -1,0 +1,6 @@
+<section><small>Free / On this device</small><h1>Check the numbers before you commit.</h1><p>Estimate costs, inspect a purchase order or prepare a request. No upload, contact or payment.</p>
+<nav id="menu" aria-label="Choose a calculator"></nav></section>
+<div class="grid two"><article><form id="calc" autocomplete="off"><h2 id="name"></h2><div id="inputs"></div><button>Calculate →</button></form></article>
+<article class="ticket"><small>Local calculation</small><output id="answer" aria-live="polite"></output><a id="next"></a><p>Use comparable quotes in one currency. Include all known charges. Estimates cannot confirm a binding offer or actual profit.</p></article></div>
+<h2>Five more tools</h2>
+<div class="directory"><a href="../first-cent/index.html#tool-quotes">Compare supplier quotes →</a><a href="../first-cent/index.html#tool-invoice">Verify invoice arithmetic →</a><a href="../first-cent/index.html#tool-unit-cost">Calculate unit cost →</a><a href="../first-cent/index.html#tool-usage">Estimate document usage →</a><a href="../first-cent/index.html#tool-listing">Review a listing →</a></div>

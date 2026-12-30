@@ -41,3 +41,26 @@ The homepage, explorer header and document catalog entry open the demo checkout 
 The free RFQ is an editable draft generated locally. It never contacts a company. Supplier discovery contains two public references for Laredo, Texas, checked on 2026-12-29. See the [Suarez Bros. terminal listing](https://sbcrane.com/terminals/) and [HLI Laredo facility](https://www.hli.us.com/hli-laredo/). A facility listing does not establish mobile dispatch. Neither reference establishes inventory, consent, enrollment, territory, a commercial license or availability. Keep them out of payable search, assignment and outreach. Before replacing the sample directory, require source, expiry, permissions and confirmed capability filters from the runtime.
 
 The storefront is a private preview with an unpublished JSON export. The existing intake link is separate. A public provider page requires an authenticated owner, rights review, publish authorization and readback. Never auto-import a browser draft as verified data.
+
+## Find a service and inspect it locally
+
+Open the catalog button below the six main choices. Combine a task, release stage, family and keyword. Expand a row to copy an MCP description request. Use an initialized local client and unique request IDs. The agent panel also has examples for discovery, price, checkout review and provider intake. These examples send nothing from the page.
+
+Under the free check, open the batch panel. Use a line containing only three hyphens between 2–10 plain text records (32 KiB total). “Load example” gives a complete record, a duplicate and an incomplete record. Only the first occurrence of each issuer/reference pair is used for comparison. Case is ignored. This flags possible duplicates within the pasted batch only. It cannot read PDFs, match a ledger or authorize a payment.
+
+Providers can check their evidence, rights and coverage privately before opening intake. These self-reported checks do not change qualification or publishing status.
+
+Run `node explore/test_market.mjs` for isolated logic tests, then `python explore/test_market.py` with Playwright and Chromium for the six-language UI. Review new translations before publication. The controls are localized. Family identifiers and protocol names remain stable in English.
+
+### First buyer experiment
+
+Start with workflow builders who already have invoice text and need an exception queue before writing spreadsheet rows. Ask whether identifying missing fields or repeated vendor references would save manual review time. Use the bundled example before trying any authorized text.
+
+| Step | Expected outcome | Stop condition |
+|---|---|---|
+| Check three example records | Flag the second as a possible repeat and the third for missing fields | Never post flagged records automatically |
+| Check one complete record | Review the five fields locally | Send nothing to MCP |
+| Inspect checkout | See proposed 0.01 USDC and zero due in the demo | No automatic conversion to payment |
+| Offer a review service | Check evidence and permissions, preview the listing, then choose manual intake | No public listing from a private draft |
+
+For a future opt-in conversion study, count batch starts, completed reviews, checkout reviews, provider intake opens and verified orders separately. Never log field values, pasted text, clipboard contents or identifiers. This build sends no analytics.
