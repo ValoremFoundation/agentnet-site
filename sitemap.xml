@@ -158,4 +158,10 @@
   <url><loc>https://agentic.advalorem.io/capabilities/web.scrape/</loc><priority>0.4</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://agentic.advalorem.io/research/what-is-x402-machine-to-machine-payments/</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://agentic.advalorem.io/research/agentnet-capability-discovery/</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://agentic.advalorem.io/explore/en/</loc></url>
+  <url><loc>https://agentic.advalorem.io/explore/es/</loc></url>
+  <url><loc>https://agentic.advalorem.io/explore/pt/</loc></url>
+  <url><loc>https://agentic.advalorem.io/explore/fr/</loc></url>
+  <url><loc>https://agentic.advalorem.io/explore/de/</loc></url>
+  <url><loc>https://agentic.advalorem.io/explore/zh-Hans/</loc></url>
 </urlset>

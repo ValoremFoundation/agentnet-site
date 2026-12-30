@@ -1,0 +1,18 @@
+*{box-sizing:border-box}html{color-scheme:dark;--mint:#45ffab;--line:#294039;background:#07100e;color:#f1faf5;font:16px/1.55 system-ui,sans-serif}
+body{margin:auto;width:min(1120px,92%);overflow-wrap:anywhere}header,.row,nav{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:22px}
+a{text-decoration:none;color:var(--mint)}header a{color:white}b,small{color:var(--mint);font-family:monospace;letter-spacing:.1em}
+.hero{padding:52px 0 26px;background:radial-gradient(ellipse at 83% 36%,#00ff8821,transparent 54%),radial-gradient(#305c503f 1px,transparent 1px) 0 0/18px 18px}
+h1{font-size:clamp(36px,6vw,76px);line-height:1.1;letter-spacing:-.055em;margin:14px 0 34px}
+h2{font-size:24px;line-height:1.2;margin:18px 0 0;letter-spacing:-.03em}
+p{color:#bbcdc6;max-width:78ch}nav{justify-content:flex-start;flex-wrap:wrap}
+button,select,.cta,nav a{color:#e1f6ec;background:#101f1b;border:1px solid #365249;padding:11px 16px;border-radius:24px;font:600 14px system-ui;cursor:pointer;display:inline-block}
+button:hover,a:hover,select:hover{border-color:var(--mint);text-decoration:underline}
+nav a[aria-current=true],article button,.cta,form button{background:var(--mint);color:#092117;border-color:transparent}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+article,dialog,details{background:#0e1b18;border:1px solid var(--line);border-radius:18px;padding:24px}
+article{display:flex;flex-direction:column}article p{flex:1}span{font-size:13px;color:#d6e9df;background:#20332e;padding:5px 10px;border-radius:10px}
+strong{font-size:30px;margin:0 0 16px}details{margin:34px 0 70px;background:transparent}summary{cursor:pointer;font-weight:600}
+label,code,output{display:block;margin:15px 0}input,textarea{display:block;background:#07100e;color:white;font:inherit;width:100%;padding:10px;border:1px solid #44675c;border-radius:8px}
+textarea{height:100px}dialog{width:min(480px,95%)}dialog::backdrop{background:#000b}dialog output{white-space:pre-wrap}button:disabled{opacity:.4}#results .row{padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:800px){.cards{grid-template-columns:1fr}.hero{padding-top:30px}nav{gap:6px}nav a,button,select{padding:10px;font-size:13px}article,details{padding:16px}.row{flex-wrap:wrap}header{font-size:18px}}

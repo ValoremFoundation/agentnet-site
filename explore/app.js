@@ -1,0 +1,65 @@
+'use strict';
+const $ = selector => document.querySelector(selector);
+$('select').onchange = e => location.assign('../'+e.target.value+'/'+location.hash);
+const sections = ['buyer','provider','agent'];
+function navigate(){
+  const active = sections.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'buyer';
+  for(const id of sections){
+    $('#'+id).hidden = id !== active;
+    $('nav a[href="#'+id+'"]').setAttribute('aria-current',String(id===active));
+  }
+}
+navigate();
+window.addEventListener('hashchange',navigate);
+for(const a of document.querySelectorAll('nav a')) a.onclick=e=>{
+  e.preventDefault();
+  history.pushState(null,'',a.hash);
+  navigate();
+};
+window.addEventListener('popstate',navigate);
+const modal=$('dialog'), form=$('form'), feedback=$('dialog output');
+let offer;
+for(const button of document.querySelectorAll('[data-id]')){
+  button.onclick=()=>{
+    offer=button.dataset.id;
+    $('dialog h2').textContent=button.closest('article').querySelector('h2').textContent;
+    feedback.textContent='';
+    form.reset();
+    modal.showModal();
+  };
+}
+$('#close').onclick=()=>modal.close();
+form.onsubmit=async event=>{
+  event.preventDefault();
+  const values=Array.from(form.querySelectorAll('textarea,input'),el=>el.value.trim());
+  if(values.some(v=>!v)) return;
+  const draft=['AgentNet / '+offer,...values.map((v,i)=>['Need','Location','Deadline'][i]+' — '+v)].join('\n');
+  feedback.textContent=draft;
+  try{
+    await navigator.clipboard.writeText(draft);
+    feedback.textContent=feedback.dataset.copied+' ✓\n'+draft;
+  }catch{ /* Select the visible draft manually when clipboard access is unavailable. */ }
+};
+const results=$('#results'), names=results.dataset.status.split('|');
+let start=0;
+function render(){
+  const query=$('#search').value.trim().toLowerCase().replace(/[-_]/g,' ');
+  const hits=catalog.filter(([id,family])=>(id+' '+family).toLowerCase().replace(/[-_]/g,' ').includes(query));
+  results.replaceChildren();
+  for(const [id,family,status] of hits.slice(start,start+8)){
+    const row=document.createElement('div');
+    row.className='row';
+    const title=document.createElement('div'), state=document.createElement('span');
+    title.textContent=id+' · '+family;
+    state.textContent=names[['Planned','Local tests','Request only'].indexOf(status)] || status;
+    row.append(title,state);
+    results.append(row);
+  }
+  $('details output').textContent=hits.length ? (start+1)+'–'+Math.min(start+8,hits.length)+' / '+hits.length : results.dataset.empty;
+  $('#prev').disabled=start===0;
+  $('#next').disabled=start+8>=hits.length;
+}
+$('#search').oninput=()=>{start=0;render()};
+$('#prev').onclick=()=>{start-=8;render()};
+$('#next').onclick=()=>{start+=8;render()};
+render();
