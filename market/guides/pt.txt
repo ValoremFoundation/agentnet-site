@@ -1,0 +1,40 @@
+Quanto custa a extração?|O preço proposto é 0,01 USDC por documento elegível em JSON. A prévia é gratuita e a cobrança está desativada.
+Preciso de uma carteira para ver os termos?|Não. O valor devido é 0 USDC e não há pedido de assinatura.
+Como testar sem carteira?|Use o exemplo de fatura, confira os campos e baixe o relatório.
+Como saber se o serviço está ativo?|Confira o estado e as evidências de produção do serviço. Uma demonstração não comprova entrega.
+O que caracteriza uma compra concluída?|Um comprador externo autoriza o pagamento, há uma só liquidação, entrega do resultado, recibo e conciliação.
+Como preparar o texto?|Use um campo por linha, como Referência: A12. Inclua data AAAA-MM-DD, emissor, total e moeda.
+Posso usar PDF?|Copie o texto ou abra um arquivo de texto UTF-8 de até 32 KiB no verificador. Ele não lê PDF diretamente.
+E se houver dois totais?|Verifique os rótulos repetidos e separe o subtotal do valor final antes de importar.
+O relatório inclui os valores?|O relatório mostra indicadores. O arquivo de resultados contém valores e deve ficar protegido.
+Os dados vão para um serviço de IA?|Não. A verificação local avalia o formato, sem validar a autenticidade ou a dívida.
+Como pedir cotações comparáveis?|Informe quantidade, local, datas e escopo iguais. Separe frete, impostos, exclusões e validade.
+Como pedir uma cotação de equipamento?|Descreva tarefa, quantidade, local, restrições, datas e operador. Peça frete e confirmação por escrito.
+Como definir o prazo de resposta?|Reserve tempo para esclarecer dúvidas. O gerador rejeita respostas previstas após o serviço.
+O pedido é enviado automaticamente?|Não. Você recebe um rascunho privado. Confira as permissões antes de entrar em contato.
+O que muda no resumo de 9 USD?|O gerador gratuito organiza os dados. O resumo sob consulta propõe revisar lacunas e critérios de aceitação. Confirme prazo e preço.
+Como encontrar guindastes em Laredo?|Pesquise Laredo no diretório. Confirme equipamento, local e data com a empresa.
+Uma ponte rolante atende em outro local?|O anúncio descreve a instalação. Peça confirmação escrita de atendimento móvel e escopo.
+O fornecedor listado está disponível?|Confirme por escrito o equipamento, quantidade, região e período, com data da consulta.
+O que faz uma boa seleção?|Justificativa, provas recentes, contato autorizado e dúvidas sobre prazos ou capacidade.
+E se não houver resultados?|Confira a grafia e amplie a pesquisa. A cobertura limitada não demonstra falta de fornecedores.
+Como comparar fretes diferentes?|Some o frete à proposta de cada fornecedor. Confira moeda, quantidade e exclusões.
+Como comparar embalagens diferentes?|Divida o custo entregue pelas unidades úteis. Considere mínimos e sobras.
+Escolho a menor cotação?|Confira prazos, suporte e escopo. Some os serviços obrigatórios ausentes.
+Como conferir o total?|Multiplique quantidade por preço, some impostos e frete e desconte abatimentos uma única vez.
+Como estimar custos recorrentes?|Multiplique a quantidade elegível pela tarifa proposta. A estimativa exclui taxas externas e não reserva fundos.
+O que posso oferecer?|Serviços ou dados que você tenha direito de fornecer. Indique região, prazo, entrega e limites.
+Como visualizar meu perfil?|Preencha empresa, região, serviço e preço. Confira e baixe o rascunho JSON.
+Exportar publica meu perfil?|Não. A publicação depende de avaliação e autorização separadas.
+Posso vender informações de disponibilidade?|Somente com direitos de distribuição. Informe data, escopo, validade e possíveis mudanças.
+Como explicar o preço?|Defina a unidade, mínimos, transporte, itens incluídos, exclusões e validade.
+Como localizar a extração via MCP?|Execute python3 review_checkout.py --discover invoice no repositório para consultar as condições locais.
+Como revisar o pagamento em uma chamada?|Após iniciar o MCP, use agentnet.checkout com document_extract. Isso não autoriza pagamento.
+Como buscar no catálogo?|Use agentnet.discover com invoice. Passe next_offset como offset até receber null. Confira agentnet.describe.
+Posso enviar o texto por MCP?|Não. A revisão aceita apenas o identificador da oferta.
+Operação e oferta são iguais?|A operação identifica uma função. A oferta define entrega, disponibilidade e condições comerciais.
+Por que aparece 10000?|Com seis casas decimais, 10000 unidades equivalem a 0,01 USDC. O valor devido é zero.
+Posso pagar sem requisitos x402?|Não. Pare se os requisitos forem null ou checkout_enabled for false.
+O que conferir antes de autorizar?|Serviço, valor exato, ativo, rede, destinatário, vencimento e limites delegados.
+E se a resposta demorar demais?|Verifique o pedido original antes de tentar outra vez. Ele pode já ter sido liquidado.
+O recibo de teste comprova pagamento?|Não. DEMO- indica uma simulação com valor zero, sem liquidação nem referência de pagamento.

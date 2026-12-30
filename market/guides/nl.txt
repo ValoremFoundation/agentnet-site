@@ -1,0 +1,40 @@
+Wat kost extractie?|Voorgesteld is 0,01 USDC per geschikt document in JSON. Gratis voorbeeld, betalen uitgeschakeld.
+Wallet nodig?|Nee. Nu 0 USDC, geen handtekening.
+Gratis proberen?|Kies de voorbeeldfactuur en download het veldrapport.
+Is de dienst actief?|Controleer de status en productiegegevens. Een demo is onvoldoende.
+Wanneer is een aankoop voltooid?|Externe toestemming, één afrekening, levering, bon en boekhoudkundige controle.
+Tekstformaat?|Eén veld per regel zoals Reference: A12. Datum JJJJ-MM-DD.
+PDF mogelijk?|Kopieer tekst of gebruik een UTF-8-tekstbestand tot 32 KiB.
+Twee totalen?|Onderscheid subtotaal en eindbedrag en controleer het origineel.
+Bevat het rapport waarden?|Alleen veldmeldingen. Beveilig het aparte resultaat met waarden.
+Gaat de factuur naar AI?|Nee. Lokale formaatcontrole bevestigt geen echtheid.
+Vergelijkbare offertes?|Gebruik gelijke aantallen, plaats, data en omvang. Splits vracht, belasting en uitsluitingen.
+Materieel aanvragen?|Vermeld taak, hoeveelheid, locatie, toegang, data, bediening en transport.
+Reactietermijn?|Reserveer tijd voor vragen vóór de uitvoeringsdatum.
+Automatisch verstuurd?|Nee, alleen een concept. Controleer eerst de toestemming.
+Wat biedt de samenvatting van 9 USD?|Voorgestelde controle op ontbrekende eisen en acceptatiecriteria. Bevestig prijs en termijn.
+Kraan in Laredo?|Zoek Laredo en bevestig type, locatie en datum.
+Magazijnkraan op locatie?|Vraag schriftelijk of mobiele inzet mogelijk is.
+Leverancier beschikbaar?|Vraag gedateerde bevestiging van hoeveelheid, gebied en periode.
+Goede selectie?|Motivatie, recente bronnen, toegestaan contact en open vragen.
+Geen resultaten?|Zoek breder. De lijst is beperkt.
+Andere vrachtkosten?|Tel per offerte de vracht erbij. Vergelijk dezelfde valuta en hoeveelheid.
+Andere verpakking?|Deel het geleverde totaalbedrag door de bruikbare eenheden.
+Laagste prijs kiezen?|Controleer termijn, ondersteuning en ontbrekende kosten.
+Factuur narekenen?|Aantal maal prijs plus belasting en vracht min kortingen.
+Terugkerende kosten?|Aantal geschikte documenten maal voorstelprijs, exclusief externe kosten.
+Wat aanbieden?|Toegestane diensten of gegevens met gebied, termijn en beperkingen.
+Profiel bekijken?|Vul bedrijf, gebied, dienst en prijs in. Bewaar het JSON-concept.
+Publiceert export mijn profiel?|Nee. Aparte beoordeling en goedkeuring vereist.
+Beschikbaarheid verkopen?|Alleen met verspreidingsrechten. Geef tijdstip, bereik en vervaldatum.
+Prijs vermelden?|Vermeld eenheid, minimum, transport, dekking, uitsluitingen en geldigheid.
+MCP gebruiken?|Voer python3 review_checkout.py --discover invoice uit in de repository.
+Eén aanroep?|Gebruik na initialisatie agentnet.checkout met document_extract voor inzage zonder betaling.
+Catalogus doorzoeken?|Gebruik agentnet.discover en geef next_offset als offset door tot null. Controleer agentnet.describe.
+Factuur meesturen?|Nee. Alleen de aanbiedingscode bij de controle.
+Bewerking of aanbod?|Een aanbod voegt resultaat, beschikbaarheid en voorwaarden toe.
+Waarom 10000?|Met zes decimalen is dit 0,01 USDC. Nu niets verschuldigd.
+Geen x402-voorwaarden?|Stop bij null of checkout_enabled met waarde false.
+Voor toestemming?|Controleer dienst, bedrag, munt, netwerk, ontvanger, vervaldatum en mandaat.
+Time-out?|Controleer eerst de oorspronkelijke bestelling voordat u opnieuw betaalt.
+Bewijst de demobon betaling?|Nee. DEMO- betekent nulbedrag zonder afrekening.

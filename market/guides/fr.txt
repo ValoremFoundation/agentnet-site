@@ -1,0 +1,40 @@
+Quel est le prix de l’extraction ?|Le prix proposé est de 0,01 USDC par document admissible pour un résultat JSON. L’aperçu est gratuit et le paiement désactivé.
+Faut-il un portefeuille pour consulter les conditions ?|Non. Le montant dû est de 0 USDC et aucune signature n’est demandée.
+Comment essayer sans portefeuille ?|Choisissez la facture exemple, vérifiez les champs et téléchargez le rapport.
+Comment vérifier qu’un service est actif ?|Consultez son statut et les preuves de mise en production. Une démo ne prouve pas la livraison.
+Qu’est-ce qu’un achat terminé ?|Un acheteur externe autorise le paiement, le règlement intervient une seule fois, le résultat et le reçu sont disponibles et les comptes concordent.
+Comment préparer le texte ?|Utilisez un champ par ligne, comme Référence: A12. Ajoutez la date AAAA-MM-JJ, l’émetteur, le total et la devise.
+Puis-je utiliser un PDF ?|Copiez le texte ou ouvrez un fichier texte UTF-8 de 32 Kio maximum dans l’outil. Il ne lit pas directement les PDF.
+Et si deux totaux diffèrent ?|Vérifiez les libellés répétés et distinguez le sous-total du total final avant tout import.
+Le rapport contient-il les montants ?|Le rapport signale les champs détectés. Le fichier de résultats contient les valeurs et doit rester confidentiel.
+La facture est-elle transmise à un fournisseur d’IA ?|Non. Les règles locales vérifient les formats sans confirmer l’authenticité ni la dette.
+Comment obtenir des devis comparables ?|Fixez les mêmes quantités, lieu, dates et prestations. Séparez transport, taxes, exclusions et durée de validité.
+Comment demander un devis de matériel ?|Indiquez tâche, quantité, site, accès, dates et opérateur. Demandez le coût du transport et une confirmation écrite.
+Quelle date de réponse fixer ?|Prévoyez du temps pour les précisions. Le générateur refuse une réponse prévue après la prestation.
+Les fournisseurs reçoivent-ils automatiquement le devis ?|Non. Vous obtenez un brouillon privé. Vérifiez les autorisations avant tout contact.
+Que propose la synthèse à 9 USD ?|Le générateur gratuit met en forme votre demande. La synthèse sur demande prévoit de relever les lacunes et critères de réception. Confirmez tarif et délai.
+Comment trouver une grue à Laredo ?|Cherchez Laredo dans l’annuaire et confirmez matériel, adresse et date auprès de chaque entreprise.
+Un pont roulant peut-il intervenir ailleurs ?|La fiche décrit une installation. Demandez une confirmation écrite de la mobilité et du périmètre.
+Un fournisseur référencé est-il disponible ?|Demandez une confirmation datée du matériel, de la quantité, du territoire et de la période.
+Que doit contenir une présélection ?|Motifs du choix, sources récentes, moyen de contact autorisé et incertitudes sur les capacités ou délais.
+Et si la recherche reste vide ?|Vérifiez l’orthographe et élargissez la requête. L’annuaire ne couvre pas tout le marché.
+Comment comparer des frais de livraison différents ?|Ajoutez le transport à chaque devis. Vérifiez devise, quantité et exclusions.
+Comment comparer des lots différents ?|Divisez le prix livré par le nombre d’unités utiles. Tenez compte du minimum et des surplus.
+Choisir le moins cher ?|Comparez les délais, l’assistance et le périmètre. Ajoutez les prestations indispensables omises.
+Comment vérifier le total ?|Multipliez quantité et prix, ajoutez transport et taxes, puis déduisez chaque remise une seule fois.
+Comment estimer le coût mensuel ?|Multipliez le nombre de documents admissibles par le tarif proposé. Les frais externes sont exclus et aucun fonds n’est réservé.
+Que puis-je proposer ?|Un service ou des données que vous avez le droit de fournir. Précisez zone, délai, livrable et limites.
+Comment prévisualiser ma fiche ?|Saisissez entreprise, territoire, service et tarif. Vérifiez le brouillon et téléchargez le JSON.
+Exporter ma fiche la publie-t-il ?|Non. La publication exige un examen et une autorisation séparés.
+Puis-je vendre des informations de disponibilité ?|Uniquement avec les droits nécessaires. Indiquez date, périmètre, expiration et changements possibles.
+Comment expliquer mon tarif ?|Précisez unité, minimum, transport, éléments inclus, exclusions et validité.
+Comment trouver l’extraction via MCP ?|Exécutez python3 review_checkout.py --discover invoice depuis le dépôt pour consulter les conditions locales.
+Comment consulter les conditions en un appel ?|Après initialisation, utilisez agentnet.checkout avec document_extract. Aucun paiement n’est autorisé.
+Comment parcourir le catalogue ?|Appelez agentnet.discover avec invoice. Passez next_offset comme offset jusqu’à null. Vérifiez agentnet.describe.
+Puis-je envoyer la facture par MCP ?|Non. La consultation ne prend que l’identifiant de l’offre.
+Quelle différence entre opération et offre ?|Une opération désigne une fonction. Une offre définit le résultat, la disponibilité et les conditions.
+Pourquoi le montant 10000 ?|Avec six décimales, 10000 unités valent 0,01 USDC. Le montant dû reste nul.
+Puis-je payer sans conditions x402 ?|Non. Arrêtez si les exigences sont null ou si checkout_enabled vaut false.
+Que vérifier avant d’autoriser ?|Service, montant exact, actif, réseau, destinataire, expiration et limites du mandat.
+Que faire en cas de délai dépassé ?|Consultez la commande initiale avant de réessayer. Le règlement a pu avoir lieu.
+Le reçu de démonstration prouve-t-il un paiement ?|Non. DEMO- indique un montant nul sans règlement ni référence de paiement.

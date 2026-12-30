@@ -134,6 +134,20 @@ with sync_playwright() as pw:
     assert p.input_value('#listing textarea')=='Preserve this'
     p.goto((root.parent/'explore/en/index.html').as_uri()+'#batch')
     assert p.locator('#batch textarea').is_visible()
+    p.set_viewport_size({'width':390,'height':844})
+    for path in sorted(root.glob('guide-*.html')):
+        p.goto(path.as_uri()+'#q-40')
+        assert p.locator('#q-40[open]').count() and 'DEMO-' in p.inner_text('#q-40')
+        assert p.locator('#langs a[href$="#q-40"]').count()==20
+        assert p.locator('details').count()==40 and p.locator('[data-offer]').count()==23
+        p.fill('input','document_extract')
+        assert p.locator('[data-offer]:visible').count()==1
+        assert p.locator('#product-document_extract a[href$="#invoice"]').is_visible()
+        p.fill('input','no-such-product-999')
+        assert p.locator('[data-offer]:visible, details:visible').count()==0
+        p.click('button[type=reset]')
+        assert p.locator('details:visible').count()==40
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),path.name
     assert not failures,failures
     browser.close()
 print('PASS marketplace layouts, inspection, calculators, drafts and receipt rejection')

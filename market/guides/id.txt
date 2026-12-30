@@ -1,0 +1,40 @@
+Berapa biaya ekstraksi?|Usulan 0,01 USDC per dokumen menjadi JSON. Pratinjau gratis, pembayaran belum aktif.
+Perlu dompet?|Tidak. Tagihan 0 USDC tanpa tanda tangan.
+Bagaimana mencoba?|Pilih contoh faktur lalu unduh laporan.
+Sudah aktif?|Periksa status dan bukti penggunaan di produksi.
+Kapan transaksi selesai?|Otorisasi pembeli eksternal, penyelesaian dana satu kali, pengiriman, bukti dan rekonsiliasi.
+Format teks?|Satu kolom per baris seperti Reference: A12. Tanggal YYYY-MM-DD.
+Menerima PDF?|Tempel teks atau gunakan berkas UTF-8 hingga 32 KiB.
+Dua jumlah?|Bedakan subtotal dan total dengan memeriksa dokumen asli.
+Laporan memuat nilai?|Hanya indikator. Lindungi hasil terpisah yang berisi nilai.
+Dikirim ke AI?|Tidak. Pemeriksaan format lokal tanpa menguji keaslian.
+Bagaimana membandingkan penawaran?|Samakan jumlah, lokasi, tanggal dan lingkup. Pisahkan pajak dan ongkos kirim.
+Permintaan alat?|Tulis pekerjaan, jumlah, akses, tanggal, operator dan angkutan.
+Batas jawaban?|Sisakan waktu untuk klarifikasi sebelum pekerjaan.
+Terkirim otomatis?|Tidak. Pastikan izin menghubungi sebelum memakai draf.
+Apa tambahan ringkasan 9 USD?|Usulan tinjauan informasi yang kurang dan kriteria penerimaan. Konfirmasi harga dan jadwal.
+Derek di Laredo?|Cari Laredo dan konfirmasi alat, lokasi dan tanggal.
+Derek gudang di proyek?|Minta konfirmasi tertulis bahwa alat dapat dipindahkan.
+Pemasok tersedia?|Minta konfirmasi bertanggal tentang jumlah, wilayah dan periode.
+Daftar pilihan yang baik?|Alasan, sumber terkini, kontak yang diizinkan dan ketidakpastian.
+Tanpa hasil?|Perluas pencarian. Direktori belum lengkap.
+Ongkos kirim berbeda?|Tambahkan pada tiap harga dengan mata uang dan jumlah yang sama.
+Kemasan berbeda?|Bagi biaya sampai tujuan dengan unit yang bisa digunakan.
+Pilih termurah?|Periksa waktu, dukungan, pengecualian dan biaya yang belum masuk.
+Cek total?|Jumlah kali harga satuan ditambah pajak dan ongkos kirim dikurangi diskon.
+Biaya rutin?|Dokumen layak kali usulan harga di luar biaya pihak lain.
+Apa yang bisa ditawarkan?|Layanan atau data berizin beserta waktu, wilayah dan batasannya.
+Pratinjau etalase?|Isi perusahaan, wilayah, layanan dan harga lalu simpan draf JSON.
+Ekspor berarti terbit?|Tidak. Perlu verifikasi dan izin.
+Menjual data ketersediaan?|Perlu hak distribusi. Nyatakan tanggal, masa berlaku dan cakupan.
+Cara menulis harga?|Satuan, minimum, ongkos kirim, cakupan, pengecualian dan masa berlaku.
+Cari lewat MCP?|Jalankan python3 review_checkout.py --discover invoice di repositori.
+Tinjau sekali panggil?|Setelah inisialisasi gunakan agentnet.checkout dengan document_extract. Tanpa biaya.
+Telusuri katalog?|Panggil agentnet.discover dengan next_offset sebagai offset hingga null. Periksa agentnet.describe.
+Lampirkan faktur?|Tidak. Hanya ID penawaran untuk tinjauan.
+Operasi atau penawaran?|Penawaran menambahkan hasil, ketersediaan dan syarat pada fungsi.
+Mengapa 10000?|Dengan enam desimal nilainya 0,01 USDC. Saat ini gratis.
+Persyaratan x402 hilang?|Berhenti jika null atau checkout_enabled bernilai false.
+Sebelum menyetujui?|Cek layanan, jumlah, aset, jaringan, penerima, kedaluwarsa dan batas.
+Waktu habis?|Periksa pesanan asli sebelum mencoba lagi.
+Demo membuktikan pembayaran?|Tidak. DEMO- berarti nilai nol tanpa penyelesaian dana.
