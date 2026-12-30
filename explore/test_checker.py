@@ -25,7 +25,7 @@ with sync_playwright() as p:
         assert not page.is_visible('#download')
         page.click('#catalog summary')
         page.fill('#search','invoice')
-        page.click('#results a[href="#check"]')
+        page.click('#results a[href="#checkout"]')
         assert page.is_visible('#document')
     page.goto((Path(__file__).parent/'en/index.html').resolve().as_uri())
     for value,n in [('Invoice: X01\nDate: 2025-02-29\nIssuer: Unknown\nTotal: 13 USD\nCurrency: EUR',2),

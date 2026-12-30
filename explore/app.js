@@ -1,23 +1,28 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 $('select').onchange = e => location.assign('../'+e.target.value+'/'+location.hash);
-const sections = ['check','buyer','provider','agent'];
+const sections = ['check','rfq','suppliers','buyer','provider','agent'];
 function navigate(){
   const active = sections.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'check';
   for(const id of sections){
     $('#'+id).hidden = id !== active;
     $('nav a[href="#'+id+'"]').setAttribute('aria-current',String(id===active));
   }
+  if(location.hash==='#checkout'){
+    $('#terms').hidden=false;
+    $('#review').setAttribute('aria-expanded','true');
+    $('#terms').scrollIntoView({block:'center'});
+  }
 }
 navigate();
 window.addEventListener('hashchange',navigate);
-for(const a of document.querySelectorAll('nav a')) a.onclick=e=>{
+for(const a of document.querySelectorAll('nav a, #quick, #rfq a, #suppliers a')) a.onclick=e=>{
   e.preventDefault();
   history.pushState(null,'',a.hash);
   navigate();
 };
 window.addEventListener('popstate',navigate);
-const modal=$('dialog'), form=$('form'), feedback=$('dialog output');
+const modal=$('dialog'), form=$('dialog form'), feedback=$('dialog output');
 let offer;
 for(const button of document.querySelectorAll('[data-id]')){
   button.onclick=()=>{
@@ -64,9 +69,9 @@ function render(){
     row.append(title,state);
     if(id==='document_extract'){
       const link=document.createElement('a');
-      link.href='#check';
-      link.textContent=JSON.parse($('#check').dataset.copy)[25];
-      link.onclick=()=>setTimeout(()=>$('#document').focus(),0);
+      link.href='#checkout';
+      link.textContent=$('#quick').textContent;
+      link.onclick=()=>setTimeout(navigate,0);
       row.append(link);
     }
     const pilot=document.querySelector('[data-id="'+id+'"]');

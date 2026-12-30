@@ -154,7 +154,7 @@ def build_index():
     <p class="adv-eyebrow">AgentNet · AdValorem</p>
     <h1 class="adv-hero-headline">What do you need confirmed?</h1>
     <p class="adv-lede">Tell a supplier what you need, where and by when. Ask for a dispatch date, an equipment quote or a specific answer from data they control.</p>
-    <p><a class="btn btn-primary" href="{MARKET}/">Request an outcome</a> <a class="btn btn-ghost" href="./providers/submit/">Offer your expertise</a></p>
+    <p><a class="btn btn-primary" href="./explore/en/index.html#checkout">Demo checkout · 0.01 USDC</a> <a class="btn btn-ghost" href="{MARKET}/">Request an outcome</a> <a class="btn btn-ghost" href="./providers/submit/">Offer your expertise</a></p>
     <p>Suppliers set their terms and fulfill the work. They choose which answers can be shared or sold.</p>
     <p class="dim">Archive · {GEN_HUMAN} · {n} capability records. Check current offers before ordering.</p>
   </div></div></section>

@@ -2,10 +2,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Free document check · Request a report · AgentNet</title><meta name="description" content="Paste invoice or purchase order text. Find missing fields before requesting structured JSON. Choose a report to draft a request. Confirm the fee and timing with the team before work begins.">
     <link rel="canonical" href="https://agentic.advalorem.io/explore/en/"><link rel="alternate" hreflang="en" href="https://agentic.advalorem.io/explore/en/"><link rel="alternate" hreflang="es" href="https://agentic.advalorem.io/explore/es/"><link rel="alternate" hreflang="pt" href="https://agentic.advalorem.io/explore/pt/"><link rel="alternate" hreflang="fr" href="https://agentic.advalorem.io/explore/fr/"><link rel="alternate" hreflang="de" href="https://agentic.advalorem.io/explore/de/"><link rel="alternate" hreflang="zh-Hans" href="https://agentic.advalorem.io/explore/zh-Hans/"><link rel="alternate" hreflang="x-default" href="https://agentic.advalorem.io/explore/en/">
-    <link rel="stylesheet" href="../style.css"><script defer src="../catalog.js"></script><script defer src="../app.js"></script><script defer src="../checker.js"></script></head>
-    <body><header><a href="../../"><b>◈</b> AgentNet</a><select aria-label="Language · English"><option value="en" selected>English</option><option value="es" >Español</option><option value="pt" >Português</option><option value="fr" >Français</option><option value="de" >Deutsch</option><option value="zh-Hans" >简体中文</option></select></header>
+    <link rel="stylesheet" href="../style.css"><script defer src="../catalog.js"></script><script defer src="../app.js"></script><script defer src="../checker.js"></script><script defer src="../sourcing.js"></script></head>
+    <body><header><a href="../../"><b>◈</b> AgentNet</a><a id="quick" href="#checkout">Demo checkout · 0.01 USDC</a><select aria-label="Language · English"><option value="en" selected>English</option><option value="es" >Español</option><option value="pt" >Português</option><option value="fr" >Français</option><option value="de" >Deutsch</option><option value="zh-Hans" >简体中文</option></select></header>
     <main><section class="hero"><small>ADVALOREM / AGENTNET</small><h1>What do you need?</h1>
-    <nav><a href="#check">Check a document</a><a href="#buyer">Request a report</a><a href="#provider">Offer a service</a><a href="#agent">Connect an agent</a></nav></section>
+    <nav><a href="#check">Check a document</a><a href="#rfq">Free RFQ</a><a href="#suppliers">Find suppliers</a><a href="#buyer">Request a report</a><a href="#provider">Offer a service</a><a href="#agent">Connect an agent</a></nav></section>
     <section id="check" data-copy="[&quot;en&quot;, &quot;Check a document&quot;, &quot;Free document check&quot;, &quot;Paste invoice or purchase order text. Find missing fields before requesting structured JSON.&quot;, &quot;Try a sample&quot;, &quot;Clear&quot;, &quot;Document text&quot;, &quot;Check fields&quot;, &quot;In this browser only. No upload or account.&quot;, &quot;Field review&quot;, &quot;Reference&quot;, &quot;Date&quot;, &quot;Issuer&quot;, &quot;Total&quot;, &quot;Currency&quot;, &quot;Check manually&quot;, &quot;Found&quot;, &quot;Review extraction&quot;, &quot;Structured extraction&quot;, &quot;Proposed price per document&quot;, &quot;Checkout is unavailable. No document was sent and no payment was made.&quot;, &quot;Download field report&quot;, &quot;Plain text only, up to 32 KiB. Check the input and try again.&quot;, &quot;Sample data&quot;, &quot;Labels and formats only. Verify values against the original.&quot;, &quot;Open checker&quot;, &quot;Back to results&quot;, &quot;All families&quot;, &quot;Your text&quot;, &quot;Choose a .txt file&quot;, &quot;Missing or unclear&quot;, &quot;No charge&quot;, &quot;Review the proposed price for JSON extraction. The field report is free.&quot;]" data-aliases="[&quot;document&quot;, &quot;invoice&quot;, &quot;purchase order&quot;, &quot;rfq&quot;, &quot;quote&quot;, &quot;factura&quot;, &quot;fatura&quot;, &quot;facture&quot;, &quot;rechnung&quot;, &quot;发票&quot;]">
     <div class="workspace"><div class="editor">
     <div class="row"><h2>Free document check</h2><small>01 / 02</small></div><p>Paste invoice or purchase order text. Find missing fields before requesting structured JSON.</p>
@@ -42,6 +42,25 @@
       </aside></div><button id="again">Check another document</button>
     </section>
     </section>
+    <section id="rfq" hidden>
+      <div class="workspace"><div class="editor"><div class="row"><h2>Free RFQ</h2><button id="example">Use a sample</button></div>
+      <form id="request" autocomplete="off">
+      <label>Describe the job<textarea name="job" required maxlength="500"></textarea></label>
+      <label>Quantity and units<input name="qty" required maxlength="80"></label>
+      <label>Location<input name="area" required maxlength="120"></label>
+      <div class="dates"><label>Reply by<input name="reply" required type="date"></label>
+      <label>Delivery or service date<input name="service" required type="date"></label></div>
+      <label>Requirements and exclusions<textarea name="notes" maxlength="500"></textarea></label>
+      <button class="primary">Generate RFQ</button></form></div>
+      <aside><small>Customer review required</small><h2>Request for quotation</h2>
+      <p id="recipient"></p><button id="remove" hidden>Clear</button><pre id="draft" aria-live="polite"></pre><p id="ask">Please itemize price, transport, taxes, lead time, exclusions, availability and quote expiry.</p>
+      <button id="export" hidden>Download draft</button><p>Private draft only. No message sent.</p>
+      <a href="#suppliers">Find suppliers</a></aside></div></section>
+    <section id="suppliers" hidden>
+      <div class="row"><h2>Find suppliers</h2><a href="#provider">Offer a service</a></div>
+      <p>Public sources only. No enrollment, prices or availability confirmed.</p><label>Search by service or city<input type="search" id="find" maxlength="100"></label>
+      <div id="directory" class="workspace"></div><p id="none" hidden>No matches</p>
+      <a href="#rfq">Free RFQ</a></section>
     <section id="buyer"><p>Choose a report to draft a request. Confirm the fee and timing with the team before work begins.</p><div class="cards"><article><div class="row"><b>01</b><span>Request only</span></div>
         <h2>Quote request</h2><p>Turn one job at one site into a supplier brief with missing details flagged.</p><small>Proposed fee</small>
         <strong>US$9</strong>
@@ -52,14 +71,22 @@
         <h2>Quote comparison</h2><p>Compare 2–3 quotes for one job, including costs, deadlines and exclusions.</p><small>Proposed fee</small>
         <strong>US$49</strong>
         <button data-id="quote-comparison">Draft locally</button></article></div></section>
-    <section id="provider"><h2>Offer a service</h2><p>Describe your service, coverage, pricing, rights and availability. Our team reviews submissions before publication.</p><a class="cta" href="https://agentnet.advalorem.io/?create=provider">Open provider form</a></section>
-    <section id="agent"><h2>Connect an agent</h2><p>Local demo only. Read setup instructions on GitHub.</p><code>agentnet.discover → agentnet.describe → agentnet.price → agentnet.preview</code>
+    <section id="provider"><div class="workspace"><div class="editor">
+      <h2>Storefront preview</h2><form id="store" autocomplete="off">
+      <label>Business name<input name="business" required maxlength="100"></label>
+      <label>Service area<input name="area" required maxlength="120"></label>
+      <label>Service description<textarea name="service" required maxlength="500"></textarea></label>
+      <button class="primary">Preview storefront</button></form></div>
+      <aside><small>Private preview. No listing published.</small><div id="profile" aria-live="polite"></div><button hidden id="saveStore">Download draft · JSON</button>
+      <h2>Offer a service</h2><p>Describe your service, coverage, pricing, rights and availability. Our team reviews submissions before publication.</p><a class="cta" href="https://agentnet.advalorem.io/?create=provider">Open provider form</a></aside></div></section>
+    <section id="agent"><h2>Connect an agent</h2><p>Local demo only. Read setup instructions on GitHub.</p><code>agentnet.checkout({"offer":"document_extract"}) · Demo checkout</code>
     <a class="cta" href="https://github.com/ValoremFoundation/agentnet/tree/main/pilots">GitHub · MCP</a></section>
     <details id="catalog"><summary>Browse the roadmap · 298</summary><label>Search by technical ID or family in English<input id="search" type="search"></label>
     <select id="family" aria-label="All families"><option value="">All families</option><option>Agent orchestration</option><option>Commercial intelligence</option><option>Commercial outcomes</option><option>Conversation controls</option><option>Data conversion</option><option>Discovery</option><option>Email</option><option>Information</option><option>Language and AI</option><option>Negotiation</option><option>Provider offers and data</option><option>Provider onboarding</option><option>Provider subsites</option><option>Scheduling</option><option>Settlement and recovery</option><option>Text messaging</option><option>Voice</option></select>
     <div id="results" data-status="Planned|Local tests|Request only" data-empty="No matches"></div>
     <div class="row"><button id="prev">Previous</button><output></output><button id="next">Next</button></div></details>
-    <noscript><a href="https://agentnet.advalorem.io/?create=buyer">Open buyer form</a><style>article button,details,#check,nav a[href="#check"]{display:none}</style></noscript></main><dialog><div class="row"><h2></h2><button id="close">Close ×</button></div>
+    <div hidden id="labels" data-words="[&quot;en&quot;, &quot;Free RFQ&quot;, &quot;Find suppliers&quot;, &quot;Describe the job&quot;, &quot;Quantity and units&quot;, &quot;Delivery or service date&quot;, &quot;Requirements and exclusions&quot;, &quot;Generate RFQ&quot;, &quot;Download draft&quot;, &quot;Request for quotation&quot;, &quot;Please itemize price, transport, taxes, lead time, exclusions, availability and quote expiry.&quot;, &quot;Private draft only. No message sent.&quot;, &quot;Search by service or city&quot;, &quot;Public sources only. No enrollment, prices or availability confirmed.&quot;, &quot;Crane services and heavy haul&quot;, &quot;Transloading and lifting at the facility&quot;, &quot;View source&quot;, &quot;Draft an RFQ&quot;, &quot;Storefront preview&quot;, &quot;Business name&quot;, &quot;Service area&quot;, &quot;Service description&quot;, &quot;Preview storefront&quot;, &quot;Private preview. No listing published.&quot;, &quot;Use a sample&quot;, &quot;Browse all&quot;, &quot;Proposed&quot;, &quot;Reply deadline must be no later than the service date.&quot;, &quot;Customer review required&quot;, &quot;Read the source before contacting a provider.&quot;, &quot;Return to check&quot;]"></div>
+    <noscript><a href="https://agentnet.advalorem.io/?create=buyer">Open buyer form</a><style>article button,details,#quick,#store,nav a[href="#rfq"],nav a[href="#suppliers"],#check,nav a[href="#check"]{display:none}</style></noscript></main><dialog><div class="row"><h2></h2><button id="close">Close ×</button></div>
     <form><label>What do you need? Avoid sensitive details.<textarea required maxlength="500"></textarea></label>
     <label>Location<input required maxlength="120"></label><label>Reply by<input required maxlength="120"></label>
     <button type="submit">Copy draft</button></form><output aria-live="polite" data-copied="Copied"></output>

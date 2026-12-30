@@ -79,8 +79,8 @@
     el('error').textContent='';
     el('source').textContent=words[sample?23:28];
     el('size').textContent=(size(input.value)/1024).toFixed(1)+' / 32 KiB';
-    el('terms').hidden=true;
-    el('review').setAttribute('aria-expanded','false');
+    el('terms').hidden=location.hash!=='#checkout';
+    el('review').setAttribute('aria-expanded',String(!el('terms').hidden));
     paint(null);
   }
   function run(){
