@@ -1,0 +1,7 @@
+<section><small>Buyer dashboard / Isolated rehearsal</small><h1>From invoice to receipt.</h1><p>Try a completed order, a lost response or a refund. Every action is simulated in this tab with sample data. There is no payment or persistent account.</p><a class="action" href="../explore/en/index.html#checkout">Review your own sample ↗</a></section>
+<div class="grid two"><article><small>Document extraction · 01</small><h2>Example invoice</h2><pre>Example Works
+INV-304 · 2026-12-20
+245.00 USD</pre><dl><dt>Proposed</dt><dd>0.01 USDC</dd><dt>Due now</dt><dd>0 USDC</dd></dl><label>Simulate a journey<select id="scenario"><option value="ok">Normal delivery</option><option value="invalid">Unsupported document</option><option value="decline">Authorization declined</option><option value="unknown">Lost settlement response</option><option value="fail">Delivery interrupted</option><option value="refund">Refund after failed fulfillment</option></select></label>
+<button id="start">Review sample</button></article>
+<article class="ticket" aria-live="polite"><small id="ref">No order selected</small><h2 id="state">Ready to review</h2><p id="message">Only a demo. Never send funds here.</p><div id="actions"></div><pre id="result" hidden></pre><button id="receipt" hidden>Download demo receipt</button></article></div>
+<section><small>Session only</small><h2>Order history</h2><p id="empty">No demo orders yet.</p><div id="orders"></div><button id="clear">Clear demo history</button> <a href="workspace.html#history">Inspect a downloaded receipt →</a></section>

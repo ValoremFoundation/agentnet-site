@@ -1,0 +1,298 @@
+json_validate|Check for a missing closing brace
+json_repair|Propose a correction to a trailing comma
+json_schema_generate|Infer required keys from three sample records
+csv_to_json|Map a header row to object keys
+json_to_csv|Flatten nested items into rows
+xml_to_json|Preserve repeated XML item elements
+html_to_markdown|Keep headings and remove navigation
+markdown_to_html|Render a product table without active scripts
+text_clean|Remove stray whitespace from part names
+record_deduplicate|Flag two rows with the same order ID
+data_normalize|Standardize mixed currency codes
+datetime_convert|Convert a New York deadline to UTC
+unit_convert|Convert inches to millimeters
+address_normalize|Standardize apartment and street fields
+phone_normalize|Add the country code to a local number
+url_normalize|Remove a tracking fragment
+email_syntax_validate|Flag a missing domain without contacting a mailbox
+file_convert|Prepare an agreed export format
+field_extract|Locate a reference number
+text_diff|Highlight the changed delivery date
+pdf_text_extract|Recover selectable text from a PDF
+table_normalize|Align columns with different headers
+document_redact|Mask customer identifiers
+content_deduplicate|Compare two copies of the same paragraph
+data_quality_score|Count rows missing required totals
+table_extract|Separate item rows from footnotes
+summarize|Condense five pages into a buyer brief
+sentiment_detect|Flag a potentially frustrated reply for review
+intent_classify|Distinguish a cancellation from a price inquiry
+entity_extract|Find company and product names
+language_detect|Identify the language of each message
+translate|Translate a lead-time clause while preserving dates
+document_classify|Separate invoices from packing slips
+structured_generate|Prepare JSON matching an approved form
+content_classify|Tag pages by service category
+text_classify|Sort subject lines into support topics
+company_lookup|Resolve two firms with the same trading name
+website_extract|Locate the stated delivery zone
+business_verify|Compare registered and submitted addresses
+document_extract|Find an invoice number and total
+supplier_search|Locate mobile lifting services
+rfq_search|Look for open pump repair notices
+price_lookup|Find a price per filter
+opportunity_match_preview|Screen a candidate before bidding
+supplier_verify|Check a certificate date
+procurement_monitor|Track a tender amendment
+web_search|Locate an issuing authority
+web_contents|Collect an authorized page excerpt
+geocode_address|Map an address to coordinates
+entity_lookup|Resolve an alternate company name
+fact_check|Check a claim against its cited source
+source_compare|Compare two conflicting lead times
+email_verify|Check mailbox evidence without assuming consent
+discover|Find a tool by task
+catalog_read|List roadmap families
+offer_read|Read conditions for a report
+search_by_location|Filter services by city
+search_by_capability|Find operators with a required skill
+price_preview|Inspect a proposed fee
+eligibility_check|Check if a file meets size limits
+sample_preview|Inspect a sample result
+schema_read|Read required request keys
+provider_profile_read|Check a provider’s public description
+service_area_read|Inspect coverage boundaries
+availability_read|Read the latest availability timestamp
+rights_summary|Find permitted data uses
+tool_discover|List tools exposed by a connector
+quote_status|Check whether a quote has expired
+delivery_status|Find an outstanding delivery
+receipt_verify|Compare receipt details with the source order
+new_requirement|Turn a request into a requirements list
+opportunity_match|Rank candidates by service fit
+supplier_territory_match|Check a county boundary
+supplier_availability|Confirm a specific shift
+price_history|Compare last quarter’s rates
+buyer_supplier_fit|Identify conflicting credit terms
+distressed_inventory|Review inspection access for a surplus lot
+procurement_requirements|Find mandatory tender attachments
+commercial_report|Prepare a lease comparison
+company_enrich|Add a registry citation to an existing record
+company_search|Find firms offering one service
+competitor_scan|Compare published service scopes
+lead_brief|Summarize a qualified inquiry
+prospect_list|Prepare a permission-filtered shortlist
+research_brief|Outline an evidence plan
+company_brief|Summarize a vendor’s locations
+product_compare|Compare two equipment specifications
+decision_support|Show tradeoffs between delivery options
+demand_verify|Check the date of a buyer request
+capacity_confirm|Confirm available crew size
+dispatch_confirm|Check the departure window
+inventory_verify|Confirm stock for a specific SKU
+freight_estimate|Estimate freight with assumptions
+supplier_rank|Rank suppliers against hard constraints
+price_compare|Compare delivered prices including surcharges
+provider_signup|Begin a business account
+business_claim|Claim an existing business profile
+representative_verify|Confirm a delegate’s authority
+domain_verify|Check proof of domain control
+provider_identity_verify|Match the provider to its legal identity
+provider_invite|Prepare an invitation for an approved colleague
+provider_invite_accept|Validate an unused invitation
+provider_profile_edit|Update the public service description
+provider_team_add|Add a verified dispatcher
+provider_role_assign|Limit access to quote preparation
+provider_role_revoke|Remove editing rights
+provider_verify|Review verification evidence
+provider_suspend|Pause access during a dispute
+provider_reactivate|Restore access after review
+provider_offboard|Close an account and revoke access
+payout_setup|Configure an approved payout destination
+provider_earnings_read|Read earnings for a date range
+provider_history_read|Review completed service history
+subsite_create|Prepare a storefront draft
+subsite_claim_slug|Reserve a unique public name
+subsite_brand|Preview a logo and colors
+subsite_contact_configure|Choose permitted contact channels
+subsite_service_add|Add an installation service
+subsite_service_area|Specify counties served
+subsite_quote_form|Define fields needed for a quote
+subsite_booking_link|Attach an approved booking URL
+subsite_preview|Review a mobile storefront
+subsite_publish|Release reviewed listing fields
+subsite_update|Correct the posted opening hours
+subsite_domain_bind|Associate a verified custom domain
+subsite_tls_verify|Confirm the certificate covers the domain
+subsite_catalog|List the provider’s current offers
+subsite_mcp_profile|Describe services to an agent
+subsite_schema_markup|Prepare structured business data
+subsite_sitemap|List approved public URLs
+subsite_search_visibility|Exclude a private service from indexing
+subsite_lead_capture|Record a consented inquiry
+subsite_analytics|Count approved aggregate views
+subsite_unpublish|Remove a listing from discovery
+subsite_restore|Restore a previously approved version
+provider_offer|Describe a repair service
+offer_draft|Save incomplete terms for review
+offer_price_set|Set a per-job fee
+offer_territory_set|Restrict service to two counties
+offer_terms_set|Add cancellation terms
+offer_availability_set|Specify an expiry for a stock claim
+offer_sample_attach|Attach a sanitized example
+offer_review|Review an offer for missing fields
+offer_publish|Publish approved terms
+offer_pause|Pause new orders during maintenance
+offer_revoke|Withdraw an expired offer
+manual_fulfillment_setup|Assign manual delivery to a team
+api_connect|Configure an approved API
+mcp_connect|Register a scoped MCP connection
+connector_test|Check a connector using sample data
+connector_revoke|Remove an integration grant
+inventory_import|Validate stock rows before import
+inventory_refresh|Refresh a dated quantity
+inventory_expire|Remove stale stock
+vault_create|Create a restricted data collection
+vault_upload|Stage an authorized file
+vault_grant|Grant time-limited read access
+vault_revoke|Revoke a former partner’s access
+data_license_set|Record a redistribution limit
+data_license_check|Check a proposed use against the license
+data_delivery_audit|Review delivery to an approved recipient
+email_draft|Draft a request for price and lead time
+email_send|Deliver an approved quote request
+email_reply|Respond in the correct order thread
+email_receive|Identify an incoming quote
+email_thread_read|Read prior terms in the same thread
+email_attachment_parse|Extract a line item from an attachment
+email_followup_schedule|Plan a single permitted reminder
+email_followup_cancel|Cancel a reminder after a reply
+email_delivery_status|Inspect the delivery receipt
+email_bounce_handle|Stop retries after a permanent bounce
+email_unsubscribe|Apply an opt-out across future outreach
+email_reply_route|Route an exception to the account owner
+call_prepare|Prepare questions for the dispatcher
+call_place|Call a recipient who requested contact
+call_receive|Identify an incoming service request
+call_transfer|Transfer a difficult case to a human
+call_schedule|Choose a permitted call window
+call_cancel|Cancel a pending callback
+call_disposition|Record a no-answer outcome
+call_summary|Summarize agreed next steps
+voicemail_receive|Collect a permitted voicemail
+callback_request|Register a requested return call
+call_recording_consent|Check permission before recording
+sms_draft|Prepare a pickup reminder
+sms_send|Deliver an approved pickup message
+sms_receive|Recognize an inbound status update
+sms_reply|Acknowledge a revised arrival time
+sms_status|Check a delivery report
+sms_followup_schedule|Plan a permitted reminder
+sms_cancel|Cancel an unsent reminder
+sms_opt_out|Honor a STOP response
+sms_help|Return support instructions
+contact_permission_check|Check the permitted purpose of contact
+suppression_check|Look for a prior opt-out
+suppression_update|Record a new restriction
+channel_select|Choose a consented reply channel
+outreach_limit_check|Check remaining contact allowance
+conversation_create|Start a case for one order
+thread_link|Connect an email to its order
+reply_classify|Flag a request for cancellation
+followup_cancel_all|Stop pending messages after refusal
+human_handoff|Pass an exception to a person
+owner_notify|Alert the owner about a dispute
+reply_visibility_verify|Check the owner can see the reply
+escalation_resolve|Record how an escalation closed
+mandate_create|Define a sourcing mandate
+mandate_limit_set|Cap the all-in price
+mandate_revoke|Withdraw delegated authority
+request_clarification|Ask whether freight is included
+quote_request|Seek a written rental quote
+quote_receive|Record a dated price
+quote_normalize|Align daily and weekly rates
+quote_validate|Check that a quote is still valid
+offer_propose|Prepare a conditional offer
+counteroffer_draft|Draft a lower rate with unchanged delivery
+counteroffer_send|Deliver a separately approved counteroffer
+negotiate_price|Compare price concessions
+negotiate_quantity|Explore a smaller minimum lot
+negotiate_delivery|Suggest an earlier delivery
+negotiate_payment_terms|Compare deposit terms
+negotiate_warranty|Request longer coverage
+negotiate_cancellation|Clarify cancellation penalties
+concession_check|Check a discount against the approved floor
+approval_request|Seek approval for a higher price
+approval_record|Record a decision and its scope
+approval_revoke|Withdraw approval before acceptance
+negotiation_pause|Stop discussions on changed terms
+negotiation_resume|Resume after an updated mandate
+negotiation_close|Record agreement or withdrawal
+appointment_slots|Find an available inspection slot
+appointment_hold|Temporarily reserve a slot
+appointment_book|Confirm an approved appointment
+appointment_reschedule|Move a visit without double booking
+appointment_cancel|Release a booking
+appointment_remind|Prepare a permitted reminder
+calendar_sync|Reconcile a changed calendar entry
+site_visit_schedule|Coordinate arrival with the site manager
+task_create|Create a task with an acceptance test
+task_accept|Accept a scoped assignment
+task_submit|Submit a completed comparison
+task_list|List outstanding work
+task_result|Retrieve a completed draft
+task_cancel|Cancel a pending task
+task_verify|Check a result against its requirements
+task_retry|Resume a failed read safely
+task_schedule|Set a future review time
+task_monitor|Watch a deadline
+mission_create|Define a sourcing objective
+mission_assign|Assign one responsible agent
+mission_ack|Confirm receipt of an assignment
+mission_resume|Continue at the saved checkpoint
+mission_expire|Reject an expired mandate
+mission_close|Close a completed mission
+aggregate|Combine supplier responses
+compose|Chain extraction and comparison
+fanout|Request parallel independent checks
+subcontract|Limit a subcontractor’s role
+delegate_scope|Restrict delegated access to one offer
+delegate_revoke|Withdraw a delegate’s access
+route_advisor|Compare candidate execution paths
+browser_session|Open a scoped browser session
+rfq-brief|Prepare a concise equipment brief
+supplier-shortlist|Compare eligible suppliers
+quote-comparison|Normalize total quote costs
+transaction_facilitation|Track obligations across an order
+quote_accept|Accept approved terms
+quote_decline|Decline a quote before expiry
+booking_confirm|Verify a reservation number
+purchase_order_issue|Issue an approved order
+purchase_order_ack|Record supplier acknowledgement
+service_dispatch|Confirm a crew is en route
+delivery_track|Check the latest delivery scan
+fulfillment_submit|Submit proof of work
+delivery_confirm|Confirm customer receipt
+acceptance_record|Record an acceptance decision
+reorder|Repeat an order with new consent
+service_cancel|Cancel before dispatch
+dispute_open|Report missing goods
+dispute_resolve|Record the agreed resolution
+provider_resale|Check resale permission
+payment_requirements|Inspect asset and amount
+payment_authorize|Request consent for one order
+payment_verify|Check the authorization matches this resource
+payment_settle|Confirm one settlement for one authorization
+payment_status|Look up an uncertain debit
+payment_reconcile|Match the order to the ledger
+receipt_issue|Create proof for a settled order
+receipt_retrieve|Recover an existing receipt
+fulfillment_retry|Resume extraction without charging twice
+delivery_retry|Redeliver the original result
+refund_request|Record a missing delivery claim
+refund_approve|Check eligibility for a refund
+refund_execute|Return an approved amount once
+refund_status|Inspect an outstanding refund
+fee_reconcile|Compare actual and expected fees
+payout_reconcile|Match a supplier payment to its statement
+revenue_report|Separate earned revenue from test events

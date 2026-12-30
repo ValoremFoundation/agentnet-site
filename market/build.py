@@ -31,8 +31,8 @@ guides={
 'field-services':('Field services','Get comparable bids for a lift','A rated capacity alone cannot tell you whether a crane can safely reach the load. Give qualified suppliers the same site facts and request a documented plan.',['Include weight, pick and set radii, obstacles, ground conditions and service dates.','Request written confirmation of equipment, operator, permits, rigging and exclusions.','Compare mobilization, standby and cancellation charges before making a commitment.'],'rfq-brief','quotes','Compare delivered totals'),
 'procurement':('Procurement','Compare like-for-like purchasing costs','A carton at $24 may cost more per part than a case at $80. Compare 12 units against 50 and include mandatory delivery fees.',['Confirm SKU, pack size, lead time, minimum order and warranty.','Divide delivered cost by usable units. Keep different currencies separate.','Ask for a dated quote and confirmation of stock before placing an order.'],'quote-comparison','unit-cost','Calculate unit cost'),
 'developers':('Developers','Inspect a tool before delegating work','Build a read-only integration first. The local server accepts an offer ID for checkout review. It never needs invoice text or a wallet.',['Initialize MCP and check the advertised input schema.','Compare the proposed price with the amount due now. A null fee is unknown.','Reject stale or unexpected terms. A preview is never an authorization.'],'document_extract','usage','Estimate proposed pricing')}
-nav='<header><a class="brand" href="index.html"><i>◈</i> AgentNet</a><nav><a href="index.html#directory">Services</a><a href="workspace.html">Workspace</a><a href="tools.html">Tools</a><a href="../explore/en/index.html#agent">MCP</a></nav><a class="action" href="../explore/en/index.html#checkout">Review demo ↗</a></header>'
-footer='<footer><a href="languages.html">Languages</a><a href="trust.html">Privacy &amp; service terms</a><a href="../first-cent/index.html#guide">40 answers</a><a href="workspace.html#provider">Offer a service</a><a href="https://github.com/ValoremFoundation/agentnet">GitHub ↗</a></footer>'
+nav='<header><a class="brand" href="index.html"><i>◈</i> AgentNet</a><nav><a href="index.html#directory">Services</a><a href="workspace.html">Workspace</a><a href="tools.html">Tools</a><a href="playground.html">API &amp; MCP</a><a href="orders.html">Orders</a></nav><a class="action" href="../explore/en/index.html#checkout">Review demo ↗</a></header>'
+footer='<footer><a href="network.html">Network</a><a href="partners.html">Providers</a><a href="languages.html">Languages</a><a href="trust.html">Privacy &amp; service terms</a><a href="../first-cent/index.html#guide">40 answers</a><a href="workspace.html#provider">Offer a service</a><a href="https://github.com/ValoremFoundation/agentnet">GitHub ↗</a></footer>'
 def page(slug,title,desc,content,scripts=''):
     url=origin+('' if slug=='index' else slug+'.html')
     doc=f'''<!doctype html>
@@ -62,15 +62,6 @@ for k,(title,desc,example,notes,cta,anchor) in pages.items():
 for slug,(aud,title,desc,steps,offer,calc,cta) in guides.items():
     page(slug,title,desc,f'''<section class="hero"><div><small>{aud}</small><h1>{title}</h1><p>{desc}</p><a class="action" href="../first-cent/index.html#tool-{calc}">{cta} ↗</a></div><article><small>Field guide</small><ol>{''.join('<li>'+s+'</li>' for s in steps)}</ol></article></section><section class="grid two">{card(offer)}<a class="card" href="workspace.html"><small>Private draft ↗</small><h3>Prepare the next step</h3><p>Set a budget, draft a message or review a sample receipt. No automatic dispatch.</p></a></section>''')
 languages=''.join(f'<a lang="{lang}" href="../explore/{lang}/index.html#check">{name}</a>' for lang,name in [line.split('|')[:2] for line in (site/'explore/locales.txt').read_text(encoding='utf8').splitlines()])
-page('index','Service marketplace','Check documents, source suppliers and inspect AgentNet operations by task.',f'''<section class="hero"><div><small>AgentNet / Service marketplace</small><h1>What do you need <em>done?</em></h1><p>Start with a document, a purchasing decision or a service you want to offer.</p><a class="action" href="../explore/en/index.html#check">Check an invoice ↗</a> <a class="plain" href="workspace.html#provider">Offer a service →</a></div>
-<article class="ticket"><small>01 / Document extraction</small><h2>Invoice → JSON</h2><dl><dt>Check</dt><dd>5 fields</dd><dt>Proposed price</dt><dd>0.01 USDC</dd><dt>Due now</dt><dd>0 USDC</dd></dl><a href="../explore/en/index.html#checkout">Review demo checkout →</a></article></section>
-<div class="languages">{languages}<a href="languages.html">More languages →</a></div>
-<h2>Start with a task</h2><div class="grid">{''.join(map(card,pages))}<a class="card" href="tools.html"><small>Free tools ↗</small><h3>Plan a job</h3><p>Check quantities, spending limits, lead times and negotiation room.</p></a></div>
-<h2>Choose your workflow</h2><div class="grid two">{''.join(f'<a class="card" href="{k}.html"><small>{v[0]} ↗</small><h3>{v[1]}</h3></a>' for k,v in guides.items())}</div>
-<section id="directory"><h2>Operation directory</h2><p>Each entry opens a technical review. Planned operations cannot execute. Local tests and request drafts do not accept payment.</p>
-<a href="../explore/en/index.html#catalog">Filter by task and status →</a>
-{''.join('<details><summary>'+esc(group)+'</summary><div class="directory">'+''.join(f'<a href="operation.html?id={key}">{key.replace("_"," ").replace("-"," ")} · {status}</a>' for key,g,status in ops if g==group)+'</div></details>' for group in dict.fromkeys(g for _,g,_ in ops))}</section>''')
-page('operation','Operation inspector','Inspect a catalog operation and prepare a local MCP request.','''<section id="operation"><small>Operation inspector</small><h1>Choose an operation</h1><a href="index.html#directory">Browse the directory →</a></section>''','<script defer src="../explore/catalog.js"></script><script defer src="operation.js"></script>')
 page('trust','Privacy and service terms','How the local tools handle data, drafts and payment previews.','''<section><small>Public preview / Scope</small><h1>Know what leaves your device.</h1>
 <p>Use sample or authorized, non-sensitive data. Local tools run in your browser. Visiting a page still requests site files from its host. External links and intake forms are separate services.</p></section>
 <div class="grid two"><article><h3>Documents and drafts</h3><p>Document checks and mission drafts do not upload your text. A download saves a local file. A copied request enters your clipboard. Keep those copies private and delete them when finished. Browser extensions and shared devices may retain data.</p></article>
@@ -88,3 +79,71 @@ for lang,name,note,cta in drafts:
     entries+=f'<article lang="{lang}" dir="{direction}"><h3>{esc(name)}</h3><p>{esc(note)}</p><a hreflang="en" href="../explore/en/index.html#check">{esc(cta)} →</a></article>'
 page('languages','Languages','Choose a localized invoice demo or review proposed translations.',f'''<section><small>Choose a language</small><h1>Check an invoice.</h1><p>Open the free checker in one of six languages. The technical directory uses English operation names.</p><div class="languages">{languages}</div></section>
 <h2>Translation previews</h2><p>Draft 1 · Awaiting language review. Only these introductions are translated. All fourteen links below open the English tool.</p><div class="grid">{entries}</div>''')
+
+def records(file,n):
+    result={}
+    for row in (root/file).read_text(encoding='utf8').splitlines():
+        values=row.split('|')
+        if len(values)!=n or values[0] in result or not all(values):
+            raise ValueError(file+': invalid row '+row[:40])
+        result[values[0]]=values[1:]
+    return result
+
+examples=records('examples.txt',2)
+families=records('families.txt',4)
+planned=records('products.txt',7)
+assert set(examples)==set(index) and len(index)==298
+assert set(families)=={g for _,g,_ in ops}
+assert len(planned)==18 and all(index[k][1]=='Planned' for k in planned)
+cards=[]
+for key,(title,description,case,inputs,outputs,guard) in planned.items():
+    group,status=index[key]
+    action='workspace.html#mission' if key!='transaction_facilitation' else 'workspace.html#history'
+    page(key,title,description,f'''<section class="hero"><div><small>Planned / {esc(group)}</small><h1>{esc(title)}</h1><p>{esc(description)}</p>
+<a class="action" href="operation.html?id={key}">Inspect MCP description ↗</a></div>
+<article class="ticket"><small>Example use</small><h2>{esc(case)}</h2><p>{esc(guard)}</p><b>Unavailable for purchase · No published price</b></article></section>
+<div class="grid two"><article><small>Proposed input</small><h3>What to prepare</h3><p>{esc(inputs)}</p><a href="{action}">Open private workspace →</a></article>
+<article><small>Proposed result</small><h3>What to review</h3><p>{esc(outputs)}</p><a href="playground.html?offer={key}">Try local discovery →</a></article></div>
+<section><a href="index.html#products">All 23 product briefs →</a></section>''')
+    cards.append(f'<a class="card" href="{key}.html"><small>{esc(group)} / Planned</small><h3>{esc(title)}</h3><p>{esc(description)}</p></a>')
+details=[]
+for key,group,status in ops:
+    goal,context,rule=families[group]
+    label=key.replace('_',' ').replace('-',' ').capitalize()
+    code=json.dumps(dict(jsonrpc='2.0',id=1,method='tools/call',params=dict(name='agentnet.describe',arguments=dict(offer=key))),indent=2)
+    link=f'<a class="plain" href="{key}.html">Service brief →</a>' if key in pages or key in planned else ''
+    details.append(f'''<article data-operation="{key}" id="item-{key}"><small>{esc(group)} / {status}</small><h2>{esc(label)}</h2>
+<p>{esc(goal)}. Consider {esc(context)}.</p><h3>{esc(examples[key][0])}</h3><p>{esc(rule)}</p>
+<details><summary>Inspect the local MCP request</summary><pre>{esc(code)}</pre></details>
+<a class="action" href="playground.html?offer={key}">Inspect terms ↗</a> {link}</article>''')
+page('operation','Operation inspector','Read examples, limits and local MCP requests for each capability.',
+    '<section id="operation"><small>Local discovery only</small><h1>Operation guide</h1><p>No execution, contact or payment. Examples describe intended uses.</p><a href="index.html#directory">All operations →</a></section><section id="all">'+''.join(details)+'</section>','<script defer src="operation.js"></script>')
+
+page('index','Service marketplace','Check documents, source suppliers and inspect AgentNet operations by task.',f'''<section class="hero"><div><small>AgentNet / Service marketplace</small><h1>What do you need <em>done?</em></h1><p>Start with a document, a purchasing decision or a service you want to offer.</p><a class="action" href="../explore/en/index.html#check">Check an invoice ↗</a> <a class="plain" href="workspace.html#provider">Offer a service →</a></div>
+<article class="ticket"><small>01 / Document extraction</small><h2>Invoice → JSON</h2><dl><dt>Check</dt><dd>5 fields</dd><dt>Proposed price</dt><dd>0.01 USDC</dd><dt>Due now</dt><dd>0 USDC</dd></dl><a href="../explore/en/index.html#checkout">Review demo checkout →</a></article></section>
+<div class="languages">{languages}<a href="languages.html">More languages →</a></div>
+<div class="directory"><a href="playground.html">Inspect the API and MCP →</a><a href="orders.html">Order and recovery demo →</a><a href="network.html">Network statistics →</a><a href="partners.html">Provider launch guide →</a></div><h2>Start with a task</h2><div class="grid">{''.join(map(card,pages))}<a class="card" href="tools.html"><small>Free tools ↗</small><h3>Plan a job</h3><p>Check quantities, spending limits, lead times and negotiation room.</p></a></div>
+<section id="products"><small>23 product briefs · 5 above and 18 planned</small><h2>Explore planned services</h2><div class="grid">{"".join(cards)}</div></section><h2>Choose your workflow</h2><div class="grid two">{''.join(f'<a class="card" href="{k}.html"><small>{v[0]} ↗</small><h3>{v[1]}</h3></a>' for k,v in guides.items())}</div>
+<section id="directory"><h2>Operation directory</h2><p>Each entry opens a technical review. Planned operations cannot execute. Local tests and request drafts do not accept payment.</p>
+<a href="../explore/en/index.html#catalog">Filter by task and status →</a>
+{''.join('<details><summary>'+esc(group)+'</summary><div class="directory">'+''.join(f'<a href="operation.html?id={key}">{key.replace("_"," ").replace("-"," ")} · {status}</a>' for key,g,status in ops if g==group)+'</div></details>' for group in dict.fromkeys(g for _,g,_ in ops))}</section>''')
+terms={k:'Proposed USD '+str(v['usd_cents']//100)+' per report' for k,v in reports.items()}
+terms['document_extract']='Proposed 0.01 USDC per document'
+for slug,title,desc,dep in [
+ ('partners','Provider center','Prepare a listing, estimate contribution and set draft limits.','<script defer src="logic.js"></script>'),
+ ('orders','Order recovery demo','Rehearse a checkout, delivery recovery and refund without moving money.',''),
+ ('playground','Agent playground','Inspect read-only MCP requests and sample payment terms.','<script defer src="../explore/catalog.js"></script><script>const publicTerms='+json.dumps(terms)+'</script>')]:
+    page(slug,title,desc,(root/(slug+'.template')).read_text(encoding='utf8'),dep+'<script defer src="'+slug+'.js"></script>')
+commerce=json.loads((root/'commerce.json').read_text())
+from datetime import date
+from decimal import Decimal
+stamp=date.fromisoformat(commerce['as_of'])
+def metric(value,money=False):
+    if value is None:return 'Unknown'
+    if type(value)!=int or (not money and value<0):raise ValueError('Invalid aggregate')
+    return f'USD {Decimal(value)/1000000:,.6f}' if money else f'{value:,}'
+page('network','Network activity','Dated public catalog and commercial evidence.',f'''<section><small>Published evidence / Snapshot</small><h1>What can I use?</h1><p>Catalog coverage and verified commerce are tracked separately. This page has no connection to live order telemetry.</p></section>
+<div class="grid"><article><small>Roadmap operations</small><h2>{len(ops)}</h2><p>{len(families)} families · {len(planned)+len(pages)} priority products</p></article>
+<article><small>Public catalog state</small><h2>0 payable</h2><p>2 local tests · 3 request only · 293 planned</p></article>
+<article><small>Commercial data · {stamp}</small><h2>{metric(commerce['external_fulfilled'])} fulfilled</h2><p>Externally funded purchases in the reported baseline</p><b>{metric(commerce['verified_revenue_usd_micros'],True)}</b><p>Verified revenue in that report. Current revenue and contribution are unknown.</p></article></div>
+<section><h2>How a purchase counts</h2><p>Only externally funded orders with confirmed settlement, delivery, receipt and reconciliation qualify. Samples, failed orders, self-payments and test networks are excluded. Refunds reduce recognized revenue.</p><a href="https://github.com/ValoremFoundation/agentnet/blob/main/catalog/commerce.json">View the latest source record →</a></section>''')

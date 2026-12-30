@@ -18,7 +18,7 @@ with sync_playwright() as pw:
             p.goto(path.as_uri())
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width,path.name)
     p.goto((root/'operation.html').as_uri()+'?id=document_extract')
-    assert json.loads(p.inner_text('#operation pre'))['params']=={'name':'agentnet.describe','arguments':{'offer':'document_extract'}}
+    assert json.loads(p.text_content('#operation pre'))['params']=={'name':'agentnet.describe','arguments':{'offer':'document_extract'}}
     p.goto((root/'operation.html').as_uri()+'?id=bogus')
     assert not p.locator('#operation pre').count()
     p.goto((root/'tools.html').as_uri())
@@ -50,6 +50,47 @@ with sync_playwright() as pw:
     p.wait_for_selector('#verdict:has-text("Choose a valid")')
     p.click('#reset')
     assert not p.locator('#list li').count()
+    p.goto((root/'playground.html').as_uri()+'?offer=company_lookup')
+    assert p.locator('#method option').nth(2).is_disabled()
+    p.select_option('#offer','document_extract')
+    p.select_option('#method','agentnet.checkout')
+    assert json.loads(p.inner_text('#rpc'))['params']=={'name':'agentnet.checkout','arguments':{'offer':'document_extract'}}
+    p.fill('#mock','{}')
+    p.click('#validate')
+    assert p.inner_text('#decision').startswith('Reject')
+    p.goto((root/'orders.html').as_uri())
+    for scenario,end,steps in [('ok','Sample delivered',2),('fail','Sample delivered',3),('refund','Refund simulated',4),('unknown','Sample delivered',3),('invalid','Ineligible',0),('decline','Declined',1)]:
+        p.select_option('#scenario',scenario)
+        p.click('#start')
+        ref=p.inner_text('#ref')
+        for _ in range(steps):
+            p.locator('#actions button').first.click()
+            assert p.inner_text('#ref')==ref
+        assert p.inner_text('#state')==end
+        if end=='Sample delivered':
+            with p.expect_download() as download:
+                p.click('#receipt')
+            receipt=download.value.path().read_bytes()
+            assert json.loads(receipt)['paid'] is False
+        else:
+            assert p.is_hidden('#receipt')
+    assert p.locator('#orders button').count()==6
+    p.click('#clear')
+    assert not p.locator('#orders button').count()
+    p.goto((root/'partners.html').as_uri())
+    assert '$228.00' in p.inner_text('#net')
+    for item in p.locator('#checks input').all():
+        item.check()
+    assert '5 / 5' in p.inner_text('#progress')
+    p.fill('[name=limit]','320')
+    p.fill('[name=expiry]','2099-01-01T12:00')
+    p.click('#mandate button')
+    assert '320' in p.inner_text('#policy')
+    p.click('#revoke')
+    assert '320' not in p.inner_text('#policy')
+    p.goto((root/'workspace.html').as_uri())
+    p.set_input_files('#file',{'name':'receipt.json','mimeType':'application/json','buffer':receipt})
+    p.wait_for_selector('#verdict:has-text("Demo format recognized")')
     assert not failures,failures
     browser.close()
 print('PASS marketplace layouts, inspection, calculators, drafts and receipt rejection')

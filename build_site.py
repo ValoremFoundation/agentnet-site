@@ -539,7 +539,7 @@ def build_sitemap():
         (f"{BASE}/llms-full.txt", 0.5, "weekly"),
         (f"{BASE}/agentnet-catalog.json", 0.5, "weekly"),
     ]
-    for slug in ["", "document_extract.html", "supplier_search.html", "rfq-brief.html",
+    for slug in [k+".html" for k in market_build["planned"]]+["network.html","orders.html","partners.html","playground.html","", "document_extract.html", "supplier_search.html", "rfq-brief.html",
                  "supplier-shortlist.html", "quote-comparison.html", "accounts-payable.html",
                  "procurement.html", "field-services.html", "developers.html", "tools.html",
                  "trust.html", "workspace.html"]:
@@ -567,7 +567,7 @@ def build_sitemap():
 
 # Render from the pinned, public explorer inputs. Never import the payment runtime.
 import runpy
-runpy.run_path(os.path.join(ROOT, 'market', 'build.py'))
+market_build=runpy.run_path(os.path.join(ROOT, "market", 'build.py'))
 # ---------------------------------------------------------------- build all
 build_index()
 build_capabilities_index()
