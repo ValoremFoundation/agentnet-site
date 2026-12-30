@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AgentNet docs · Service catalog, MCP and x402</title>
+<meta name="description" content="Try an invoice example, compare quotes, connect a local MCP client and search the AgentNet roadmap. Review payment and endpoint availability before building.">
+<link rel="canonical" href="https://agentnet.advalorem.io/docs/">
+<link rel="stylesheet" href="docs.css">
+<script defer src="../explore/catalog.js"></script>
+<script defer src="docs.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to guide</a>
+<header><div class="wrap"><a class="brand" href="../"><span>◈</span> AgentNet</a><span class="label">DOCS</span><a href="../market/index.html">Marketplace</a><a href="https://github.com/ValoremFoundation/agentnet-mcp">GitHub ↗</a></div></header>
+<div class="wrap layout">
+<nav aria-label="On this page"><small>IN THIS GUIDE</small>
+<a href="#start">Quick start</a><a href="#people">For people</a><a href="#agents">For agents</a><a href="#catalog">Service catalog</a><a href="#clients">Client setup</a><a href="#tools">MCP tools</a><a href="#endpoints">Endpoints</a><a href="#payment">x402 &amp; receipts</a><a href="../directories/">Directories ↗</a></nav>
+<main id="main">
+<section id="start"><small>01 &nbsp; / &nbsp; QUICK START</small>
+<h1>What do you want<br>to <em>get done?</em></h1>
+<p class="lead">Try a task with sample data or connect your assistant. The tools below are free to review. Paid execution is disabled.</p>
+<div class="cards"><a href="#people"><b>Use the browser ↘</b>Check an invoice or compare bids without an installation.</a><a href="#agents"><b>Connect an agent ↘</b>Discover services and inspect proposed terms over local MCP.</a></div>
+</section>
+<section id="people"><small>02 &nbsp; / &nbsp; FOR PEOPLE</small><h2>Walk through a purchase request</h2>
+<ol>
+<li><a href="../market/check-en.html#invoice">Check an invoice</a>. Choose <strong>Use example</strong> and then <strong>Check fields</strong>. Compare the reference, date, issuer, total and currency against the source. Use <strong>Clear</strong> when done.</li>
+<li><a href="../market/rfq-brief.html">Prepare a quote request</a>. Specify the item, location, quantity and deadline. Flag missing delivery charges and terms before sharing your draft.</li>
+<li><a href="../market/check-en.html#quotes">Compare quotes</a>. A $500 bid with $120 delivery costs $620. A $570 bid with $25 delivery costs $595. Check scope and tax before choosing.</li>
+<li><a href="../market/orders.html">Rehearse order recovery</a>. Inspect a demo order and receipt. They provide no proof of payment.</li>
+</ol>
+<p class="links"><a href="../market/tools.html">10 free tools</a><a href="../market/workspace.html">Buyer workspace</a><a href="../market/partners.html">Provider guide</a><a href="../market/languages.html">Languages</a><a href="../market/trust.html">Privacy</a></p>
+</section>
+<section id="agents"><small>03 &nbsp; / &nbsp; FOR AGENTS</small><h2>Inspect an offer in one call</h2>
+<p>Use Python 3.10+ and Git. From a fresh terminal, run these commands for a local SDK example. On Windows, replace <code>python3</code> with <code>py -3.12</code>.</p>
+<pre><code>git clone https://github.com/ValoremFoundation/agentnet-mcp.git
+cd agentnet-mcp
+python3 -B agentnet_mcp/pilots/check.py
+python3 -B -m agentnet_mcp.sdk.example</code></pre>
+<p>For JavaScript, run <code>node agentnet_mcp/sdk/example.mjs</code> in the same folder with Node 20+ and Python installed. For an MCP client, follow <a href="#clients">client setup</a>, initialize the stdio session, then call:</p>
+<pre><code>{"jsonrpc":"2.0","id":1,"method":"tools/call",
+ "params":{"name":"agentnet.checkout",
+ "arguments":{"offer":"document_extract"}}}</code></pre>
+<p>Parse the JSON in <code>result.content[0].text</code>. Expect these fields among the results. Stop if they differ.</p>
+<pre><code>{"due_now_atomic":"0","checkout_enabled":false,
+ "payment_requirements":null,"paid":false}</code></pre>
+<p>Use synthetic data like AN-0001. The connector accepts an offer ID for this call. Do not pass invoice text or credentials. Your MCP host may log requests. <a href="../market/playground.html">Try the offline playground ↗</a></p>
+</section>
+<section id="catalog"><small>04 &nbsp; / &nbsp; SERVICE CATALOG</small><h2>Find an operation</h2>
+<p>298 entries include 293 plans, two local tests and three request drafts. Open an entry to see its intended use and example inputs. None accepts payment through this connector.</p>
+<div class="filters"><label>Search by task or ID<input id="search" type="search" placeholder="Try invoice or supplier" autocomplete="off"></label><label>Availability<select id="status"><option value="">All statuses</option><option>Local tests</option><option>Request only</option><option>Planned</option></select></label></div>
+<div class="count"><output id="total" aria-live="polite"></output><button id="clear" type="button">Reset</button></div>
+<div id="results"></div><button id="more" type="button" hidden>Show more</button>
+<p><a href="../market/index.html#directory">Full static catalog</a> · <a href="operations.json">JSON index</a> · <a href="../market/examples.txt">All examples</a></p>
+</section>
+<section id="clients"><small>05 &nbsp; / &nbsp; CLIENT SETUP</small><h2>Choose your MCP client</h2>
+<p>Use one installation per client. For launchers that call <code>valorem-agentnet-mcp</code>, run <code>python3 -m pip install .</code> from the cloned repository in a clean virtual environment. Start your client with that environment active or set the absolute path to the executable.</p>
+<div class="rows">
+<a href="https://github.com/ValoremFoundation/agentnet-mcp/blob/main/gemini-extension.json"><b>Gemini CLI</b>Install the repository as an extension with Python 3 available as python3.</a>
+<a href="https://github.com/ValoremFoundation/agentnet-mcp/blob/main/plugin.json"><b>Copilot CLI</b>Install the repository as a plugin after setting up the executable.</a>
+<a href="https://github.com/ValoremFoundation/agentnet-mcp/blob/main/llms-install.md"><b>Cline &amp; Cursor</b>Follow the stdio setup and confirm eight tools.</a>
+<a href="https://github.com/ValoremFoundation/agentnet-mcp/blob/main/distribution/README.md"><b>Goose · Continue · VS Code</b>Use the client-specific configuration. Preserve existing entries.</a>
+<a href="https://github.com/ValoremFoundation/agentnet-mcp/blob/main/distribution/toolhive.sh"><b>ToolHive</b>Inspect the local Docker build and run script before starting it.</a>
+<a href="https://github.com/ValoremFoundation/agentnet-mcp/blob/main/lhm.plugin.json"><b>LobeHub</b>Inspect local tool definitions. Marketplace approval is separate.</a>
+</div><p><a href="../directories/">View directory profiles ↗</a></p>
+</section>
+<section id="tools"><small>06 &nbsp; / &nbsp; MCP REFERENCE</small><h2>Eight read-only tools</h2>
+<p>Use MCP over stdio with protocol version <code>2025-06-18</code>. After initialization, request <code>tools/list</code> for complete schemas.</p>
+<dl>
+<dt>agentnet.discover</dt><dd>Search by query. For the whole roadmap use * and pass next_offset back as offset.</dd>
+<dt>agentnet.describe</dt><dd>Look up one offer ID and its availability.</dd>
+<dt>agentnet.price</dt><dd>Review proposed terms for an offer.</dd>
+<dt>agentnet.checkout</dt><dd>Review document_extract. Zero due, no authorization.</dd>
+<dt>list_pilots</dt><dd>List three request drafts and proposed fees.</dd>
+<dt>prepare_request</dt><dd>Provide offer, need, location and deadline to draft a request.</dd>
+<dt>agentnet.preview</dt><dd>Use the same arguments as prepare_request.</dd>
+<dt>agentnet.provider.register</dt><dd>Get a checklist for manual intake. No account is created.</dd>
+</dl></section>
+<section id="endpoints"><small>07 &nbsp; / &nbsp; ENDPOINTS</small><h2>What can an agent call?</h2>
+<p>These are read-only discovery files. Require the expected content type and schema. An HTML homepage or an unexpected redirect is a failed check, even with HTTP 200.</p>
+<div class="rows"><a href="operations.json"><b>GET /docs/operations.json</b>Operation ID, family, status, example and inspector link.</a>
+<a href="../.well-known/ai-catalog.json"><b>GET /.well-known/ai-catalog.json</b>Local connector discovery for directory crawlers.</a>
+<a href="server.json"><b>GET /docs/server.json</b>MCP registry metadata and manual installation link.</a>
+<a href="../llms.txt"><b>GET /llms.txt</b>Public navigation and reference material.</a>
+<a href="https://agentnet.advalorem.io/catalog.json"><b>GET /catalog.json</b>Expected public offer discovery. Production contents unverified.</a>
+</div><p>Remote MCP, x402 execution, order lookup and receipt retrieval have no verified production URLs in this release. Do not derive routes from examples or use archived instructions.</p></section>
+<section id="payment"><small>08 &nbsp; / &nbsp; x402</small><h2>Review before authorizing</h2>
+<p>Proposed price for <code>document_extract</code> is <strong>0.01 USDC</strong> per document, or 10,000 atomic units with six decimals. <strong>Due now: zero.</strong></p>
+<p>A future live checkout must show a verified server version, order, document digest, network, asset, recipient, fees and expiry. A 402 challenge is a request for payment. It provides no authorization or proof of settlement.</p>
+<p>Require a separate buyer authorization. If a response is lost, recover the original order before any retry. Verify one settlement, delivered JSON, a retrievable receipt and matching ledger entries. A repeat purchase needs fresh authorization.</p>
+<a href="../explore/en/index.html#checkout">Open the checkout demo ↗</a></section>
+<footer><a href="#start">Back to top ↑</a> · <a href="https://github.com/ValoremFoundation/agentnet">Source repository</a></footer>
+</main></div></body></html>

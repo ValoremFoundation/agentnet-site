@@ -65,3 +65,9 @@ python3 discovery.py
 ```
 
 The checks cover the snapshot mirror, provider attribution, machine indexes, structured data, provider form and sitemap. They do not test production fulfillment, MCP connectivity or settlement. Deployment and registry publication are separate operations. Keep private documents, contact lists and credentials out of this public repository.
+
+## Documentation and MCP discovery
+
+[Open the guide](docs/index.html) or serve this repository locally and visit `/docs/`. It includes human and agent walkthroughs, the searchable roadmap, client setup, eight local MCP tools and x402 review boundaries. Rebuild with `python3 build_site.py` and run `python3 check_discovery.py`. The guide uses the same rows as the market inspector. Keep `docs/server.json` identical to the [connector metadata](https://github.com/ValoremFoundation/agentnet-mcp/blob/main/server.json).
+
+Include `docs/`, `directories/`, `explore/catalog.js` and the hidden `.well-known/ai-catalog.json` in the static release. Check the public content of each file before submitting to PulseMCP or validating a badge. A fallback homepage with status 200 is a failed check.

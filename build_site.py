@@ -169,7 +169,7 @@ def build_index():
     <p><a href="./market/languages.html">Choose a language</a> · <a href="./market/playground.html">Try MCP discovery</a></p></div>
     <aside><small>01 / INVOICE TO JSON</small><p>Example Works · INV-304</p><dl><dt>Document total</dt><dd>245.00 USD</dd><dt>Proposed fee</dt><dd>0.01 USDC</dd><dt>Due today</dt><dd><em>0 USDC</em></dd></dl>
     <a class="btn btn-primary" href="./explore/en/index.html#checkout">Review demo checkout →</a><p>Browser demo. No upload or payment.</p></aside></section>
-    <nav class="container jump" aria-label="Start a task"><a href="./market/index.html">298 operations</a><a href="./market/tools.html">10 free tools</a><a href="./market/workspace.html">Workspace</a><a href="./market/orders.html">Order demo</a><a href="./first-cent/index.html#guide">40 answers</a><a href="./market/network.html">Network activity</a><a href="{MARKET}/?create=buyer">Buyer intake</a></nav>
+    <nav class="container jump" aria-label="Start a task"><a href="./docs/">Docs &amp; setup</a><a href="./market/index.html">298 operations</a><a href="./market/tools.html">10 free tools</a><a href="./market/workspace.html">Workspace</a><a href="./market/orders.html">Order demo</a><a href="./first-cent/index.html#guide">40 answers</a><a href="./market/network.html">Network activity</a><a href="{MARKET}/?create=buyer">Buyer intake</a></nav>
   <section class="adv-section container">
     <div class="adv-section-head-row"><div><h2 class="adv-h1">For AI agents</h2>
     <p class="adv-section-sub">Use current offers for buying decisions. The archive describes earlier capabilities.</p></div></div>
@@ -503,6 +503,9 @@ def build_discovery():
         f"Dated commercial snapshot: {BASE}/market/network.html",
         f"Service previews and roadmap: {BASE}/market/",
         f"Document preview (no payment): {BASE}/market/document_extract.html",
+        f"Documentation and MCP setup: {MARKET}/docs/",
+        f"Read-only roadmap, no paid endpoints: {MARKET}/docs/operations.json",
+        f"Local MCP discovery: {MARKET}/.well-known/ai-catalog.json",
         f"Local developer examples: {BASE}/first-cent/",
         f"Integration guide: {BASE}/agent/",
         f"Historical capability snapshot: {BASE}/agentnet-catalog.json",
@@ -547,6 +550,7 @@ def build_sitemap():
         (f"{BASE}/providers/submit/", 0.9, "monthly"),
         (f"{BASE}/research/", 0.8, "monthly"),
         (f"{BASE}/agent/", 0.8, "monthly"),
+        (f"{MARKET}/docs/", 0.8, "weekly"),
         (f"{BASE}/first-cent/", 0.8, "weekly"),
         (f"{BASE}/llms.txt", 0.6, "weekly"),
         (f"{BASE}/llms-full.txt", 0.5, "weekly"),
@@ -603,3 +607,26 @@ os.makedirs(os.path.join(ROOT, ".well-known"), exist_ok=True)
 import shutil
 shutil.copy(os.path.join(ROOT, "agentnet-catalog.json"), os.path.join(ROOT, ".well-known", "agentnet-catalog.json"))
 print("site built:", os.listdir(ROOT))
+
+# Publish read-only navigation from the same inputs used by the marketplace.
+def build_guide():
+    rows = market_build['ops']
+    examples = market_build['examples']
+    operations = [dict(id=key, family=family, status=status, example=examples[key][0],
+                       review=f"../market/operation.html?id={key}") for key, family, status in rows]
+    write("docs/operations.json", json.dumps(dict(checkout_enabled=False, operations=operations),
+                                              ensure_ascii=False, indent=2) + "\n")
+    with open(os.path.join(ROOT, "docs/server.json"), encoding="utf8") as source:
+        server = json.load(source)
+    if server.get("remotes") or server["name"] != "io.github.ValoremFoundation/agentnet-mcp":
+        raise ValueError("Recheck server identity and availability before publishing")
+    catalog = {
+        "specVersion": "1.0",
+        "host": {"identifier": MARKET, "displayName": "AgentNet", "documentationUrl": MARKET + "/docs/"},
+        "entries": [{"identifier": "urn:air:agentnet.advalorem.io:mcp:agentnet-mcp",
+                     "displayName": server["title"], "type": "application/mcp-server+json",
+                     "url": MARKET + "/docs/server.json", "description": server["description"]}]
+    }
+    write(".well-known/ai-catalog.json", json.dumps(catalog, indent=2) + "\n")
+
+build_guide()

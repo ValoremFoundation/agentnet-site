@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ValoremFoundation/agentnet-mcp",
+  "title": "AgentNet",
+  "description": "Search business services, draft sourcing requests and review invoice extraction terms locally.",
+  "repository": {
+    "url": "https://github.com/ValoremFoundation/agentnet-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/ValoremFoundation/agentnet-mcp#installation"
+}
