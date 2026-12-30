@@ -1,11 +1,28 @@
 <!doctype html><html lang="pt"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Solicitar relatório · AgentNet</title><meta name="description" content="Escolha um relatório e prepare o pedido. Confirme o preço e o prazo com a equipe antes de começar.">
+    <title>Verificação gratuita · Solicitar relatório · AgentNet</title><meta name="description" content="Cole o texto de uma fatura ou ordem de compra. Identifique campos ausentes antes de solicitar dados JSON. Escolha um relatório e prepare o pedido. Confirme o preço e o prazo com a equipe antes de começar.">
     <link rel="canonical" href="https://agentic.advalorem.io/explore/pt/"><link rel="alternate" hreflang="en" href="https://agentic.advalorem.io/explore/en/"><link rel="alternate" hreflang="es" href="https://agentic.advalorem.io/explore/es/"><link rel="alternate" hreflang="pt" href="https://agentic.advalorem.io/explore/pt/"><link rel="alternate" hreflang="fr" href="https://agentic.advalorem.io/explore/fr/"><link rel="alternate" hreflang="de" href="https://agentic.advalorem.io/explore/de/"><link rel="alternate" hreflang="zh-Hans" href="https://agentic.advalorem.io/explore/zh-Hans/"><link rel="alternate" hreflang="x-default" href="https://agentic.advalorem.io/explore/en/">
-    <link rel="stylesheet" href="../style.css"><script defer src="../catalog.js"></script><script defer src="../app.js"></script></head>
+    <link rel="stylesheet" href="../style.css"><script defer src="../catalog.js"></script><script defer src="../app.js"></script><script defer src="../checker.js"></script></head>
     <body><header><a href="../../"><b>◈</b> AgentNet</a><select aria-label="Language · Português"><option value="en" >English</option><option value="es" >Español</option><option value="pt" selected>Português</option><option value="fr" >Français</option><option value="de" >Deutsch</option><option value="zh-Hans" >简体中文</option></select></header>
     <main><section class="hero"><small>ADVALOREM / AGENTNET</small><h1>Do que você precisa?</h1>
-    <nav><a href="#buyer">Solicitar relatório</a><a href="#provider">Oferecer serviço</a><a href="#agent">Conectar agente</a></nav></section>
+    <nav><a href="#check">Verificar documento</a><a href="#buyer">Solicitar relatório</a><a href="#provider">Oferecer serviço</a><a href="#agent">Conectar agente</a></nav></section>
+    <section id="check" data-copy="[&quot;pt&quot;, &quot;Verificar documento&quot;, &quot;Verificação gratuita&quot;, &quot;Cole o texto de uma fatura ou ordem de compra. Identifique campos ausentes antes de solicitar dados JSON.&quot;, &quot;Usar exemplo&quot;, &quot;Limpar&quot;, &quot;Texto do documento&quot;, &quot;Verificar campos&quot;, &quot;Apenas neste navegador. Sem envio ou cadastro.&quot;, &quot;Revisão de campos&quot;, &quot;Referência&quot;, &quot;Data&quot;, &quot;Emissor&quot;, &quot;Total&quot;, &quot;Moeda&quot;, &quot;Revisar manualmente&quot;, &quot;Encontrado&quot;, &quot;Ver extração&quot;, &quot;Extração estruturada&quot;, &quot;Preço proposto por documento&quot;, &quot;Pagamento indisponível. Nenhum documento foi enviado e não houve cobrança.&quot;, &quot;Baixar relatório&quot;, &quot;Somente texto simples de até 32 KiB. Revise o conteúdo.&quot;, &quot;Dados de exemplo&quot;, &quot;Apenas rótulos e formatos. Confira os dados no original.&quot;, &quot;Abrir ferramenta&quot;, &quot;Voltar aos resultados&quot;, &quot;Todas as categorias&quot;, &quot;Seu texto&quot;, &quot;Escolher arquivo .txt&quot;, &quot;Ausente ou incerto&quot;, &quot;Sem custo&quot;, &quot;Confira o preço proposto para extração em JSON. O relatório é gratuito.&quot;]" data-aliases="[&quot;document&quot;, &quot;invoice&quot;, &quot;purchase order&quot;, &quot;rfq&quot;, &quot;quote&quot;, &quot;factura&quot;, &quot;fatura&quot;, &quot;facture&quot;, &quot;rechnung&quot;, &quot;发票&quot;]">
+    <div class="workspace"><div class="editor">
+    <div class="row"><h2>Verificação gratuita</h2><small>01 / 02</small></div><p>Cole o texto de uma fatura ou ordem de compra. Identifique campos ausentes antes de solicitar dados JSON.</p>
+    <div class="row"><button id="sample">Usar exemplo</button><label class="file">Escolher arquivo .txt<input type="file" accept=".txt,text/plain" id="file"></label>
+    <button id="clear">Limpar</button></div>
+    <textarea id="document" aria-label="Texto do documento" placeholder="Texto do documento" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+    <div class="row"><span id="source">Seu texto</span><small id="size">0 / 32 KiB</small></div>
+    <p id="error" role="alert"></p><button class="primary" id="run">Verificar campos</button><p class="privacy">Apenas neste navegador. Sem envio ou cadastro.</p>
+    </div><aside><div class="row"><h2>Revisão de campos</h2><small>02 / 02</small></div>
+    <div class="meter"><div id="fill"></div></div><div id="score" role="status"></div>
+    <div id="fields"></div><p class="privacy">Apenas rótulos e formatos. Confira os dados no original.</p>
+    <button id="download" hidden>Baixar relatório</button>
+    <div class="price"><div class="row"><strong>0.01 USDC</strong><small>Preço proposto por documento</small></div>
+    <p>Confira o preço proposto para extração em JSON. O relatório é gratuito.</p><button id="review" aria-expanded="false" aria-controls="terms">Ver extração</button>
+    <div id="terms" hidden><h3>Extração estruturada</h3><code>document_extract · 10,000 / 10⁶ USDC</code>
+    <p>Pagamento indisponível. Nenhum documento foi enviado e não houve cobrança.</p><button id="back">Voltar aos resultados</button></div></div></aside></div>
+    </section>
     <section id="buyer"><p>Escolha um relatório e prepare o pedido. Confirme o preço e o prazo com a equipe antes de começar.</p><div class="cards"><article><div class="row"><b>01</b><span>Apenas solicitações</span></div>
         <h2>Pedido de cotação</h2><p>Prepare um pedido para um serviço em um local e identifique as informações que faltam.</p><small>Preço proposto</small>
         <strong>US$9</strong>
@@ -19,10 +36,11 @@
     <section id="provider"><h2>Oferecer serviço</h2><p>Descreva serviço, cobertura, preços, direitos e disponibilidade. Revisamos os pedidos antes da publicação.</p><a class="cta" href="https://agentnet.advalorem.io/?create=provider">Abrir formulário do fornecedor</a></section>
     <section id="agent"><h2>Conectar agente</h2><p>Demonstração local. Veja o guia no GitHub.</p><code>agentnet.discover → agentnet.describe → agentnet.price → agentnet.preview</code>
     <a class="cta" href="https://github.com/ValoremFoundation/agentnet/tree/main/pilots">GitHub · MCP</a></section>
-    <details><summary>Explorar o catálogo previsto · 298</summary><label>Pesquisar por ID técnico ou categoria em inglês<input id="search" type="search"></label>
+    <details id="catalog"><summary>Explorar o catálogo previsto · 298</summary><label>Pesquisar por ID técnico ou categoria em inglês<input id="search" type="search"></label>
+    <select id="family" aria-label="Todas as categorias"><option value="">Todas as categorias</option><option>Agent orchestration</option><option>Commercial intelligence</option><option>Commercial outcomes</option><option>Conversation controls</option><option>Data conversion</option><option>Discovery</option><option>Email</option><option>Information</option><option>Language and AI</option><option>Negotiation</option><option>Provider offers and data</option><option>Provider onboarding</option><option>Provider subsites</option><option>Scheduling</option><option>Settlement and recovery</option><option>Text messaging</option><option>Voice</option></select>
     <div id="results" data-status="Planejado|Testes locais|Apenas solicitações" data-empty="Sem resultados"></div>
     <div class="row"><button id="prev">Voltar</button><output></output><button id="next">Avançar</button></div></details>
-    <noscript><a href="https://agentnet.advalorem.io/?create=buyer">Abrir formulário do comprador</a><style>article button,details{display:none}</style></noscript></main><dialog><div class="row"><h2></h2><button id="close">Fechar ×</button></div>
+    <noscript><a href="https://agentnet.advalorem.io/?create=buyer">Abrir formulário do comprador</a><style>article button,details,#check,nav a[href="#check"]{display:none}</style></noscript></main><dialog><div class="row"><h2></h2><button id="close">Fechar ×</button></div>
     <form><label>Do que você precisa? Evite dados sensíveis.<textarea required maxlength="500"></textarea></label>
     <label>Local<input required maxlength="120"></label><label>Responder até<input required maxlength="120"></label>
     <button type="submit">Copiar rascunho</button></form><output aria-live="polite" data-copied="Copiado"></output>

@@ -16,3 +16,27 @@ strong{font-size:30px;margin:0 0 16px}details{margin:34px 0 70px;background:tran
 label,code,output{display:block;margin:15px 0}input,textarea{display:block;background:#07100e;color:white;font:inherit;width:100%;padding:10px;border:1px solid #44675c;border-radius:8px}
 textarea{height:100px}dialog{width:min(480px,95%)}dialog::backdrop{background:#000b}dialog output{white-space:pre-wrap}button:disabled{opacity:.4}#results .row{padding:12px 0;border-bottom:1px solid var(--line)}
 @media(max-width:800px){.cards{grid-template-columns:1fr}.hero{padding-top:30px}nav{gap:6px}nav a,button,select{padding:10px;font-size:13px}article,details{padding:16px}.row{flex-wrap:wrap}header{font-size:18px}}
+[hidden]{display:none!important}
+.workspace{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}
+.editor,aside{min-width:0;background:#0d1917;border:1px solid #294039;border-radius:22px;padding:clamp(16px,2.4vw,32px)}
+aside{background:linear-gradient(145deg,#11251e,#0c1716 64%)}
+.workspace h2{margin:0}.workspace small{font-size:12px;letter-spacing:.04em}
+#document{height:222px;resize:vertical;font:15px/1.65 ui-monospace,monospace;margin:12px 0;background:#060f0d;padding:16px}
+.file{position:relative;overflow:hidden;color:var(--mint);cursor:pointer;margin:0;font-size:14px}
+.file input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.file:focus-within,:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#clear{margin-left:auto;border:none;background:none;color:#c2d1c9}
+.primary{width:100%;border:none;background:var(--mint);color:#072317;padding:15px;font-size:16px}
+.privacy{font-size:13px;color:#aabeb8;margin-bottom:0}
+#fields .row{padding:9px 0;border-bottom:1px solid var(--line)}
+#fields span{background:transparent;padding:0;color:#adc1b9}
+#fields .hit{color:var(--mint)}#fields .miss,#error{color:#ffd592}
+.meter{height:5px;background:#284037;margin:22px 0 10px;border-radius:8px}
+#fill{background:var(--mint);height:100%;border-radius:8px}
+#score{font-size:14px;margin-bottom:6px;color:var(--mint)}
+.price{border-top:1px solid #345449;margin-top:18px;padding-top:15px}
+.price strong{font-size:23px;margin:0}.price p{font-size:14px}
+#download{margin-top:12px}#review{color:var(--mint)}
+#family{max-width:100%}#results a{font-size:14px}
+#results .row>div{flex:1;min-width:130px}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}#document{height:175px}.hero{padding:22px 0}h1{margin:8px 0 18px}}

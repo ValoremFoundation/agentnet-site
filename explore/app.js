@@ -1,9 +1,9 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 $('select').onchange = e => location.assign('../'+e.target.value+'/'+location.hash);
-const sections = ['buyer','provider','agent'];
+const sections = ['check','buyer','provider','agent'];
 function navigate(){
-  const active = sections.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'buyer';
+  const active = sections.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'check';
   for(const id of sections){
     $('#'+id).hidden = id !== active;
     $('nav a[href="#'+id+'"]').setAttribute('aria-current',String(id===active));
@@ -42,9 +42,18 @@ form.onsubmit=async event=>{
 };
 const results=$('#results'), names=results.dataset.status.split('|');
 let start=0;
+const aliases=JSON.parse($('#check').dataset.aliases);
+function searchTerms(id,family){
+  const terms=[id,family];
+  if(id==='document_extract') terms.push(...aliases);
+  const pilot=document.querySelector('[data-id="'+id+'"]');
+  if(pilot) terms.push(pilot.closest('article').querySelector('h2').textContent);
+  return terms.join(' ').toLowerCase().replace(/[-_]/g,' ');
+}
+$('#family').onchange=()=>{start=0;render()};
 function render(){
   const query=$('#search').value.trim().toLowerCase().replace(/[-_]/g,' ');
-  const hits=catalog.filter(([id,family])=>(id+' '+family).toLowerCase().replace(/[-_]/g,' ').includes(query));
+  const hits=catalog.filter(([id,family])=>(!$('#family').value || family===$('#family').value) && searchTerms(id,family).includes(query));
   results.replaceChildren();
   for(const [id,family,status] of hits.slice(start,start+8)){
     const row=document.createElement('div');
@@ -53,6 +62,20 @@ function render(){
     title.textContent=id+' · '+family;
     state.textContent=names[['Planned','Local tests','Request only'].indexOf(status)] || status;
     row.append(title,state);
+    if(id==='document_extract'){
+      const link=document.createElement('a');
+      link.href='#check';
+      link.textContent=JSON.parse($('#check').dataset.copy)[25];
+      link.onclick=()=>setTimeout(()=>$('#document').focus(),0);
+      row.append(link);
+    }
+    const pilot=document.querySelector('[data-id="'+id+'"]');
+    if(pilot){
+      const button=document.createElement('button');
+      button.textContent=pilot.textContent;
+      button.onclick=()=>pilot.click();
+      row.append(button);
+    }
     results.append(row);
   }
   $('details output').textContent=hits.length ? (start+1)+'–'+Math.min(start+8,hits.length)+' / '+hits.length : results.dataset.empty;

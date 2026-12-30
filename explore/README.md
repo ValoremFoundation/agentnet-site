@@ -8,3 +8,9 @@ Run `python explore/build.py ../agentnet` from the site checkout with a reviewed
 2. Verify the buyer and provider links and form acceptance on staging. The private browser draft requires manual transfer. No data is submitted automatically. Confirm the site generator preserves the navigation and sitemap on rebuild.
 3. Connect the approved intake API with explicit submission, a durable request ID and a receipt. Add document eligibility as the next starter only after independent acceptance. Keep x402 purchasing separate until the external settlement and recovery checks pass.
 4. In the release pipeline rebuild against a pinned catalog, check for drift, and compare deployed HTML, MCP and catalog terms. Add reviewed locales progressively. Keep English technical identifiers stable.
+
+## Free document checker
+
+Use the flagship branch containing catalog/document-review.json. Run python explore/test_checker.py alongside test_ui.py. The default panel processes pasted or UTF-8 .txt data locally (32 KiB maximum). Use one Field: value per line and YYYY-MM-DD dates. This is a small format checker. It does not authenticate documents, check arithmetic or guarantee extraction. Its JSON field report contains only flags, never the original values. Keep this page free of session replay, input tracking and third-party scripts.
+
+The proposed JSON extraction price is read from the reviewed contract. No upload, wallet request or purchase is implemented. Before enabling a separate commercial flow, obtain the approved API schema, release fingerprint, free eligibility response, bound price challenge, explicit authorization UI, receipt and recovery contract. Reject changed price or recipient, stale responses and duplicate submissions. Independent testing is required before describing it as available.

@@ -13,9 +13,10 @@ with sync_playwright() as p:
             assert page.locator('html').get_attribute('lang')==path.parent.name
             assert page.locator('[hreflang]').count()==7
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            page.click('nav a[href="#buyer"]')
             for b in page.locator('article button').all():
                 b.click()
-                for el,value in zip(page.locator('form input,textarea').all(),['Crane','Laredo','Friday']):
+                for el,value in zip(page.locator('form input,form textarea').all(),['Crane','Laredo','Friday']):
                     el.fill(value)
                 page.locator('form button').click()
                 assert b.get_attribute('data-id') in page.inner_text('dialog output')
