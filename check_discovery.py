@@ -57,3 +57,18 @@ form = read("providers/submit/index.html")
 require('action="/providers/submit"' in form and 'pattern="^0x[a-fA-F0-9]{40}$"' in form, "form")
 print(len(records), "records", len(owners), "provider IDs", len(urls), "URLs")
 print(Counter(row["canonical_state"] for row in records))
+
+# Documentation must agree with the generated marketplace, including negative availability.
+guide = json.loads(read("docs/operations.json"))
+assert guide["checkout_enabled"] is False
+ops = guide["operations"]
+assert [(i["id"], i["family"], i["status"]) for i in ops] == [tuple(i) for i in json.loads(read("explore/catalog.js").strip().removeprefix("const catalog=").removesuffix(";"))]
+assert Counter(i["status"] for i in ops) == {"Planned":293,"Request only":3,"Local tests":2}
+assert all(i["review"] == "../market/operation.html?id="+i["id"] and i["example"] for i in ops)
+ai = json.loads(read(".well-known/ai-catalog.json"))
+assert ai["specVersion"] == "1.0" and len(ai["entries"]) == 1
+assert ai["entries"][0]["url"] == "https://agentnet.advalorem.io/docs/server.json"
+assert ai["entries"][0]["type"] == "application/mcp-server+json"
+assert not json.loads(read("docs/server.json")).get("remotes")
+assert 'href="./docs/"' in read("index.html")
+print("Guide parity and local-only catalog passed")

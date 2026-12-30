@@ -13,6 +13,9 @@ API and MCP review only: https://agentic.advalorem.io/market/playground.html
 Dated commercial snapshot: https://agentic.advalorem.io/market/network.html
 Service previews and roadmap: https://agentic.advalorem.io/market/
 Document preview (no payment): https://agentic.advalorem.io/market/document_extract.html
+Documentation and MCP setup: https://agentnet.advalorem.io/docs/
+Read-only roadmap, no paid endpoints: https://agentnet.advalorem.io/docs/operations.json
+Local MCP discovery: https://agentnet.advalorem.io/.well-known/ai-catalog.json
 Local developer examples: https://agentic.advalorem.io/first-cent/
 Integration guide: https://agentic.advalorem.io/agent/
 Historical capability snapshot: https://agentic.advalorem.io/agentnet-catalog.json

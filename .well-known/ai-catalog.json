@@ -1,0 +1,17 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "identifier": "https://agentnet.advalorem.io",
+    "displayName": "AgentNet",
+    "documentationUrl": "https://agentnet.advalorem.io/docs/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:agentnet.advalorem.io:mcp:agentnet-mcp",
+      "displayName": "AgentNet",
+      "type": "application/mcp-server+json",
+      "url": "https://agentnet.advalorem.io/docs/server.json",
+      "description": "Search business services, draft sourcing requests and review invoice extraction terms locally."
+    }
+  ]
+}
