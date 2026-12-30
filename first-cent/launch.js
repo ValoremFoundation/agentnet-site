@@ -87,13 +87,35 @@ const tools=[
    return 'Expected '+money(x)+' · '+(x===d?'Totals match':'Stated minus expected = '+money(d-x));
  },'check','Check invoice fields'],
  ['Unit cost','Divide the delivered total by the number of usable units. Rounded to four decimals.',['Delivered total','Usable units'],['620','250'],v=>(cents(v[0])/100/units(v[1])).toFixed(4)+' per unit','rfq','Prepare a free RFQ'],
- ['Usage estimate','Estimate document extraction at the proposed one-cent rate. Excludes network fees. No live quote or payment.',['Documents'],['100'],v=>money(units(v[0]))+' USDC proposed · 0.00 due now','checkout','Review checkout'],
- ['Listing readiness','Check whether your draft addresses five buyer questions. No verification or publication occurs.',['Service','Territory','Pricing unit','Lead time','Evidence or rights'],['Crane rental','Laredo','Per day','',''],v=>{
+ ['Usage estimate','Proposed rate of 0.01 USDC per document. Excludes network fees. The free review cannot take payment.',['Documents'],['1'],v=>money(units(v[0]))+' USDC proposed · 0.00 due now','checkout','Review checkout'],
+ ['Listing readiness','Replace the example with your service details. Describe rights briefly without pasting private evidence. This checklist does not verify or publish your listing.',['Service','Territory','Pricing unit','Lead time','Evidence or rights note'],['Crane rental','Laredo','Per day','',''],v=>{
    const missing=tools[4][2].filter((_,i)=>!v[i]);
    return (5-missing.length)+'/5 fields filled · '+(missing.length?'Add '+missing.join(', '):'Ready for human review');
  },'provider','Preview your storefront']
 ];
+const slugs=['quotes','invoice','unit-cost','usage','listing'];
+const drafts=new Map();
+const listing=get('listing'),description=get('description'),copyState=get('copyState');
+function clearDraft(){
+  listing.hidden=true;
+  description.value='';
+  copyState.textContent='';
+}
+get('copyDraft').onclick=async()=>{
+  const value=description.value;
+  if(!value||listing.hidden)return;
+  try{
+    await navigator.clipboard.writeText(value);
+    if(value===description.value)copyState.textContent='Copied. Paste into Service description in the preview.';
+  }catch{
+    if(value!==description.value)return;
+    description.focus();
+    description.select();
+    copyState.textContent='Text selected. Use your device’s Copy command.';
+  }
+};
 function selectTool(index){
+  clearDraft();
   const [name,help,labels,values,calculate,dest,link]=tools[index];
   const form=get('calc');
   get('choices').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
@@ -103,22 +125,57 @@ function selectTool(index){
   const inputs=labels.map((label,i)=>{
     const node=document.createElement('label'),input=document.createElement('input');
     node.textContent=label;
-    input.value=values[i];input.maxLength=120;
-    if(index<4)input.inputMode='decimal';
+    input.value=(drafts.get(index)||values)[i];input.maxLength=120;
+    if(index<4)input.inputMode=index===3||(index===2&&i===1)?'numeric':'decimal';
     node.append(input);form.append(node);return input;
   });
   const button=document.createElement('button');button.textContent=index===4?'Review listing':'Calculate';form.append(button);
   get('more').href='../explore/en/index.html#'+dest;get('more').textContent=link+' →';
-  form.oninput=()=>get('answer').textContent='';
+  form.oninput=()=>{
+    drafts.set(index,inputs.map(input=>input.value));
+    get('answer').textContent='';
+    clearDraft();
+  };
   form.onsubmit=e=>{
     e.preventDefault();
-    try{get('answer').textContent=calculate(inputs.map(input=>input.value.trim()))}
+    clearDraft();
+    const data=inputs.map(input=>input.value.trim());
+    try{
+      get('answer').textContent=calculate(data);
+      if(index===4&&data.every(Boolean)){
+        const [service,,unit,time]=data;
+        description.value=[service,'Pricing unit — '+unit,'Lead time — '+time].join('\n');
+        listing.hidden=false;
+      }
+    }
     catch{get('answer').textContent='Check inputs. Use nonnegative amounts with up to two decimals and positive whole counts.'}
   };
   form.requestSubmit();
 }
 tools.forEach(([name],i)=>{
  const button=document.createElement('button');button.textContent=name;
- button.onclick=()=>selectTool(i);get('choices').append(button);
+ button.id='tool-'+slugs[i];
+ button.onclick=()=>{
+   selectTool(i);
+   if(location.hash!=='#'+button.id)history.replaceState(null,'','#'+button.id);
+ };
+ get('choices').append(button);
 });
-selectTool(0);
+function openTool(){
+  const i=slugs.findIndex(slug=>location.hash==='#tool-'+slug);
+  if(i<0)return false;
+  selectTool(i);
+  get('choices').scrollIntoView({block:'start'});
+  return true;
+}
+window.addEventListener('hashchange',openTool);
+if(!openTool())selectTool(0);
+window.addEventListener('pagehide',()=>{
+  drafts.clear();
+  clearDraft();
+  get('calc').reset();
+  get('answer').textContent='';
+});
+window.addEventListener('pageshow',event=>{
+  if(event.persisted&&!openTool())selectTool(0);
+});

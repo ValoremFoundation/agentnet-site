@@ -8,6 +8,10 @@ pre,textarea{white-space:pre-wrap;overflow-wrap:anywhere;color:#baf7d8;font:14px
 #choices{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
 button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
 #calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:14px;align-items:center}
+#listing{border-top:1px solid var(--line);padding-top:5px;margin-bottom:18px}
+#description{height:9em;resize:vertical}
+#listing p,#copyState{font-size:14px}
+#more{display:inline-block;padding:8px 0}
 #calc label{margin:0}#calc textarea,#calc label:has(textarea){grid-column:1/-1}
 #calc button{align-self:end}#answer{font-size:20px;color:var(--mint)}
 #answers{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px}

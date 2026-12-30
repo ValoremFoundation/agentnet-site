@@ -51,7 +51,13 @@ Currency: USD</pre>
 <p>Review only. No document upload, wallet signature or payment.</p><output id="verdict" aria-live="polite"></output><pre id="snapshot" tabindex="0" aria-label="Recorded checkout result"><!-- snapshot --></pre></aside></div></section>
 <section id="tools"><small>02 / BUYERS AND PROVIDERS</small><h2>Five free tools</h2>
 <p>Try the example values or enter your own. Calculations stay in the browser. Use the same currency for all amounts in a comparison.</p>
-<div id="choices"></div><article id="calculator"><h3></h3><p></p><form id="calc" autocomplete="off"></form><output id="answer" aria-live="polite"></output><a id="more"></a></article></section>
+<div id="choices" role="group" aria-label="Choose a free tool"></div><article id="calculator"><h3></h3><p></p><form id="calc" autocomplete="off"></form><output id="answer" aria-live="polite"></output><div id="listing" hidden>
+<label for="description">Service description for your storefront</label>
+<textarea readonly id="description" spellcheck="false"></textarea>
+<p>Check the text, then copy it into the storefront preview. Enter the service area separately. Evidence and rights notes stay out of the description.</p>
+<button id="copyDraft" type="button">Copy description</button>
+<output id="copyState" aria-live="polite"></output></div>
+<a id="more"></a></article></section>
 <section id="guide"><small>03 / GUIDE</small><h2>40 questions about AgentNet</h2>
 <p>All 40 answers are in English. Five checkout questions are also available in each language below.</p>
 <label>Search questions and answers<input id="filter" type="search" maxlength="100" placeholder="Try invoice, factura, crane or MCP"></label>

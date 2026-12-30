@@ -44,10 +44,68 @@ with sync_playwright() as p:
     for w in [320,390,768,1440]:
         page.set_viewport_size({'width':w,'height':900})
         page.locator('#play details').evaluate('(el)=>el.open=true')
-        for i,val in enumerate(['25.00 less','Totals match','2.4800','1.00 USDC','3/5']):
+        for i,val in enumerate(['25.00 less','Totals match','2.4800','0.01 USDC','3/5']):
             page.locator('#choices button').nth(i).click()
             assert val in page.inner_text('#answer')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,i)
+    # Each guide link must select the tool it describes, including on direct entry.
+    start=(root/'index.html').as_uri()
+    for n,slug in [(21,'quotes'),(22,'unit-cost'),(23,'quotes'),(24,'invoice'),
+                   (25,'usage'),(26,'listing'),(30,'listing')]:
+        link=page.locator(f'#answer-{n} a')
+        assert link.get_attribute('href')=='#tool-'+slug
+        page.click(f'#answer-{n} summary')
+        link.click()
+        page.wait_for_selector(f'#tool-{slug}[aria-pressed=true]')
+    page.goto(start+'#tool-usage')
+    page.reload()
+    assert '0.01 USDC proposed · 0.00 due now'==page.inner_text('#answer')
+    page.fill('#calc input','100')
+    page.click('#calc button')
+    assert '1.00 USDC proposed' in page.inner_text('#answer')
+    page.click('#tool-invoice')
+    page.click('#tool-usage')
+    assert page.input_value('#calc input')=='100'
+    page.click('#more')
+    page.wait_for_selector('#terms')
+    assert page.is_disabled('#demo') and '0.00 USDC' in page.inner_text('#terms')
+    page.goto(start+'#tool-listing')
+    page.set_viewport_size({'width':320,'height':900})
+    assert page.is_hidden('#listing')
+    values=['Rigging preview','Sample area','Per lift','Two days','PRIVATE_TEST_NOTE']
+    for i,val in enumerate(values):
+        page.locator('#calc input').nth(i).fill(val)
+    page.click('#calc button')
+    assert '5/5' in page.inner_text('#answer')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    # Stub the clipboard to exercise user consent and denial without actual OS writes.
+    page.evaluate("""Object.defineProperty(navigator,'clipboard',{configurable:true,
+        value:{writeText:async v=>{window.testCopy=v}}})""")
+    page.click('#copyDraft')
+    draft=page.evaluate('window.testCopy')
+    assert all(x in draft for x in (values[0],values[2],values[3]))
+    assert values[4] not in draft and values[1] not in draft
+    assert page.url==start+'#tool-listing'
+    page.evaluate("()=>{navigator.clipboard.writeText=async()=>{throw Error('denied')}}")
+    page.click('#copyDraft')
+    assert 'Text selected' in page.inner_text('#copyState')
+    page.locator('#calc input').last.fill('')
+    assert page.is_hidden('#listing') and not page.input_value('#description')
+    page.click('#more')
+    page.wait_for_selector('#store')
+    page.fill('#store [name=business]','Synthetic test')
+    page.fill('#store [name=area]',values[1])
+    page.fill('#store [name=service]',draft)
+    page.click('#store button')
+    with page.expect_download() as downloaded:
+        page.click('#saveStore')
+    listing=json.loads(downloaded.value.path().read_bytes())
+    assert listing['published'] is False and listing['mode']=='private_draft'
+    assert listing['service']==draft and values[4] not in str(listing)
+    page.goto(start+'#tool-usage')
+    assert page.input_value('#calc input')=='1'
+    page.goto(start)
+    page.locator('#play details').evaluate('(el)=>el.open=true')
     replay=(root/'review.jsonl').read_text(encoding='utf8').encode()
     assert json.loads(replay.splitlines()[-1])==json.loads(page.input_value('#payload'))
     assert page.is_visible('#play details pre >> nth=0')
@@ -105,4 +163,4 @@ with sync_playwright() as p:
         assert receipt['paid'] is False and receipt['settled'] is False and receipt['amount_atomic']=='0'
     assert not errors,errors
     browser.close()
-    print('Passed 5 tools × 4 widths, 40 answers, 25 translations, localized checkout links, invalid inputs, recorded MCP review, one-click checkout, freight broker and missing issuer, zero demo charges and no HTTP')
+    print('Passed direct links, private storefront export, clipboard fallback, 5 tools × 4 widths, 40 answers, 25 translations, localized checkout links, invalid inputs, recorded MCP review, one-click checkout, freight broker and missing issuer, zero demo charges and no HTTP')

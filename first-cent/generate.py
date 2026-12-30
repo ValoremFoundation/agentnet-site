@@ -25,6 +25,12 @@ links=['#play','../explore/en/index.html#check','../explore/en/index.html#rfq','
 rows=[r.split('|') for r in (root/'answers.txt').read_text(encoding='utf8').splitlines()]
 if len(rows)!=40 or len(set(q for q,a in rows))!=40:
     raise ValueError('Expected 40 distinct questions')
+tool_links={
+    21:('quotes','Compare delivered quotes'),22:('unit-cost','Compare unit costs'),
+    23:('quotes','Compare delivered quotes'),24:('invoice','Check invoice arithmetic'),
+    25:('usage','Estimate document costs'),26:('listing','Review listing readiness'),
+    30:('listing','Review listing readiness')
+}
 blocks=[]
 for i,group in enumerate(groups):
     items=[]
@@ -35,6 +41,9 @@ for i,group in enumerate(groups):
         if i == 0:
             target = links[1] if j == 2 else links[-1]
             label = 'Check a document' if j == 2 else 'Review checkout'
+        if 5*i+j+1 in tool_links:
+            slug,label=tool_links[5*i+j+1]
+            target='#tool-'+slug
         if key == 'answer-31':
             target = 'https://github.com/ValoremFoundation/agentnet/blob/cb8fe4699392079bb3cb6cdd1e8e0277dc014f75/docs/first-cent.md'
             label = 'Open the developer example'
