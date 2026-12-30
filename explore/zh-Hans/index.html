@@ -1,11 +1,28 @@
 <!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>申请报告 · AgentNet</title><meta name="description" content="选择报告并起草需求。开始前，请与团队确认费用和交付时间。">
+    <title>免费文档检查 · 申请报告 · AgentNet</title><meta name="description" content="粘贴发票或采购订单文本，在申请提取 JSON 之前查找缺失字段。 选择报告并起草需求。开始前，请与团队确认费用和交付时间。">
     <link rel="canonical" href="https://agentic.advalorem.io/explore/zh-Hans/"><link rel="alternate" hreflang="en" href="https://agentic.advalorem.io/explore/en/"><link rel="alternate" hreflang="es" href="https://agentic.advalorem.io/explore/es/"><link rel="alternate" hreflang="pt" href="https://agentic.advalorem.io/explore/pt/"><link rel="alternate" hreflang="fr" href="https://agentic.advalorem.io/explore/fr/"><link rel="alternate" hreflang="de" href="https://agentic.advalorem.io/explore/de/"><link rel="alternate" hreflang="zh-Hans" href="https://agentic.advalorem.io/explore/zh-Hans/"><link rel="alternate" hreflang="x-default" href="https://agentic.advalorem.io/explore/en/">
-    <link rel="stylesheet" href="../style.css"><script defer src="../catalog.js"></script><script defer src="../app.js"></script></head>
+    <link rel="stylesheet" href="../style.css"><script defer src="../catalog.js"></script><script defer src="../app.js"></script><script defer src="../checker.js"></script></head>
     <body><header><a href="../../"><b>◈</b> AgentNet</a><select aria-label="Language · 简体中文"><option value="en" >English</option><option value="es" >Español</option><option value="pt" >Português</option><option value="fr" >Français</option><option value="de" >Deutsch</option><option value="zh-Hans" selected>简体中文</option></select></header>
     <main><section class="hero"><small>ADVALOREM / AGENTNET</small><h1>您需要什么？</h1>
-    <nav><a href="#buyer">申请报告</a><a href="#provider">提供服务</a><a href="#agent">连接智能体</a></nav></section>
+    <nav><a href="#check">检查文档</a><a href="#buyer">申请报告</a><a href="#provider">提供服务</a><a href="#agent">连接智能体</a></nav></section>
+    <section id="check" data-copy="[&quot;zh-Hans&quot;, &quot;检查文档&quot;, &quot;免费文档检查&quot;, &quot;粘贴发票或采购订单文本，在申请提取 JSON 之前查找缺失字段。&quot;, &quot;试用示例&quot;, &quot;清空&quot;, &quot;文档文本&quot;, &quot;检查字段&quot;, &quot;仅在此浏览器中处理。无需上传或注册。&quot;, &quot;字段检查&quot;, &quot;编号&quot;, &quot;日期&quot;, &quot;开票方&quot;, &quot;总额&quot;, &quot;币种&quot;, &quot;请手动检查&quot;, &quot;已找到&quot;, &quot;查看提取方案&quot;, &quot;结构化提取&quot;, &quot;每份文档的拟定价格&quot;, &quot;暂不支持付款。未发送文档，也未扣款。&quot;, &quot;下载检查报告&quot;, &quot;仅支持最大 32 KiB 的纯文本。请检查输入。&quot;, &quot;示例数据&quot;, &quot;仅检查标签和格式。请对照原件核实。&quot;, &quot;打开检查工具&quot;, &quot;返回结果&quot;, &quot;所有类别&quot;, &quot;您的文本&quot;, &quot;选择 .txt 文件&quot;, &quot;缺失或不明确&quot;, &quot;免费&quot;, &quot;查看 JSON 提取的拟定价格。字段报告免费。&quot;]" data-aliases="[&quot;document&quot;, &quot;invoice&quot;, &quot;purchase order&quot;, &quot;rfq&quot;, &quot;quote&quot;, &quot;factura&quot;, &quot;fatura&quot;, &quot;facture&quot;, &quot;rechnung&quot;, &quot;发票&quot;]">
+    <div class="workspace"><div class="editor">
+    <div class="row"><h2>免费文档检查</h2><small>01 / 02</small></div><p>粘贴发票或采购订单文本，在申请提取 JSON 之前查找缺失字段。</p>
+    <div class="row"><button id="sample">试用示例</button><label class="file">选择 .txt 文件<input type="file" accept=".txt,text/plain" id="file"></label>
+    <button id="clear">清空</button></div>
+    <textarea id="document" aria-label="文档文本" placeholder="文档文本" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+    <div class="row"><span id="source">您的文本</span><small id="size">0 / 32 KiB</small></div>
+    <p id="error" role="alert"></p><button class="primary" id="run">检查字段</button><p class="privacy">仅在此浏览器中处理。无需上传或注册。</p>
+    </div><aside><div class="row"><h2>字段检查</h2><small>02 / 02</small></div>
+    <div class="meter"><div id="fill"></div></div><div id="score" role="status"></div>
+    <div id="fields"></div><p class="privacy">仅检查标签和格式。请对照原件核实。</p>
+    <button id="download" hidden>下载检查报告</button>
+    <div class="price"><div class="row"><strong>0.01 USDC</strong><small>每份文档的拟定价格</small></div>
+    <p>查看 JSON 提取的拟定价格。字段报告免费。</p><button id="review" aria-expanded="false" aria-controls="terms">查看提取方案</button>
+    <div id="terms" hidden><h3>结构化提取</h3><code>document_extract · 10,000 / 10⁶ USDC</code>
+    <p>暂不支持付款。未发送文档，也未扣款。</p><button id="back">返回结果</button></div></div></aside></div>
+    </section>
     <section id="buyer"><p>选择报告并起草需求。开始前，请与团队确认费用和交付时间。</p><div class="cards"><article><div class="row"><b>01</b><span>仅接受申请</span></div>
         <h2>询价单</h2><p>为一个地点的一项工作准备询价单，标出缺失信息。</p><small>建议费用</small>
         <strong>US$9</strong>
@@ -19,10 +36,11 @@
     <section id="provider"><h2>提供服务</h2><p>请说明服务、覆盖范围、价格、授权及可用时间。发布前须经团队审核。</p><a class="cta" href="https://agentnet.advalorem.io/?create=provider">打开供应商表单</a></section>
     <section id="agent"><h2>连接智能体</h2><p>仅限本地演示。请在 GitHub 查看指南。</p><code>agentnet.discover → agentnet.describe → agentnet.price → agentnet.preview</code>
     <a class="cta" href="https://github.com/ValoremFoundation/agentnet/tree/main/pilots">GitHub · MCP</a></section>
-    <details><summary>查看功能规划 · 298</summary><label>按技术编号或英文类别搜索<input id="search" type="search"></label>
+    <details id="catalog"><summary>查看功能规划 · 298</summary><label>按技术编号或英文类别搜索<input id="search" type="search"></label>
+    <select id="family" aria-label="所有类别"><option value="">所有类别</option><option>Agent orchestration</option><option>Commercial intelligence</option><option>Commercial outcomes</option><option>Conversation controls</option><option>Data conversion</option><option>Discovery</option><option>Email</option><option>Information</option><option>Language and AI</option><option>Negotiation</option><option>Provider offers and data</option><option>Provider onboarding</option><option>Provider subsites</option><option>Scheduling</option><option>Settlement and recovery</option><option>Text messaging</option><option>Voice</option></select>
     <div id="results" data-status="计划中|本地测试|仅接受申请" data-empty="没有匹配项"></div>
     <div class="row"><button id="prev">上一页</button><output></output><button id="next">下一页</button></div></details>
-    <noscript><a href="https://agentnet.advalorem.io/?create=buyer">打开买方表单</a><style>article button,details{display:none}</style></noscript></main><dialog><div class="row"><h2></h2><button id="close">关闭 ×</button></div>
+    <noscript><a href="https://agentnet.advalorem.io/?create=buyer">打开买方表单</a><style>article button,details,#check,nav a[href="#check"]{display:none}</style></noscript></main><dialog><div class="row"><h2></h2><button id="close">关闭 ×</button></div>
     <form><label>请描述需求，避免填写敏感信息。<textarea required maxlength="500"></textarea></label>
     <label>地点<input required maxlength="120"></label><label>回复截止时间<input required maxlength="120"></label>
     <button type="submit">复制草稿</button></form><output aria-live="polite" data-copied="已复制"></output>

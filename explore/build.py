@@ -19,6 +19,14 @@ for a,b in zip(offers['offers'],site['offers'],strict=True):
 assert len(set(r['id'] for r in rows))==len(rows)
 compact = [[r['id'],r['family'],r['status']] for r in rows]
 (here/'catalog.js').write_text('const catalog='+json.dumps(compact,ensure_ascii=True)+';\n',encoding='utf8')
+contract=read(repo/'catalog/document-review.json')
+if (contract['checkout_enabled'] is not False or contract['preview_charge'] != 0
+    or contract['operation']!='document_extract' or contract['max_utf8_bytes']!=32768
+    or contract['planned_price']!={'amount_atomic':'10000','decimals':6,'asset':'USDC','basis':'per_document'}
+    or not any(r['id']=='document_extract' and r['status']=='Local tests' and not r['payable'] for r in rows)):
+    raise ValueError('Review commercial release before enabling extraction')
+checkout='0.01 USDC'
+copy={r[0]:r for r in (line.split('|') for line in (here/'checker.txt').read_text(encoding='utf8').splitlines())}
 langs=[line.split('|') for line in (here/'locales.txt').read_text(encoding='utf8').splitlines()]
 base='https://agentic.advalorem.io/explore/'
 links=''.join(f'<link rel="alternate" hreflang="{t[0]}" href="{base}{t[0]}/">' for t in langs)
@@ -27,6 +35,11 @@ for raw in langs:
     assert len(raw)==34
     t=list(map(escape,raw))
     lang=t[0]
+    c=list(map(escape,copy[lang]))
+    assert len(c)==33
+    strings=escape(json.dumps(c,ensure_ascii=False))
+    aliases=escape(json.dumps(contract['aliases'],ensure_ascii=False))
+    families=''.join(f'<option>{escape(f)}</option>' for f in sorted(set(r['family'] for r in rows)))
     selector=''.join(f'<option value="{l[0]}" {"selected" if lang==l[0] else ""}>{l[1]}</option>' for l in langs)
     cards=''
     for i,r in enumerate(offers['offers']):
@@ -37,20 +50,38 @@ for raw in langs:
         <button data-id="{r['id']}">{t[14]}</button></article>'''
     page=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>{t[4]} · AgentNet</title><meta name="description" content="{t[3]}">
+    <title>{c[2]} · {t[4]} · AgentNet</title><meta name="description" content="{c[3]} {t[3]}">
     <link rel="canonical" href="{base}{lang}/">{links}
-    <link rel="stylesheet" href="../style.css"><script defer src="../catalog.js"></script><script defer src="../app.js"></script></head>
+    <link rel="stylesheet" href="../style.css"><script defer src="../catalog.js"></script><script defer src="../app.js"></script><script defer src="../checker.js"></script></head>
     <body><header><a href="../../"><b>◈</b> AgentNet</a><select aria-label="Language · {t[1]}">{selector}</select></header>
     <main><section class="hero"><small>ADVALOREM / AGENTNET</small><h1>{t[2]}</h1>
-    <nav><a href="#buyer">{t[4]}</a><a href="#provider">{t[5]}</a><a href="#agent">{t[6]}</a></nav></section>
+    <nav><a href="#check">{c[1]}</a><a href="#buyer">{t[4]}</a><a href="#provider">{t[5]}</a><a href="#agent">{t[6]}</a></nav></section>
+    <section id="check" data-copy="{strings}" data-aliases="{aliases}">
+    <div class="workspace"><div class="editor">
+    <div class="row"><h2>{c[2]}</h2><small>01 / 02</small></div><p>{c[3]}</p>
+    <div class="row"><button id="sample">{c[4]}</button><label class="file">{c[29]}<input type="file" accept=".txt,text/plain" id="file"></label>
+    <button id="clear">{c[5]}</button></div>
+    <textarea id="document" aria-label="{c[6]}" placeholder="{c[6]}" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+    <div class="row"><span id="source">{c[28]}</span><small id="size">0 / 32 KiB</small></div>
+    <p id="error" role="alert"></p><button class="primary" id="run">{c[7]}</button><p class="privacy">{c[8]}</p>
+    </div><aside><div class="row"><h2>{c[9]}</h2><small>02 / 02</small></div>
+    <div class="meter"><div id="fill"></div></div><div id="score" role="status"></div>
+    <div id="fields"></div><p class="privacy">{c[24]}</p>
+    <button id="download" hidden>{c[21]}</button>
+    <div class="price"><div class="row"><strong>{checkout}</strong><small>{c[19]}</small></div>
+    <p>{c[32]}</p><button id="review" aria-expanded="false" aria-controls="terms">{c[17]}</button>
+    <div id="terms" hidden><h3>{c[18]}</h3><code>document_extract · 10,000 / 10⁶ USDC</code>
+    <p>{c[20]}</p><button id="back">{c[26]}</button></div></div></aside></div>
+    </section>
     <section id="buyer"><p>{t[3]}</p><div class="cards">{cards}</div></section>
     <section id="provider"><h2>{t[5]}</h2><p>{t[21]}</p><a class="cta" href="{offers['provider_url']}">{t[22]}</a></section>
     <section id="agent"><h2>{t[6]}</h2><p>{t[29]}</p><code>agentnet.discover → agentnet.describe → agentnet.price → agentnet.preview</code>
     <a class="cta" href="https://github.com/ValoremFoundation/agentnet/tree/main/pilots">GitHub · MCP</a></section>
-    <details><summary>{t[23]} · {len(rows)}</summary><label>{t[24]}<input id="search" type="search"></label>
+    <details id="catalog"><summary>{t[23]} · {len(rows)}</summary><label>{t[24]}<input id="search" type="search"></label>
+    <select id="family" aria-label="{c[27]}"><option value="">{c[27]}</option>{families}</select>
     <div id="results" data-status="{t[25]}|{t[26]}|{t[27]}" data-empty="{t[31]}"></div>
     <div class="row"><button id="prev">{t[33]}</button><output></output><button id="next">{t[32]}</button></div></details>
-    <noscript><a href="{offers['buyer_url']}">{t[19]}</a><style>article button,details{{display:none}}</style></noscript></main><dialog><div class="row"><h2></h2><button id="close">{t[30]} ×</button></div>
+    <noscript><a href="{offers['buyer_url']}">{t[19]}</a><style>article button,details,#check,nav a[href="#check"]{{display:none}}</style></noscript></main><dialog><div class="row"><h2></h2><button id="close">{t[30]} ×</button></div>
     <form><label>{t[15]}<textarea required maxlength="500"></textarea></label>
     <label>{t[16]}<input required maxlength="120"></label><label>{t[17]}<input required maxlength="120"></label>
     <button type="submit">{t[18]}</button></form><output aria-live="polite" data-copied="{t[28]}"></output>
