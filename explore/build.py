@@ -28,6 +28,7 @@ if (contract['checkout_enabled'] is not False or contract['preview_charge'] != 0
 checkout='0.01 USDC'
 copy={r[0]:r for r in (line.split('|') for line in (here/'checker.txt').read_text(encoding='utf8').splitlines())}
 checkout_copy={r[0]:r for r in (line.split('|') for line in (here/'checkout.txt').read_text(encoding='utf8').splitlines())}
+sourcing={r[0]:r for r in (line.split('|') for line in (here/'sourcing.txt').read_text(encoding='utf8').splitlines())}
 langs=[line.split('|') for line in (here/'locales.txt').read_text(encoding='utf8').splitlines()]
 base='https://agentic.advalorem.io/explore/'
 links=''.join(f'<link rel="alternate" hreflang="{t[0]}" href="{base}{t[0]}/">' for t in langs)
@@ -37,6 +38,8 @@ for raw in langs:
     t=list(map(escape,raw))
     lang=t[0]
     c=list(map(escape,copy[lang]))
+    u=list(map(escape,sourcing[lang]))
+    if len(u)!=31: raise ValueError(lang)
     d=list(map(escape,checkout_copy[lang]))
     if len(d)!=21: raise ValueError(lang)
     assert len(c)==33
@@ -55,10 +58,10 @@ for raw in langs:
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{c[2]} · {t[4]} · AgentNet</title><meta name="description" content="{c[3]} {t[3]}">
     <link rel="canonical" href="{base}{lang}/">{links}
-    <link rel="stylesheet" href="../style.css"><script defer src="../catalog.js"></script><script defer src="../app.js"></script><script defer src="../checker.js"></script></head>
-    <body><header><a href="../../"><b>◈</b> AgentNet</a><select aria-label="Language · {t[1]}">{selector}</select></header>
+    <link rel="stylesheet" href="../style.css"><script defer src="../catalog.js"></script><script defer src="../app.js"></script><script defer src="../checker.js"></script><script defer src="../sourcing.js"></script></head>
+    <body><header><a href="../../"><b>◈</b> AgentNet</a><a id="quick" href="#checkout">{d[1]} · {checkout}</a><select aria-label="Language · {t[1]}">{selector}</select></header>
     <main><section class="hero"><small>ADVALOREM / AGENTNET</small><h1>{t[2]}</h1>
-    <nav><a href="#check">{c[1]}</a><a href="#buyer">{t[4]}</a><a href="#provider">{t[5]}</a><a href="#agent">{t[6]}</a></nav></section>
+    <nav><a href="#check">{c[1]}</a><a href="#rfq">{u[1]}</a><a href="#suppliers">{u[2]}</a><a href="#buyer">{t[4]}</a><a href="#provider">{t[5]}</a><a href="#agent">{t[6]}</a></nav></section>
     <section id="check" data-copy="{strings}" data-aliases="{aliases}">
     <div class="workspace"><div class="editor">
     <div class="row"><h2>{c[2]}</h2><small>01 / 02</small></div><p>{c[3]}</p>
@@ -95,15 +98,42 @@ for raw in langs:
       </aside></div><button id="again">{d[13]}</button>
     </section>
     </section>
+    <section id="rfq" hidden>
+      <div class="workspace"><div class="editor"><div class="row"><h2>{u[1]}</h2><button id="example">{u[24]}</button></div>
+      <form id="request" autocomplete="off">
+      <label>{u[3]}<textarea name="job" required maxlength="500"></textarea></label>
+      <label>{u[4]}<input name="qty" required maxlength="80"></label>
+      <label>{t[16]}<input name="area" required maxlength="120"></label>
+      <div class="dates"><label>{t[17]}<input name="reply" required type="date"></label>
+      <label>{u[5]}<input name="service" required type="date"></label></div>
+      <label>{u[6]}<textarea name="notes" maxlength="500"></textarea></label>
+      <button class="primary">{u[7]}</button></form></div>
+      <aside><small>{u[28]}</small><h2>{u[9]}</h2>
+      <p id="recipient"></p><button id="remove" hidden>{c[5]}</button><pre id="draft" aria-live="polite"></pre><p id="ask">{u[10]}</p>
+      <button id="export" hidden>{u[8]}</button><p>{u[11]}</p>
+      <a href="#suppliers">{u[2]}</a></aside></div></section>
+    <section id="suppliers" hidden>
+      <div class="row"><h2>{u[2]}</h2><a href="#provider">{t[5]}</a></div>
+      <p>{u[13]}</p><label>{u[12]}<input type="search" id="find" maxlength="100"></label>
+      <div id="directory" class="workspace"></div><p id="none" hidden>{t[31]}</p>
+      <a href="#rfq">{u[1]}</a></section>
     <section id="buyer"><p>{t[3]}</p><div class="cards">{cards}</div></section>
-    <section id="provider"><h2>{t[5]}</h2><p>{t[21]}</p><a class="cta" href="{offers['provider_url']}">{t[22]}</a></section>
-    <section id="agent"><h2>{t[6]}</h2><p>{t[29]}</p><code>agentnet.discover → agentnet.describe → agentnet.price → agentnet.preview</code>
+    <section id="provider"><div class="workspace"><div class="editor">
+      <h2>{u[18]}</h2><form id="store" autocomplete="off">
+      <label>{u[19]}<input name="business" required maxlength="100"></label>
+      <label>{u[20]}<input name="area" required maxlength="120"></label>
+      <label>{u[21]}<textarea name="service" required maxlength="500"></textarea></label>
+      <button class="primary">{u[22]}</button></form></div>
+      <aside><small>{u[23]}</small><div id="profile" aria-live="polite"></div><button hidden id="saveStore">{u[8]} · JSON</button>
+      <h2>{t[5]}</h2><p>{t[21]}</p><a class="cta" href="{offers['provider_url']}">{t[22]}</a></aside></div></section>
+    <section id="agent"><h2>{t[6]}</h2><p>{t[29]}</p><code>agentnet.checkout({{"offer":"document_extract"}}) · {d[1]}</code>
     <a class="cta" href="https://github.com/ValoremFoundation/agentnet/tree/main/pilots">GitHub · MCP</a></section>
     <details id="catalog"><summary>{t[23]} · {len(rows)}</summary><label>{t[24]}<input id="search" type="search"></label>
     <select id="family" aria-label="{c[27]}"><option value="">{c[27]}</option>{families}</select>
     <div id="results" data-status="{t[25]}|{t[26]}|{t[27]}" data-empty="{t[31]}"></div>
     <div class="row"><button id="prev">{t[33]}</button><output></output><button id="next">{t[32]}</button></div></details>
-    <noscript><a href="{offers['buyer_url']}">{t[19]}</a><style>article button,details,#check,nav a[href="#check"]{{display:none}}</style></noscript></main><dialog><div class="row"><h2></h2><button id="close">{t[30]} ×</button></div>
+    <div hidden id="labels" data-words="{escape(json.dumps(u,ensure_ascii=False))}"></div>
+    <noscript><a href="{offers['buyer_url']}">{t[19]}</a><style>article button,details,#quick,#store,nav a[href="#rfq"],nav a[href="#suppliers"],#check,nav a[href="#check"]{{display:none}}</style></noscript></main><dialog><div class="row"><h2></h2><button id="close">{t[30]} ×</button></div>
     <form><label>{t[15]}<textarea required maxlength="500"></textarea></label>
     <label>{t[16]}<input required maxlength="120"></label><label>{t[17]}<input required maxlength="120"></label>
     <button type="submit">{t[18]}</button></form><output aria-live="polite" data-copied="{t[28]}"></output>

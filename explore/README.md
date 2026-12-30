@@ -33,3 +33,11 @@ Keep the rehearsal isolated. A browser demo ID is never a server order ID. Befor
 | Independent release | Muse verifies the deployed build and negative cases with independent clients. Require actual production evidence before updating paid availability or earned revenue. |
 
 Release inputs still required are the public API specification, allowed release origin, approved payment configuration and sanitized examples for challenge, pending, settled, delivered, refunded and expired orders. No endpoint or wallet values are inferred here.
+
+## One-action review and free sourcing
+
+The homepage, explorer header and document catalog entry open the demo checkout directly. The matching MCP proposal is ValoremFoundation/agentnet#3. The review has no payment authority. Run `python explore/test_sourcing.py` with Chromium to test the generated pages and form behavior.
+
+The free RFQ is an editable draft generated locally. It never contacts a company. Supplier discovery contains two public references for Laredo, Texas, checked on 2026-12-29. See the [Suarez Bros. terminal listing](https://sbcrane.com/terminals/) and [HLI Laredo facility](https://www.hli.us.com/hli-laredo/). A facility listing does not establish mobile dispatch. Neither reference establishes inventory, consent, enrollment, territory, a commercial license or availability. Keep them out of payable search, assignment and outreach. Before replacing the sample directory, require source, expiry, permissions and confirmed capability filters from the runtime.
+
+The storefront is a private preview with an unpublished JSON export. The existing intake link is separate. A public provider page requires an authenticated owner, rights review, publish authorization and readback. Never auto-import a browser draft as verified data.

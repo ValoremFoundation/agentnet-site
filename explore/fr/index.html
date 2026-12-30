@@ -2,10 +2,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Vérification gratuite · Demander un rapport · AgentNet</title><meta name="description" content="Collez le texte d’une facture ou d’un bon de commande. Repérez les champs manquants avant de demander le JSON. Choisissez un rapport et préparez votre demande. Confirmez le tarif et les délais avec notre équipe avant le début du travail.">
     <link rel="canonical" href="https://agentic.advalorem.io/explore/fr/"><link rel="alternate" hreflang="en" href="https://agentic.advalorem.io/explore/en/"><link rel="alternate" hreflang="es" href="https://agentic.advalorem.io/explore/es/"><link rel="alternate" hreflang="pt" href="https://agentic.advalorem.io/explore/pt/"><link rel="alternate" hreflang="fr" href="https://agentic.advalorem.io/explore/fr/"><link rel="alternate" hreflang="de" href="https://agentic.advalorem.io/explore/de/"><link rel="alternate" hreflang="zh-Hans" href="https://agentic.advalorem.io/explore/zh-Hans/"><link rel="alternate" hreflang="x-default" href="https://agentic.advalorem.io/explore/en/">
-    <link rel="stylesheet" href="../style.css"><script defer src="../catalog.js"></script><script defer src="../app.js"></script><script defer src="../checker.js"></script></head>
-    <body><header><a href="../../"><b>◈</b> AgentNet</a><select aria-label="Language · Français"><option value="en" >English</option><option value="es" >Español</option><option value="pt" >Português</option><option value="fr" selected>Français</option><option value="de" >Deutsch</option><option value="zh-Hans" >简体中文</option></select></header>
+    <link rel="stylesheet" href="../style.css"><script defer src="../catalog.js"></script><script defer src="../app.js"></script><script defer src="../checker.js"></script><script defer src="../sourcing.js"></script></head>
+    <body><header><a href="../../"><b>◈</b> AgentNet</a><a id="quick" href="#checkout">Simulation de paiement · 0.01 USDC</a><select aria-label="Language · Français"><option value="en" >English</option><option value="es" >Español</option><option value="pt" >Português</option><option value="fr" selected>Français</option><option value="de" >Deutsch</option><option value="zh-Hans" >简体中文</option></select></header>
     <main><section class="hero"><small>ADVALOREM / AGENTNET</small><h1>Que recherchez-vous ?</h1>
-    <nav><a href="#check">Vérifier un document</a><a href="#buyer">Demander un rapport</a><a href="#provider">Proposer un service</a><a href="#agent">Connecter un agent</a></nav></section>
+    <nav><a href="#check">Vérifier un document</a><a href="#rfq">Demande gratuite</a><a href="#suppliers">Trouver un fournisseur</a><a href="#buyer">Demander un rapport</a><a href="#provider">Proposer un service</a><a href="#agent">Connecter un agent</a></nav></section>
     <section id="check" data-copy="[&quot;fr&quot;, &quot;Vérifier un document&quot;, &quot;Vérification gratuite&quot;, &quot;Collez le texte d’une facture ou d’un bon de commande. Repérez les champs manquants avant de demander le JSON.&quot;, &quot;Essayer un exemple&quot;, &quot;Effacer&quot;, &quot;Texte du document&quot;, &quot;Vérifier les champs&quot;, &quot;Dans ce navigateur uniquement. Aucun envoi ni compte requis.&quot;, &quot;Contrôle des champs&quot;, &quot;Référence&quot;, &quot;Date&quot;, &quot;Émetteur&quot;, &quot;Total&quot;, &quot;Devise&quot;, &quot;Vérifier à la main&quot;, &quot;Détecté&quot;, &quot;Voir l’extraction&quot;, &quot;Extraction structurée&quot;, &quot;Prix proposé par document&quot;, &quot;Paiement indisponible. Aucun document envoyé, aucun débit.&quot;, &quot;Télécharger le rapport&quot;, &quot;Texte brut uniquement, 32 Kio maximum. Vérifiez le contenu.&quot;, &quot;Exemple&quot;, &quot;Libellés et formats uniquement. Vérifiez les valeurs sur l’original.&quot;, &quot;Ouvrir l’outil&quot;, &quot;Retour aux résultats&quot;, &quot;Toutes les catégories&quot;, &quot;Votre texte&quot;, &quot;Choisir un fichier .txt&quot;, &quot;Absent ou ambigu&quot;, &quot;Sans frais&quot;, &quot;Consultez le prix proposé pour l’extraction JSON. Le rapport est gratuit.&quot;]" data-aliases="[&quot;document&quot;, &quot;invoice&quot;, &quot;purchase order&quot;, &quot;rfq&quot;, &quot;quote&quot;, &quot;factura&quot;, &quot;fatura&quot;, &quot;facture&quot;, &quot;rechnung&quot;, &quot;发票&quot;]">
     <div class="workspace"><div class="editor">
     <div class="row"><h2>Vérification gratuite</h2><small>01 / 02</small></div><p>Collez le texte d’une facture ou d’un bon de commande. Repérez les champs manquants avant de demander le JSON.</p>
@@ -42,6 +42,25 @@
       </aside></div><button id="again">Vérifier un autre document</button>
     </section>
     </section>
+    <section id="rfq" hidden>
+      <div class="workspace"><div class="editor"><div class="row"><h2>Demande gratuite</h2><button id="example">Essayer un exemple</button></div>
+      <form id="request" autocomplete="off">
+      <label>Décrivez la mission<textarea name="job" required maxlength="500"></textarea></label>
+      <label>Quantité et unités<input name="qty" required maxlength="80"></label>
+      <label>Lieu<input name="area" required maxlength="120"></label>
+      <div class="dates"><label>Réponse avant le<input name="reply" required type="date"></label>
+      <label>Date de livraison ou de service<input name="service" required type="date"></label></div>
+      <label>Exigences et exclusions<textarea name="notes" maxlength="500"></textarea></label>
+      <button class="primary">Créer la demande</button></form></div>
+      <aside><small>Validation du client requise</small><h2>Demande de devis</h2>
+      <p id="recipient"></p><button id="remove" hidden>Effacer</button><pre id="draft" aria-live="polite"></pre><p id="ask">Détaillez prix, transport, taxes, délai, exclusions, disponibilité et validité.</p>
+      <button id="export" hidden>Télécharger le brouillon</button><p>Brouillon privé. Aucun envoi.</p>
+      <a href="#suppliers">Trouver un fournisseur</a></aside></div></section>
+    <section id="suppliers" hidden>
+      <div class="row"><h2>Trouver un fournisseur</h2><a href="#provider">Proposer un service</a></div>
+      <p>Sources publiques. Inscription, prix et disponibilité non confirmés.</p><label>Chercher un service ou une ville<input type="search" id="find" maxlength="100"></label>
+      <div id="directory" class="workspace"></div><p id="none" hidden>Aucun résultat</p>
+      <a href="#rfq">Demande gratuite</a></section>
     <section id="buyer"><p>Choisissez un rapport et préparez votre demande. Confirmez le tarif et les délais avec notre équipe avant le début du travail.</p><div class="cards"><article><div class="row"><b>01</b><span>Sur demande</span></div>
         <h2>Demande de devis</h2><p>Préparez une demande pour une mission sur un site et repérez les informations manquantes.</p><small>Tarif proposé</small>
         <strong>US$9</strong>
@@ -52,14 +71,22 @@
         <h2>Comparaison de devis</h2><p>Comparez deux ou trois devis pour une même mission, coûts, délais et exclusions compris.</p><small>Tarif proposé</small>
         <strong>US$49</strong>
         <button data-id="quote-comparison">Préparer la demande</button></article></div></section>
-    <section id="provider"><h2>Proposer un service</h2><p>Décrivez votre service, votre zone, vos tarifs, vos droits et vos disponibilités. Nous vérifions chaque demande avant publication.</p><a class="cta" href="https://agentnet.advalorem.io/?create=provider">Formulaire fournisseur</a></section>
-    <section id="agent"><h2>Connecter un agent</h2><p>Démonstration locale. Consultez le guide sur GitHub.</p><code>agentnet.discover → agentnet.describe → agentnet.price → agentnet.preview</code>
+    <section id="provider"><div class="workspace"><div class="editor">
+      <h2>Aperçu de la vitrine</h2><form id="store" autocomplete="off">
+      <label>Nom commercial<input name="business" required maxlength="100"></label>
+      <label>Zone desservie<input name="area" required maxlength="120"></label>
+      <label>Description du service<textarea name="service" required maxlength="500"></textarea></label>
+      <button class="primary">Voir la vitrine</button></form></div>
+      <aside><small>Aperçu privé. Aucune publication.</small><div id="profile" aria-live="polite"></div><button hidden id="saveStore">Télécharger le brouillon · JSON</button>
+      <h2>Proposer un service</h2><p>Décrivez votre service, votre zone, vos tarifs, vos droits et vos disponibilités. Nous vérifions chaque demande avant publication.</p><a class="cta" href="https://agentnet.advalorem.io/?create=provider">Formulaire fournisseur</a></aside></div></section>
+    <section id="agent"><h2>Connecter un agent</h2><p>Démonstration locale. Consultez le guide sur GitHub.</p><code>agentnet.checkout({"offer":"document_extract"}) · Simulation de paiement</code>
     <a class="cta" href="https://github.com/ValoremFoundation/agentnet/tree/main/pilots">GitHub · MCP</a></section>
     <details id="catalog"><summary>Explorer le catalogue prévu · 298</summary><label>Rechercher par identifiant ou catégorie en anglais<input id="search" type="search"></label>
     <select id="family" aria-label="Toutes les catégories"><option value="">Toutes les catégories</option><option>Agent orchestration</option><option>Commercial intelligence</option><option>Commercial outcomes</option><option>Conversation controls</option><option>Data conversion</option><option>Discovery</option><option>Email</option><option>Information</option><option>Language and AI</option><option>Negotiation</option><option>Provider offers and data</option><option>Provider onboarding</option><option>Provider subsites</option><option>Scheduling</option><option>Settlement and recovery</option><option>Text messaging</option><option>Voice</option></select>
     <div id="results" data-status="Prévu|Tests locaux|Sur demande" data-empty="Aucun résultat"></div>
     <div class="row"><button id="prev">Précédent</button><output></output><button id="next">Suivant</button></div></details>
-    <noscript><a href="https://agentnet.advalorem.io/?create=buyer">Formulaire acheteur</a><style>article button,details,#check,nav a[href="#check"]{display:none}</style></noscript></main><dialog><div class="row"><h2></h2><button id="close">Fermer ×</button></div>
+    <div hidden id="labels" data-words="[&quot;fr&quot;, &quot;Demande gratuite&quot;, &quot;Trouver un fournisseur&quot;, &quot;Décrivez la mission&quot;, &quot;Quantité et unités&quot;, &quot;Date de livraison ou de service&quot;, &quot;Exigences et exclusions&quot;, &quot;Créer la demande&quot;, &quot;Télécharger le brouillon&quot;, &quot;Demande de devis&quot;, &quot;Détaillez prix, transport, taxes, délai, exclusions, disponibilité et validité.&quot;, &quot;Brouillon privé. Aucun envoi.&quot;, &quot;Chercher un service ou une ville&quot;, &quot;Sources publiques. Inscription, prix et disponibilité non confirmés.&quot;, &quot;Grues et transport lourd&quot;, &quot;Transbordement et levage sur site&quot;, &quot;Voir la source&quot;, &quot;Préparer la demande&quot;, &quot;Aperçu de la vitrine&quot;, &quot;Nom commercial&quot;, &quot;Zone desservie&quot;, &quot;Description du service&quot;, &quot;Voir la vitrine&quot;, &quot;Aperçu privé. Aucune publication.&quot;, &quot;Essayer un exemple&quot;, &quot;Tout voir&quot;, &quot;Proposé&quot;, &quot;La réponse est attendue au plus tard le jour de la prestation.&quot;, &quot;Validation du client requise&quot;, &quot;Consultez la source avant tout contact.&quot;, &quot;Retour au contrôle&quot;]"></div>
+    <noscript><a href="https://agentnet.advalorem.io/?create=buyer">Formulaire acheteur</a><style>article button,details,#quick,#store,nav a[href="#rfq"],nav a[href="#suppliers"],#check,nav a[href="#check"]{display:none}</style></noscript></main><dialog><div class="row"><h2></h2><button id="close">Fermer ×</button></div>
     <form><label>Précisez votre besoin sans données sensibles.<textarea required maxlength="500"></textarea></label>
     <label>Lieu<input required maxlength="120"></label><label>Réponse avant le<input required maxlength="120"></label>
     <button type="submit">Copier le brouillon</button></form><output aria-live="polite" data-copied="Copié"></output>

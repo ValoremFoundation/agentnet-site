@@ -62,3 +62,14 @@ aside{background:linear-gradient(145deg,#11251e,#0c1716 64%)}
 .ticket dd{font-family:monospace;font-size:16px;margin:4px 0 12px}
 button:disabled{cursor:default;text-decoration:none}
 .workspace{align-items:start}#values strong{unicode-bidi:isolate;overflow-wrap:anywhere}
+#quick{font-size:14px;color:var(--mint);border:1px solid #316749;padding:8px 14px;border-radius:24px;text-align:center}
+#rfq pre,#profile{white-space:pre-wrap;overflow-wrap:anywhere}
+#draft{font:inherit;color:#cfe9dd}
+#directory{margin-block:24px}
+#directory article{align-self:stretch}
+#directory article p:last-of-type{font-size:13px;color:#abc2ba}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dates input,.dates label{min-width:0}
+#profile:not(:empty){border-block:1px solid var(--line);margin-block:16px}
+#profile p{font-size:18px}
+@media(max-width:640px){header{flex-wrap:wrap}#quick{order:3;width:100%}.dates{grid-template-columns:1fr}}
