@@ -1,0 +1,32 @@
+<section><small>Private workspace / Local preview</small><h1>Plan your next order.</h1>
+<p>No sign-in, upload or dispatch. Use sample data. History lasts only for this page session. A downloaded draft stays on your device.</p>
+<nav aria-label="Workspace"><a href="#mission">Buyer mission</a><a href="#provider">Provider storefront</a><a href="#history">Order history</a><a href="#connections">Connected agents</a></nav></section>
+<section id="mission" class="grid two"><article><small>01 / Buyer</small><h2>Draft a mission</h2>
+<form id="request" autocomplete="off">
+<label>What do you need?<textarea name="need" required maxlength="500" placeholder="Two forklifts for three days"></textarea></label>
+<label>Service area<input name="area" required maxlength="100"></label>
+<label>Reply by<input type="date" name="deadline" required></label>
+<label>Preferred channel<select name="channel"><option>Email</option><option>Phone</option><option>SMS</option><option>Agent</option></select></label>
+<label>Hard budget, USD<input name="budget" required maxlength="10" inputmode="decimal"></label>
+<label>Quote, USD<input name="price" required maxlength="10" inputmode="decimal"></label>
+<label>Other fees, USD<input name="fees" required value="0" maxlength="10" inputmode="decimal"></label>
+<button>Prepare private draft →</button></form></article>
+<article><small>02 / Review</small><h2>Negotiation brief</h2><p>See how far the quote is from your limit. Your internal budget is kept out of the message draft.</p><output id="assessment"></output><pre id="message"></pre><button id="export" hidden>Save message</button>
+<p>Draft only. No authority to contact, negotiate or book. Confirm identity, permission, opt-outs, price and terms before acting.</p><a href="../explore/en/index.html#suppliers">Explore suppliers →</a></article></section>
+<section id="provider" class="grid two"><article><small>Provider / Private draft</small><h2>Build a storefront</h2>
+<form id="listing" autocomplete="off"><label>Business name<input name="business" maxlength="80" required></label>
+<label>Service and delivery terms<textarea name="service" maxlength="450" required></textarea></label>
+<label>Territory<input name="area" maxlength="100" required></label>
+<label>Proposed price and unit<input name="terms" maxlength="100" required placeholder="USD 50 per hour"></label>
+<label>Availability checked on<input name="checked" type="date" required></label>
+<label>Evidence and rights summary<input name="rights" maxlength="180" required placeholder="Describe permissions without private data"></label>
+<button>Preview listing →</button></form></article>
+<article class="ticket"><small>Unpublished / Self-reported</small><h2 id="name">Your service</h2><pre id="profile"></pre><button id="save" hidden>Download listing draft</button><p>Manual intake is separate. Publish only after identity, rights, terms and current availability have been verified. The draft is never attached automatically.</p><a href="../explore/en/index.html#provider">Open provider intake options →</a></article></section>
+<section id="history"><small>History / On this page only</small><h2>Review a demo receipt</h2>
+<p>Choose a downloaded demo receipt JSON. This checks its format, never authenticates a payment. No live account, order balance or refund processing is connected.</p>
+<label>Demo receipt (8 KiB maximum)<input type="file" accept=".json,application/json" id="file"></label>
+<output id="verdict"></output><ol id="list"></ol><div class="buttons"><button id="reset" class="secondary">Clear local history</button><a href="../explore/en/index.html#checkout">Repeat demo checkout →</a></div>
+<details><summary>Lost a result or need a refund?</summary><p>For a demo, run the check again. For a separate commercial order, recover its status and contact the original service using the order ID. Do not pay twice or post payment proofs publicly.</p></details></section>
+<section id="connections"><small>Connected agents / Setup</small><h2>Inspect before delegating.</h2>
+<p>No agents are connected to this page. The local example has no spending permission. A mission draft does not grant a budget to an agent.</p>
+<a class="action" href="../explore/en/index.html#agent">See local MCP calls ↗</a></section>

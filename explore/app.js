@@ -8,6 +8,7 @@ function navigate(){
     $('#'+id).hidden = id !== active;
     $('nav a[href="#'+id+'"]').setAttribute('aria-current',String(id===active));
   }
+  if(location.hash==='#catalog')$('#catalog').open=true;
   if(location.hash==='#checkout'){
     $('#terms').hidden=false;
     $('#review').setAttribute('aria-expanded','true');
@@ -180,6 +181,9 @@ function render(){
       link.onclick=()=>setTimeout(navigate,0);
       row.append(link);
     }
+    const page=element('a',id+' ↗');
+    page.href='../../market/operation.html?id='+encodeURIComponent(id);
+    detail.append(page);
     wrapper.append(detail);
     results.append(wrapper);
   }

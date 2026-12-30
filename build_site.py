@@ -155,6 +155,7 @@ def build_index():
     <h1 class="adv-hero-headline">What do you need confirmed?</h1>
     <p class="adv-lede">Tell a supplier what you need, where and by when. Ask for a dispatch date, an equipment quote or a specific answer from data they control.</p>
     <p><a class="btn btn-primary" href="./explore/en/index.html#checkout">Demo checkout · 0.01 USDC</a> <a class="btn btn-ghost" href="{MARKET}/">Request an outcome</a> <a class="btn btn-ghost" href="./providers/submit/">Offer your expertise</a></p>
+    <p><a href="./market/index.html">Browse services and all 298 operations</a> · <a href="./market/workspace.html">Buyer and provider workspace</a> · <a href="./market/tools.html">Planning tools</a></p>
     <p><a href="./first-cent/index.html">Try the developer playground, five free tools and 40 answers</a></p>
     <p>Suppliers set their terms and fulfill the work. They choose which answers can be shared or sold.</p>
     <p class="dim">Archive · {GEN_HUMAN} · {n} capability records. Check current offers before ordering.</p>
@@ -487,6 +488,9 @@ def build_discovery():
         f"Public marketplace: {MARKET}/",
         f"Current public offers: {MARKET}/catalog.json",
         f"Current offer summary: {MARKET}/llms.txt",
+        f"Service previews and roadmap: {BASE}/market/",
+        f"Document preview (no payment): {BASE}/market/document_extract.html",
+        f"Local developer examples: {BASE}/first-cent/",
         f"Integration guide: {BASE}/agent/",
         f"Historical capability snapshot: {BASE}/agentnet-catalog.json",
         f"Snapshot reconciled {GEN_TS} · {len(CAPS)} records",
@@ -535,6 +539,11 @@ def build_sitemap():
         (f"{BASE}/llms-full.txt", 0.5, "weekly"),
         (f"{BASE}/agentnet-catalog.json", 0.5, "weekly"),
     ]
+    for slug in ["", "document_extract.html", "supplier_search.html", "rfq-brief.html",
+                 "supplier-shortlist.html", "quote-comparison.html", "accounts-payable.html",
+                 "procurement.html", "field-services.html", "developers.html", "tools.html",
+                 "trust.html", "workspace.html"]:
+        urls.append((f"{BASE}/market/{slug}", 0.7, "weekly"))
     for c in CATEGORIES:
         urls.append((f"{BASE}/categories/{c}/", 0.7, "weekly"))
     for p in PROVIDERS:
@@ -556,6 +565,9 @@ def build_sitemap():
     write("sitemap.xml", "\n".join(body) + "\n")
 
 
+# Render from the pinned, public explorer inputs. Never import the payment runtime.
+import runpy
+runpy.run_path(os.path.join(ROOT, 'market', 'build.py'))
 # ---------------------------------------------------------------- build all
 build_index()
 build_capabilities_index()

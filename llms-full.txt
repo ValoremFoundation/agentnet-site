@@ -3,6 +3,9 @@
 Public marketplace: https://agentnet.advalorem.io/
 Current public offers: https://agentnet.advalorem.io/catalog.json
 Current offer summary: https://agentnet.advalorem.io/llms.txt
+Service previews and roadmap: https://agentic.advalorem.io/market/
+Document preview (no payment): https://agentic.advalorem.io/market/document_extract.html
+Local developer examples: https://agentic.advalorem.io/first-cent/
 Integration guide: https://agentic.advalorem.io/agent/
 Historical capability snapshot: https://agentic.advalorem.io/agentnet-catalog.json
 Snapshot reconciled 2026-09-16T22:30:00Z · 105 records

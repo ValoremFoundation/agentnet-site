@@ -1,0 +1,14 @@
+ja|日本語|請求書のテキストを無料で確認できます。これはデモです。支払いは発生しません。|英語で試す
+ko|한국어|청구서 텍스트를 무료로 확인하세요. 결제가 진행되지 않는 데모입니다.|영어로 체험하기
+ar|العربية|افحص نص الفاتورة مجانًا. هذا عرض تجريبي ولا يتم تحصيل أي مبلغ.|جرّب باللغة الإنجليزية
+hi|हिन्दी|इनवॉइस के टेक्स्ट की मुफ़्त जाँच करें। यह एक डेमो है। कोई भुगतान नहीं होगा।|अंग्रेज़ी में आज़माएँ
+it|Italiano|Controlla il testo di una fattura gratis. È una demo senza addebiti.|Prova in inglese
+ru|Русский|Бесплатно проверьте текст счёта. Это демонстрация без списания средств.|Попробовать на английском
+zh-Hant|繁體中文|免費檢查發票文字。這是示範功能，不會收費。|試用英文版
+nl|Nederlands|Controleer gratis de tekst van een factuur. Dit is een demo zonder betaling.|Probeer in het Engels
+pl|Polski|Sprawdź bezpłatnie tekst faktury. To demonstracja bez opłat.|Wypróbuj po angielsku
+tr|Türkçe|Fatura metnini ücretsiz kontrol edin. Bu bir demodur. Ödeme alınmaz.|İngilizce dene
+vi|Tiếng Việt|Kiểm tra miễn phí nội dung văn bản của hóa đơn. Đây là bản dùng thử, không thu phí.|Dùng thử bằng tiếng Anh
+id|Bahasa Indonesia|Periksa teks faktur secara gratis. Ini hanya demo tanpa pembayaran.|Coba dalam bahasa Inggris
+th|ไทย|ตรวจสอบข้อความในใบแจ้งหนี้ฟรี นี่เป็นการสาธิต ไม่มีการเรียกเก็บเงิน|ลองใช้ภาษาอังกฤษ
+he|עברית|בדקו את טקסט החשבונית בחינם. זו הדגמה ללא חיוב.|ניסיון באנגלית

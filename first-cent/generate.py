@@ -48,7 +48,8 @@ for i,group in enumerate(groups):
             target = 'https://github.com/ValoremFoundation/agentnet/blob/cb8fe4699392079bb3cb6cdd1e8e0277dc014f75/docs/first-cent.md'
             label = 'Open the developer example'
         items.append(f'<details id="{key}"><summary>{escape(q)}</summary><p>{escape(a)}</p><a href="{target}">{escape(label)} →</a></details>')
-    blocks.append(f'<section><h3>{group}</h3>{"".join(items)}</section>')
+    guide=['document_extract','accounts-payable','rfq-brief','field-services','procurement','workspace','developers','trust'][i]
+    blocks.append(f'<section><h3>{group}</h3>{"".join(items)}<a href="../market/{guide}.html">Related guide · {group} →</a></section>')
 template=(root/'page.template').read_text(encoding='utf8')
 languages,translations=[],[]
 locales=['es','pt','fr','de','zh-Hans']
