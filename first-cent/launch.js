@@ -1,6 +1,6 @@
 'use strict';
 const get=id=>document.getElementById(id);
-const sample=get('payload').value;
+const sample=get('payload').defaultValue;
 const equal=(x,y)=>x===y || (x && y && typeof x==='object' && typeof y==='object' &&
  !Array.isArray(x) && Object.keys(x).length===Object.keys(y).length &&
  Object.keys(y).every(k=>Object.hasOwn(x,k)&&equal(x[k],y[k])));
@@ -11,6 +11,7 @@ get('inspect').onclick=()=>{
   get('verdict').textContent=ok?'Matches this example. Recorded response below.':'Use the sample request only. No documents, payment arguments or other tools.';
 };
 get('payload').oninput=()=>{get('snapshot').hidden=true;get('verdict').textContent=''};
+get('inspect').click();
 get('reset').onclick=()=>{get('payload').value=sample;get('inspect').click()};
 function filter(){
   let total=0;

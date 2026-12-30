@@ -14,3 +14,7 @@ button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
 #answers details{margin:0;padding:16px 0;border:0;border-top:1px solid var(--line);border-radius:0}
 #answers h3{color:var(--mint)}footer{padding:30px 0}
 @media(max-width:800px){.intro,#answers{grid-template-columns:1fr;gap:16px}main>section{padding:26px 0}nav{gap:6px}header{flex-wrap:wrap}nav a{font-size:12px}}
+.terms,.replay{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+.terms .row{flex-wrap:wrap;padding:5px 0}.terms b{white-space:nowrap;letter-spacing:0;font-size:16px}
+.replay h3{margin:0}.replay p,#play aside p{font-size:15px}
+#play details{margin-top:16px}#play summary{cursor:pointer}
