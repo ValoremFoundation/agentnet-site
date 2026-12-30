@@ -2,10 +2,12 @@
 
 python first-cent/check_routes.py            # local files and redirect regressions
 python first-cent/check_routes.py --public   # bounded HTTPS GETs, no JS execution
-Exit 0 means the review pages resolved, 1 a mismatch, 2 unavailable evidence.
+Exit 0 means the pages and required scripts match the local preview build,
+1 means a mismatch, 2 means unavailable evidence. Run from the intended release.
 Use test_launch.py separately for interactivity. Neither test proves a sale.
 """
 import argparse
+from functools import lru_cache
 from html.parser import HTMLParser
 from http.client import HTTPException
 import json
@@ -21,6 +23,9 @@ LANDING = '/first-cent/'
 BUYER = '/explore/en/index.html#checkout'
 MCP = '/explore/en/#checkout'
 ROUTES = (LANDING, BUYER, MCP)
+# Terms start hidden. HTML alone cannot verify delivery of the checkout UI.
+LANDING_SCRIPTS = ('/first-cent/launch.js',)
+REVIEW_SCRIPTS = ('/explore/catalog.js', '/explore/app.js', '/explore/checker.js')
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -34,6 +39,9 @@ def public_get(url):
             body = response.read(512001)
             if len(body) > 512000:
                 raise OSError('response too large')
+            if urlsplit(url).path.endswith('.js') and response.headers.get_content_type() not in (
+                    'text/javascript', 'application/javascript', 'application/x-javascript'):
+                return 200, '', ''  # wrong content type cannot match the release
             return response.status, '', body.decode('utf-8')
     except HTTPError as error:
         with error:
@@ -45,6 +53,7 @@ class Review(HTMLParser):
         super().__init__()
         self.ids = {}
         self.links = []
+        self.scripts = []
         self.snapshot = []
         self.terms = []
         self.depth = 0
@@ -55,6 +64,8 @@ class Review(HTMLParser):
         a = dict(attrs)
         if 'id' in a:
             self.ids[a['id']] = a
+        if tag == 'script' and 'defer' in a and a.get('src') and 'async' not in a:
+            self.scripts.append(a['src'])
         if tag == 'a' and 'cta' in a.get('class', '').split():
             self.links.append(a.get('href', ''))
         if tag == 'pre' and a.get('id') == 'snapshot':
@@ -76,13 +87,15 @@ class Review(HTMLParser):
             self.terms.append(data.strip())
 
 
-def inspect(path, get):
-    target = ORIGIN + path
+def fetch(target, get):
     expected = urlsplit(target)
     for _ in range(4):
         parsed = urlsplit(target)
+        path_ok = parsed.path == expected.path
+        if not expected.path.endswith('.js'):
+            path_ok = parsed.path.removesuffix('index.html') == expected.path.removesuffix('index.html')
         if (parsed.scheme != 'https' or parsed.netloc not in {urlsplit(ORIGIN).netloc, urlsplit(DEST).netloc}
-                or parsed.query or parsed.path.removesuffix('index.html') != expected.path.removesuffix('index.html')
+                or parsed.query or not path_ok
                 or parsed.fragment != expected.fragment):
             return 'FAIL unexpected destination'
         try:
@@ -103,6 +116,15 @@ def inspect(path, get):
     else:
         return 'FAIL redirect limit'
 
+    return target, body
+
+
+def inspect(path, get):
+    response = fetch(ORIGIN + path, get)
+    if isinstance(response, str):
+        return response
+    target, body = response
+    parsed = urlsplit(target)
     page = Review()
     page.feed(body)
     page.close()
@@ -124,6 +146,18 @@ def inspect(path, get):
           or 'disabled' not in page.ids.get('demo', {}) or '0.01 USDC' not in page.text
           or 'Payment unavailable' not in page.terms or '0.00 USDC' not in page.terms):
         return 'FAIL review terms'
+    assets = LANDING_SCRIPTS if path == LANDING else REVIEW_SCRIPTS
+    scripts = [urljoin(target, src) for src in page.scripts]
+    required = [urljoin(target, asset) for asset in assets]
+    if [src for src in scripts if src in required] != required:
+        return 'FAIL script tags or load order'
+    for asset, url in zip(assets, required):
+        response = fetch(url, get)
+        if isinstance(response, str):
+            return f'{response} for {asset}'
+        expected = (ROOT / asset.lstrip('/')).read_text(encoding='utf8')
+        if not expected.strip() or response[1].replace('\r\n', '\n') != expected:
+            return f'FAIL script mismatch for {asset}'
     return 'PASS static review'
 
 
@@ -148,7 +182,24 @@ def regressions():
         body = local_get(url)[2]
         return 200, '', body.replace('10000', '20000').replace('0.00 USDC', '0.01 USDC')
 
+    def broken_asset(response):
+        def get(url):
+            if url.endswith('.js'):
+                return response
+            return local_get(url)
+        return get
+
+    def missing_script(url):
+        html = local_get(url)[2].replace('launch.js', 'missing.js').replace('checker.js', 'missing.js')
+        return 200, '', html
+
     cases = [
+        (missing_script, 'FAIL script tags'),
+        (broken_asset((200, '', '<html>Early access</html>')), 'FAIL script mismatch'),
+        (broken_asset((200, '', '/* old release */')), 'FAIL script mismatch'),
+        (broken_asset((301, DEST + '/', '')), 'FAIL unexpected destination'),
+        (broken_asset((404, '', '')), 'FAIL HTTP 404'),
+        (broken_asset((503, '', '')), 'UNKNOWN'),
         (price_drift, 'FAIL review'),
         (redirect, 'PASS'),
         (lambda url: (301, DEST + '/', ''), 'FAIL unexpected destination'),
@@ -173,7 +224,9 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if not args.public:
         regressions()
-    results = [inspect(path, public_get if args.public else local_get) for path in ROUTES]
+    # The two review URLs share scripts. Fetch each URL once per check.
+    get = lru_cache(maxsize=32)(public_get if args.public else local_get)
+    results = [inspect(path, get) for path in ROUTES]
     for path, result in zip(ROUTES, results):
         print(path, result)
     if any(result.startswith('FAIL') for result in results):
