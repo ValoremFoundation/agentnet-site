@@ -56,6 +56,8 @@ NAV_SECTIONS = [
 def nav(rel_depth, active=""):
     brand = ("../" * rel_depth) if rel_depth else "./"
     links = []
+    if rel_depth == 0:
+        links.append('<a href="./explore/en/">Explore AgentNet</a>')
     for href, label in NAV_SECTIONS:
         cls = ' class=" active"' if active == label else ""
         links.append(f'<a href="{brand}{href}"{cls}>{label}</a>')
@@ -542,6 +544,12 @@ def build_sitemap():
     body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, prio, freq in urls:
         body.append(f"  <url><loc>{loc}</loc><priority>{prio}</priority><changefreq>{freq}</changefreq></url>")
+    with open(os.path.join(ROOT, "explore", "locales.txt"), encoding="utf-8") as locales:
+        for line in locales:
+            lang = line.split("|", 1)[0]
+            if not re.fullmatch(r"[a-z]{2}(?:-[A-Za-z]+)?", lang):
+                raise ValueError("Invalid explorer locale")
+            body.append(f"  <url><loc>{BASE}/explore/{lang}/</loc></url>")
     body.append("</urlset>")
     write("sitemap.xml", "\n".join(body) + "\n")
 
