@@ -24,6 +24,44 @@ def get(key):
     except Exception as e:
         return (0, '', type(e).__name__, '')
 
+def first_cent(rows):
+    """Inspect a listing only. Do not call URLs supplied by the feed."""
+    result = check(rows)
+    result.update(product='document_extract', scope='listing_only',
+                  payment_verified=False, fulfillment_verified=False)
+    if 'agentnet' not in result['public_counts']:
+        result['listing'] = 'unknown'
+        return result
+    offers = json.loads(rows[('agentnet', 'catalog.json')][2])['offers']
+    if not offers:
+        state = 'empty'
+    elif any(not isinstance(row, dict) for row in offers):
+        state = 'invalid_rows'
+    else:
+        matches = [row for row in offers if result['product'] in
+                   (row.get('id'), row.get('operation'), row.get('operation_id'),
+                    row.get('product_id'), row.get('offer_id'))]
+        if not matches:
+            state = 'no_matching_identifier'
+        elif len(matches) > 1:
+            state = 'multiple_matches_review_required'
+        else:
+            row = matches[0]
+            if (any(row.get(key, True) is not True for key in
+                    ('checkout_enabled', 'payable', 'enabled', 'active'))
+                    or row.get('mode') == 'review_only'
+                    or str(row.get('status', '')).strip().lower() in {
+                        'planned', 'request only', 'local tests', 'disabled', 'suspended',
+                        'retired', 'inactive', 'draft', 'unavailable', 'preview'}):
+                state = 'explicitly_unavailable'
+            else:
+                state = 'listed'
+    result['listing'] = state
+    if state != 'listed':
+        result['errors'].append('document_extract ' + state)
+    return result
+
+
 def check(rows):
     errors = []
     counts = {}
@@ -57,7 +95,7 @@ def check(rows):
             elif path == 'llms.txt':
                 if mime != 'text/plain':
                     raise ValueError('text MIME')
-                match = re.search('(\\d+) published public offers', body)
+                match = re.search(r'(?<![\d.,])([0-9]+) published public offers?\b', body)
                 if match is None:
                     raise ValueError('public offers count absent')
                 counts[host + '-text'] = int(match[1])
@@ -69,15 +107,16 @@ def check(rows):
         errors.append('agentnet public count mismatch')
     return dict(public_counts=counts, errors=errors)
 if __name__ == '__main__':
-    if sys.argv[1:] == ['--live']:
+    if sys.argv[1:] in (['--live'], ['--live', '--first-cent']):
         keys = [(h, p) for h in ('agentnet', 'agentic') for p in ('catalog.json', 'llms.txt', 'app', 'roadmap')]
         with ThreadPoolExecutor(2) as pool:
-            result = check(dict(zip(keys, pool.map(get, keys))))
+            rows = dict(zip(keys, pool.map(get, keys)))
+            result = first_cent(rows) if '--first-cent' in sys.argv else check(rows)
         print(json.dumps(result))
         sys.exit(bool(result['errors']))
     x = {('agentnet', 'catalog.json'): (200, 'application/json', '{"offers":[],"offer_count":0}', ''), ('agentnet', 'llms.txt'): (200, 'text/plain', '0 published public offers', '')}
     if sys.argv[1:]:
-        sys.exit('Usage: python3 discovery.py [--live]')
+        sys.exit('Usage: python3 discovery.py [--live [--first-cent]]')
     x.update({('agentnet', 'app'): (200, 'text/html', '<html>App</html>', ''), ('agentnet', 'roadmap'): (401, 'text/html', '', '')})
     x.update({('agentic', p): (301, '', '', 'https://agentnet.advalorem.io/' + p) for _, p in list(x)})
     if check(x)['errors']:
@@ -95,3 +134,28 @@ if __name__ == '__main__':
         if not check({**x, (host, path): row})['errors']:
             raise ValueError((host, path))
     print(len(cases) + 1, 'offline cases passed')
+
+    # The empty feed is structurally valid but cannot satisfy a launch check.
+    listing_cases = [
+        ([], 'empty'),
+        ([None], 'invalid_rows'),
+        ([{'id':'supplier_search', 'description':'document_extract'}], 'no_matching_identifier'),
+        ([{'id':'document_extract', 'checkout_enabled':False}], 'explicitly_unavailable'),
+        ([{'id':'document_extract', 'status':'Local tests'}], 'explicitly_unavailable'),
+        ([{'id':'document_extract', 'payable':'false'}], 'explicitly_unavailable'),
+        ([{'id':'document_extract', 'mode':'review_only'}], 'explicitly_unavailable'),
+        ([{'operation_id':'document_extract'}] * 2, 'multiple_matches_review_required'),
+        ([{'id':'document_extract'}], 'listed'),
+        ([{'id':'other'}, {'product_id':'document_extract'}], 'listed'),
+    ]
+    for offers, expected in listing_cases:
+        n = len(offers)
+        feed = json.dumps(dict(offers=offers, offer_count=n))
+        summary = f"{n} published public offer" + ("" if n == 1 else "s")
+        fixture = {**x, ('agentnet','catalog.json'):(200,'application/json',feed,''),
+                   ('agentnet','llms.txt'):(200,'text/plain',summary,'')}
+        outcome = first_cent(fixture)
+        assert outcome['listing'] == expected, outcome
+        assert bool(outcome['errors']) == (expected != 'listed'), outcome
+        assert not outcome['payment_verified'] and not outcome['fulfillment_verified']
+    print(len(listing_cases), 'first-cent listing cases passed')

@@ -53,3 +53,18 @@ The 105-record archive cannot authorize a payment. Use the verified
 runtime challenge for payment terms. Keep review free. For production
 acceptance, record the deployed revisions, order ID, settlement, delivered
 JSON, retrievable receipt and ledger reconciliation in restricted evidence.
+
+### Inspect the first listing before testing payment
+
+Run `python discovery.py --live --first-cent` from the site root. This
+adds a product check to the existing read-only discovery checks. It sends
+no documents or payment requests. The public summary can use either
+“1 published public offer” or the plural form.
+
+The command looks for the exact document_extract identifier in id,
+operation, operation_id, product_id or offer_id. An empty catalog, an
+unrecognized identifier, multiple candidates or a listing explicitly
+marked unavailable requires review. A listing can coexist with a routing
+error. Read both the listing and errors fields. A zero exit confirms
+discovery only. Verify the price, recipient, network, authorization,
+settlement, delivered result and receipt separately.
