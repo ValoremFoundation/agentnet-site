@@ -27,6 +27,7 @@ if (contract['checkout_enabled'] is not False or contract['preview_charge'] != 0
     raise ValueError('Review commercial release before enabling extraction')
 checkout='0.01 USDC'
 copy={r[0]:r for r in (line.split('|') for line in (here/'checker.txt').read_text(encoding='utf8').splitlines())}
+checkout_copy={r[0]:r for r in (line.split('|') for line in (here/'checkout.txt').read_text(encoding='utf8').splitlines())}
 langs=[line.split('|') for line in (here/'locales.txt').read_text(encoding='utf8').splitlines()]
 base='https://agentic.advalorem.io/explore/'
 links=''.join(f'<link rel="alternate" hreflang="{t[0]}" href="{base}{t[0]}/">' for t in langs)
@@ -36,6 +37,8 @@ for raw in langs:
     t=list(map(escape,raw))
     lang=t[0]
     c=list(map(escape,copy[lang]))
+    d=list(map(escape,checkout_copy[lang]))
+    if len(d)!=21: raise ValueError(lang)
     assert len(c)==33
     strings=escape(json.dumps(c,ensure_ascii=False))
     aliases=escape(json.dumps(contract['aliases'],ensure_ascii=False))
@@ -70,8 +73,27 @@ for raw in langs:
     <button id="download" hidden>{c[21]}</button>
     <div class="price"><div class="row"><strong>{checkout}</strong><small>{c[19]}</small></div>
     <p>{c[32]}</p><button id="review" aria-expanded="false" aria-controls="terms">{c[17]}</button>
-    <div id="terms" hidden><h3>{c[18]}</h3><code>document_extract · 10,000 / 10⁶ USDC</code>
-    <p>{c[20]}</p><button id="back">{c[26]}</button></div></div></aside></div>
+    <div id="terms" hidden>
+      <div class="row"><h3>{d[1]}</h3><span>{d[17]}</span></div>
+      <div class="steps"><b>{d[18]}</b><b>{d[19]}</b><b>{d[20]}</b></div>
+      <div class="bill"><div class="row">{c[18]}<em>{d[16]}</em></div>
+      <div class="row">{d[2]}<strong>0.00 USDC</strong></div></div>
+      <p>{c[20]}</p><p id="hint">{d[4]}</p>
+      <button id="demo" class="primary" disabled>{d[3]}</button>
+      <button id="back">{c[26]}</button>
+    </div></div></aside></div>
+    <section id="delivery" hidden aria-labelledby="resultTitle">
+      <div class="row"><h2 id="resultTitle" tabindex="-1">{d[5]}</h2><small>{d[1]}</small></div>
+      <div class="workspace"><div class="editor">
+        <div id="values"></div>
+        <details id="raw"><summary>{d[14]}</summary><pre></pre></details>
+        <button id="save" class="primary">{d[6]}</button><p class="privacy">{d[15]}</p>
+      </div><aside class="ticket"><div class="row"><h3>{d[7]}</h3><small>AgentNet</small></div>
+        <dl><dt>{d[9]}</dt><dd id="demoId"></dd><dt>{d[10]}</dt><dd id="created"></dd></dl>
+        <div class="row">{d[11]}<strong>0.00 USDC</strong></div>
+        <p>{d[12]}</p><button id="receipt">{d[8]}</button>
+      </aside></div><button id="again">{d[13]}</button>
+    </section>
     </section>
     <section id="buyer"><p>{t[3]}</p><div class="cards">{cards}</div></section>
     <section id="provider"><h2>{t[5]}</h2><p>{t[21]}</p><a class="cta" href="{offers['provider_url']}">{t[22]}</a></section>

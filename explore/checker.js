@@ -1,4 +1,4 @@
-// Browser-only preflight. Never submit document content or include it in a report.
+// Browser-only preflight. Only the explicit result download contains field values.
 (()=>{
   const el=id=>document.getElementById(id);
   const words=JSON.parse(el('check').dataset.copy);
@@ -32,13 +32,15 @@
     const single=buckets.map(list=>list.length===1 && !placeholder.test(list[0])?list[0]:'');
     const codes=[...new Set([...buckets[3],...buckets[4]].flatMap(v=>v.toUpperCase().match(money)||[]))];
     const amount=single[3].replace(money,'').replace(/[€$£¥]/g,'').trim();
-    return [
+    const flags=[
       /^[\p{L}\d][\p{L}\d./_#-]{0,79}$/u.test(single[0]),
       dateOK(single[1]),
       /\p{L}/u.test(single[2]) && single[2].length<=160 && !/[<>]/.test(single[2]),
       /^(?:\d{1,15}|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$|^\d{1,15},\d{1,2}$/.test(amount),
       codes.length===1 && (!buckets[4].length || single[4].toUpperCase()===codes[0])
     ];
+    single[4]=codes[0];
+    return {flags, values:keys.map((key,i)=>flags[i]?single[i]:null)};
   }
   let report=null, revision=0, sample=false;
   function paint(flags){
@@ -58,7 +60,20 @@
     report=flags?{operation:'document_extract',mode:'local_check',sample,charged:false,
       fields:Object.fromEntries(keys.map((k,i)=>[k,flags[i]?'detected':'review']))}:null;
   }
+  let extraction=null, receipt=null;
+  function resetOrder(){
+    extraction=null;
+    receipt=null;
+    el('demo').disabled=true;
+    el('hint').hidden=false;
+    el('delivery').hidden=true;
+    el('raw').open=false;
+    el('raw').querySelector('pre').textContent='';
+    for(const id of ['values','created','demoId']) el(id).replaceChildren();
+    for(const step of document.querySelectorAll('.steps b')) step.classList.remove('done');
+  }
   function invalidate(isSample=false){
+    resetOrder();
     revision++;
     sample=isSample;
     el('error').textContent='';
@@ -75,7 +90,19 @@
       el('error').textContent=words[22];
       return;
     }
-    paint(analyze(value));
+    if(!extraction){
+      const {flags,values}=analyze(value);
+      paint(flags);
+      if(flags.some(Boolean)){
+        extraction={
+          operation:'document_extract',mode:'local_demo',sample,
+          fields:Object.fromEntries(keys.map((key,i)=>[key,values[i]])),
+          needs_review:keys.filter((key,i)=>!flags[i])
+        };
+        el('demo').disabled=false;
+        el('hint').hidden=true;
+      }
+    }
     el('score').scrollIntoView({block:'nearest'});
   }
   input.oninput=()=>invalidate();
@@ -104,14 +131,45 @@
       if(id===revision) el('error').textContent=words[22];
     }
   };
-  el('download').onclick=()=>{
-    if(!report) return;
-    const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+  function download(data,name){
+    if(!data) return;
+    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
     const a=document.createElement('a');
     a.href=url;
-    a.download='agentnet-field-check.json';
+    a.download=name;
     a.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  el('download').onclick=()=>download(report,'agentnet-field-check.json');
+  el('save').onclick=()=>download(receipt && extraction,'agentnet-demo-result.json');
+  el('receipt').onclick=()=>download(receipt,'agentnet-demo-receipt.json');
+  el('again').onclick=()=>el('clear').click();
+  el('demo').onclick=()=>{
+    if(!extraction) return;
+    if(!receipt){
+      const bytes=crypto.getRandomValues(new Uint8Array(8));
+      const id='DEMO-'+Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('');
+      receipt={
+        mode:'local_demo',demo_id:id,operation:extraction.operation,
+        created_at:new Date().toISOString(),sample,asset:'USDC',amount_atomic:'0',
+        decimals:6,paid:false,settled:false,payment_reference:null
+      };
+      extraction.demo_id=id;
+      el('demoId').textContent=id;
+      el('created').textContent=new Date(receipt.created_at).toLocaleString(document.documentElement.lang);
+      keys.forEach((key,i)=>{
+        const row=document.createElement('div'),value=document.createElement('strong');
+        row.className='row';
+        value.textContent=extraction.fields[key]??words[30];
+        row.append(words[10+i],value);
+        el('values').append(row);
+      });
+      el('raw').querySelector('pre').textContent=JSON.stringify(extraction,null,2);
+      for(const step of document.querySelectorAll('.steps b')) step.classList.add('done');
+      el('delivery').hidden=false;
+    }
+    el('resultTitle').focus({preventScroll:true});
+    el('delivery').scrollIntoView({block:'start'});
   };
   el('review').onclick=()=>{
     el('terms').hidden=!el('terms').hidden;

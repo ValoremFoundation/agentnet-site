@@ -24,9 +24,9 @@ with sync_playwright() as p:
             for dest in ['provider','agent','buyer']:
                 page.click(f'nav a[href="#{dest}"]')
                 assert page.is_visible('#'+dest)
-            page.click('summary')
+            page.click('#catalog summary')
             page.click('#next')
-            assert '9–16 / 298' in page.inner_text('details output')
+            assert '9–16 / 298' in page.inner_text('#catalog output')
             page.fill('#search','rfq-brief')
             assert page.locator('#results .row').count()==1
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

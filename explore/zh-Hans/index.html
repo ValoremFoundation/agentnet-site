@@ -20,8 +20,27 @@
     <button id="download" hidden>下载检查报告</button>
     <div class="price"><div class="row"><strong>0.01 USDC</strong><small>每份文档的拟定价格</small></div>
     <p>查看 JSON 提取的拟定价格。字段报告免费。</p><button id="review" aria-expanded="false" aria-controls="terms">查看提取方案</button>
-    <div id="terms" hidden><h3>结构化提取</h3><code>document_extract · 10,000 / 10⁶ USDC</code>
-    <p>暂不支持付款。未发送文档，也未扣款。</p><button id="back">返回结果</button></div></div></aside></div>
+    <div id="terms" hidden>
+      <div class="row"><h3>模拟结账</h3><span>暂不支持付款</span></div>
+      <div class="steps"><b>核对</b><b>结果</b><b>收据</b></div>
+      <div class="bill"><div class="row">结构化提取<em>一份文档</em></div>
+      <div class="row">今天应付<strong>0.00 USDC</strong></div></div>
+      <p>暂不支持付款。未发送文档，也未扣款。</p><p id="hint">请先检查至少一个字段，或试用示例。</p>
+      <button id="demo" class="primary" disabled>免费试用</button>
+      <button id="back">返回结果</button>
+    </div></div></aside></div>
+    <section id="delivery" hidden aria-labelledby="resultTitle">
+      <div class="row"><h2 id="resultTitle" tabindex="-1">提取结果</h2><small>模拟结账</small></div>
+      <div class="workspace"><div class="editor">
+        <div id="values"></div>
+        <details id="raw"><summary>查看 JSON</summary><pre></pre></details>
+        <button id="save" class="primary">保存含字段值的 JSON</button><p class="privacy">下载文件包含识别出的值。完成后请清空文档。</p>
+      </div><aside class="ticket"><div class="row"><h3>模拟收据</h3><small>AgentNet</small></div>
+        <dl><dt>模拟编号</dt><dd id="demoId"></dd><dt>生成时间</dt><dd id="created"></dd></dl>
+        <div class="row">扣款金额<strong>0.00 USDC</strong></div>
+        <p>未转移任何资金。本地预览不能作为付款凭证。</p><button id="receipt">下载收据</button>
+      </aside></div><button id="again">检查其他文档</button>
+    </section>
     </section>
     <section id="buyer"><p>选择报告并起草需求。开始前，请与团队确认费用和交付时间。</p><div class="cards"><article><div class="row"><b>01</b><span>仅接受申请</span></div>
         <h2>询价单</h2><p>为一个地点的一项工作准备询价单，标出缺失信息。</p><small>建议费用</small>

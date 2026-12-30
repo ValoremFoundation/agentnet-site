@@ -78,7 +78,7 @@ function render(){
     }
     results.append(row);
   }
-  $('details output').textContent=hits.length ? (start+1)+'–'+Math.min(start+8,hits.length)+' / '+hits.length : results.dataset.empty;
+  $('#catalog output').textContent=hits.length ? (start+1)+'–'+Math.min(start+8,hits.length)+' / '+hits.length : results.dataset.empty;
   $('#prev').disabled=start===0;
   $('#next').disabled=start+8>=hits.length;
 }
