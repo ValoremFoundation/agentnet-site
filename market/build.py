@@ -31,7 +31,7 @@ guides={
 'field-services':('Field services','Get comparable bids for a lift','A rated capacity alone cannot tell you whether a crane can safely reach the load. Give qualified suppliers the same site facts and request a documented plan.',['Include weight, pick and set radii, obstacles, ground conditions and service dates.','Request written confirmation of equipment, operator, permits, rigging and exclusions.','Compare mobilization, standby and cancellation charges before making a commitment.'],'rfq-brief','quotes','Compare delivered totals'),
 'procurement':('Procurement','Compare like-for-like purchasing costs','A carton at $24 may cost more per part than a case at $80. Compare 12 units against 50 and include mandatory delivery fees.',['Confirm SKU, pack size, lead time, minimum order and warranty.','Divide delivered cost by usable units. Keep different currencies separate.','Ask for a dated quote and confirmation of stock before placing an order.'],'quote-comparison','unit-cost','Calculate unit cost'),
 'developers':('Developers','Inspect a tool before delegating work','Build a read-only integration first. The local server accepts an offer ID for checkout review. It never needs invoice text or a wallet.',['Initialize MCP and check the advertised input schema.','Compare the proposed price with the amount due now. A null fee is unknown.','Reject stale or unexpected terms. A preview is never an authorization.'],'document_extract','usage','Estimate proposed pricing')}
-nav='<header><a class="brand" href="index.html"><i>◈</i> AgentNet</a><nav><a href="index.html#directory">Services</a><a href="workspace.html">Workspace</a><a href="tools.html">Tools</a><a href="playground.html">API &amp; MCP</a><a href="orders.html">Orders</a></nav><a class="action" href="../explore/en/index.html#checkout">Review demo ↗</a></header>'
+nav='<header><a class="brand" href="index.html"><i>◈</i> AgentNet</a><nav aria-label="Marketplace"><a href="languages.html">Languages</a><a href="index.html#directory">Services</a><a href="workspace.html">Workspace</a><a href="tools.html">Tools</a><a href="playground.html">API &amp; MCP</a><a href="orders.html">Orders</a></nav><a class="action" href="../explore/en/index.html#checkout">Review demo ↗</a></header>'
 footer='<footer><a href="network.html">Network</a><a href="partners.html">Providers</a><a href="languages.html">Languages</a><a href="trust.html">Privacy &amp; service terms</a><a href="../first-cent/index.html#guide">40 answers</a><a href="workspace.html#provider">Offer a service</a><a href="https://github.com/ValoremFoundation/agentnet">GitHub ↗</a></footer>'
 def page(slug,title,desc,content,scripts=''):
     url=origin+('' if slug=='index' else slug+'.html')
@@ -40,8 +40,8 @@ def page(slug,title,desc,content,scripts=''):
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'; base-uri 'none'">
 {'<meta name="robots" content="noindex">' if slug in ('languages','operation') else ''}
 <title>{esc(title)} · AgentNet</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{url}"><link rel="stylesheet" href="market.css">{scripts}</head>
-<body>{nav}<main>{content}</main>{footer}</body></html>'''
+<meta property="og:title" content="{esc(title)} · AgentNet"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}"><link rel="stylesheet" href="market.css">{scripts}</head>
+<body><a class="skip" href="#main">Skip to content</a>{nav}<main id="main">{content}</main>{footer}</body></html>'''
     (root/(slug+'.html')).write_text(doc,encoding='utf8')
 def card(k):
     title,desc,*_=pages[k]
@@ -109,11 +109,12 @@ for key,group,status in ops:
 page('operation','Operation inspector','Read examples, limits and local MCP requests for each capability.',
     '<section id="operation"><small>Local discovery only</small><h1>Operation guide</h1><p>No execution, contact or payment. Examples describe intended uses.</p><a href="index.html#directory">All operations →</a></section><section id="all">'+''.join(details)+'</section>','<script defer src="operation.js"></script>')
 
+segments=records('segments.txt',10)
 page('index','Service marketplace','Check documents, source suppliers and inspect AgentNet operations by task.',f'''<section class="hero"><div><small>AgentNet / Service marketplace</small><h1>What do you need <em>done?</em></h1><p>Start with a document, a purchasing decision or a service you want to offer.</p><a class="action" href="../explore/en/index.html#check">Check an invoice ↗</a> <a class="plain" href="workspace.html#provider">Offer a service →</a></div>
 <article class="ticket"><small>01 / Document extraction</small><h2>Invoice → JSON</h2><dl><dt>Check</dt><dd>5 fields</dd><dt>Proposed price</dt><dd>0.01 USDC</dd><dt>Due now</dt><dd>0 USDC</dd></dl><a href="../explore/en/index.html#checkout">Review demo checkout →</a></article></section>
 <div class="languages">{languages}<a href="languages.html">More languages →</a></div>
 <div class="directory"><a href="playground.html">Inspect the API and MCP →</a><a href="orders.html">Order and recovery demo →</a><a href="network.html">Network statistics →</a><a href="partners.html">Provider launch guide →</a></div><h2>Start with a task</h2><div class="grid">{''.join(map(card,pages))}<a class="card" href="tools.html"><small>Free tools ↗</small><h3>Plan a job</h3><p>Check quantities, spending limits, lead times and negotiation room.</p></a></div>
-<section id="products"><small>23 product briefs · 5 above and 18 planned</small><h2>Explore planned services</h2><div class="grid">{"".join(cards)}</div></section><h2>Choose your workflow</h2><div class="grid two">{''.join(f'<a class="card" href="{k}.html"><small>{v[0]} ↗</small><h3>{v[1]}</h3></a>' for k,v in guides.items())}</div>
+<section id="products"><small>23 product briefs · 5 above and 18 planned</small><h2>Explore planned services</h2><div class="grid">{"".join(cards)}</div></section><h2>Quick starts</h2><div class="grid">{"".join(f'<a class="card" href="{key}.html"><small>{esc(data[1])}</small><h3>{esc(data[0])} ↗</h3><p>{esc(data[2])}</p></a>' for key,data in segments.items())}</div><h2>Choose your workflow</h2><div class="grid two">{''.join(f'<a class="card" href="{k}.html"><small>{v[0]} ↗</small><h3>{v[1]}</h3></a>' for k,v in guides.items())}</div>
 <section id="directory"><h2>Operation directory</h2><p>Each entry opens a technical review. Planned operations cannot execute. Local tests and request drafts do not accept payment.</p>
 <a href="../explore/en/index.html#catalog">Filter by task and status →</a>
 {''.join('<details><summary>'+esc(group)+'</summary><div class="directory">'+''.join(f'<a href="operation.html?id={key}">{key.replace("_"," ").replace("-"," ")} · {status}</a>' for key,g,status in ops if g==group)+'</div></details>' for group in dict.fromkeys(g for _,g,_ in ops))}</section>''')
@@ -142,7 +143,17 @@ draftlangs=records('languages.txt',4)
 assert set(locales)==set(draftlangs)|{'en','es','pt','fr','de','zh-Hans'} and len(locales)==20
 choices=''.join(f'<a lang="{code}" href="check-{code}.html">{words[0]}</a>' for code,words in locales.items())
 page('languages','Languages','Explore the six localized journeys or test the 20-language invoice form.',
-     f'<section><small>Choose a language</small><h1>Check an invoice.</h1><h2>Full explorer</h2><div class="languages">{languages}</div><h2>Invoice form · 20 language previews</h2><p>Drafts for review. These five-field demos stay on your device. Other pages may use English.</p><div class="directory">{choices}</div></section>')
+     f'<section><small>Choose a language</small><h1>Check an invoice.</h1><h2>Full explorer</h2><div class="languages">{languages}</div><h2>20 language previews</h2><p>Drafts for review. Check an invoice, compare two quotes, draft a listing and inspect a service. Technical identifiers stay in English.</p><div class="directory">{choices}</div></section>')
+journeys=records('journeys.txt',22)
+assert set(journeys)==set(locales)
+local_template=(root/'locale_extra.template').read_text(encoding='utf8')
+def local_views(code,error,clear):
+    find,quotes,profile,dev,price,delivery,calculate,company,service,area,preview,draft,confirm,search,empty,demo,paid,no,download,more,sum_label=journeys[code]
+    quote_fields=''.join(f'<article><small>{letter} · USD</small><label>{price}<input inputmode="decimal" maxlength="10" value="{p}"></label><label>{delivery}<input inputmode="decimal" maxlength="10" value="{d}"></label></article>' for letter,p,d in [('A',500,120),('B',570,25)])
+    listing=''.join(f'<label>{label}<input autocomplete="off" dir="auto" maxlength="120"></label>' for label in (company,service,area,price))
+    tabs=''.join(f'<a href="#{anchor}">{label}</a>' for anchor,label in [('invoice',locales[code][1]),('services',find),('quotes',quotes),('provider',profile),('developers',dev)])
+    return tabs,local_template.format(**locals()),f'{demo} · {paid} — {no}'
+
 for code,words in locales.items():
     name,title,*rest=words
     labels=rest[:5]
@@ -150,12 +161,23 @@ for code,words in locales.items():
     fields=''.join(f'<label>{label}<input type="{kind}" maxlength="100" autocomplete="off" spellcheck="false" dir="auto" placeholder="{hint}"></label>' for label,kind,hint in zip(labels,['text','date','text','text','text'],['INV-304','','Example Works','245.00','USD']))
     alts=''.join(f'<link rel="alternate" hreflang="{lang}" href="{origin}check-{lang}.html">' for lang in locales)+f'<link rel="alternate" hreflang="x-default" href="{origin}languages.html">'
     direction='rtl' if code in ('ar','he') else 'ltr'
+    tabs,views,status=local_views(code,error,clear)
     html=f'''<!doctype html><html lang="{code}" dir="{direction}"><head><meta charset="utf-8"><title>{title} · AgentNet</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="{desc}">
-<link rel="canonical" href="{origin}check-{code}.html">{alts}<link rel="stylesheet" href="market.css"><script defer src="locale.js"></script></head>
+<link rel="canonical" href="{origin}check-{code}.html">{alts}<link rel="stylesheet" href="market.css"><script defer src="../explore/catalog.js"></script><script defer src="locale.js"></script></head>
 <body><header><a class="brand" href="index.html">◈ AgentNet</a><a href="languages.html">◎ {name}</a></header>
-<main><section><small lang="en">Translation preview · v1</small><h1>{title}</h1><p>{desc} · <bdi>0.01 USDC</bdi></p></section>
+<main id="main"><nav>{tabs}</nav><section id="invoice"><small lang="en">Translation preview · v2</small><h1>{title}</h1><p>{desc} · <bdi>0.01 USDC</bdi></p></section>
 <div class="grid two"><article><button id="sample">{sample}</button>{fields}<button id="check">{check}</button> <button id="clear">{clear}</button></article>
-<article class="ticket"><h2><bdi>0 USDC</bdi></h2><output id="output" data-error="{error}" aria-live="polite" dir="auto"></output><button disabled id="review">{review}</button></article></div>
-</main><footer>{choices}</footer></body></html>'''
+<article class="ticket"><p>{status}</p><h2><bdi>0 USDC</bdi></h2><output id="output" data-error="{error}" aria-live="polite" dir="auto"></output><button disabled id="review">{review}</button></article></div>
+{views}</main><footer>{choices}</footer></body></html>'''
     (root/f'check-{code}.html').write_text(html,encoding='utf8')
+answers=(site/'first-cent/answers.txt').read_text(encoding='utf8').splitlines()
+for slug,(title,audience,desc,problem,sample,tip,cta,link,n) in segments.items():
+    question,answer=answers[int(n)-1].split('|')
+    schema={'@context':'https://schema.org','@type':'WebPage','name':title,'description':desc,'url':origin+slug+'.html','inLanguage':'en','isAccessibleForFree':True,
+            'breadcrumb':{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Marketplace','item':origin},{'@type':'ListItem','position':2,'name':title,'item':origin+slug+'.html'}]}}
+    section=f'''<section class="hero"><div><small>{esc(audience)} / Free guide</small><h1>{esc(title)}</h1><p>{esc(desc)}</p><a class="action" href="{esc(link)}">{esc(cta)} →</a></div>
+    <article class="ticket"><small>Worked example · Sample only</small><pre>{esc(sample.replace('~',chr(10)))}</pre><p>{esc(problem)}</p></article></section>
+    <section class="grid two"><article><h2>What to check next</h2><p>{esc(tip)}</p><a href="trust.html">How the preview handles data →</a></article>
+    <article><h2>{esc(question)}</h2><p>{esc(answer)}</p><a href="../first-cent/index.html#answer-{n}">Read related answers →</a></article></section>'''
+    page(slug,title,desc,section,'<script type="application/ld+json">'+json.dumps(schema).replace('<',r'\u003c')+'</script>')

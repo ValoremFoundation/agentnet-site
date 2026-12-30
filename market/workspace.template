@@ -14,6 +14,8 @@
 <article><small>02 / Review</small><h2>Negotiation brief</h2><p>See how far the quote is from your limit. Your internal budget is kept out of the message draft.</p><output id="assessment"></output><pre id="message"></pre><button id="export" hidden>Save message</button>
 <p>Draft only. No authority to contact, negotiate or book. Confirm identity, permission, opt-outs, price and terms before acting.</p><a href="../explore/en/index.html#suppliers">Explore suppliers →</a></article></section>
 <section id="provider" class="grid two"><article><small>Provider / Private draft</small><h2>Build a storefront</h2>
+<label>Start with a service template<select id="template"><option value="">Choose a template</option><option>Inventory verification</option><option>Equipment rental</option><option>Document review</option><option>Local delivery</option><option>Data service</option></select></label>
+<button type="button" id="apply-template">Fill empty fields</button><p id="template-note" role="status">Use only authorized terms. Templates leave price, rights and dates for you to confirm.</p>
 <form id="listing" autocomplete="off"><label>Business name<input name="business" maxlength="80" required></label>
 <label>Service and delivery terms<textarea name="service" maxlength="450" required></textarea></label>
 <label>Territory<input name="area" maxlength="100" required></label>

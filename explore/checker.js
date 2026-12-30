@@ -58,6 +58,7 @@
   }
   const batch=element('details','');
   batch.id='batch';
+  if(location.hash==='#batch')batch.open=true;
   const area=element('textarea','');
   area.spellcheck=false;
   area.autocomplete='off';

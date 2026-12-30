@@ -498,6 +498,7 @@ def build_discovery():
         f"Public marketplace: {MARKET}/",
         f"Current public offers: {MARKET}/catalog.json",
         f"Current offer summary: {MARKET}/llms.txt",
+        *[f"{row[0]} (free guide): {BASE}/market/{slug}.html" for slug,row in market_build["segments"].items()],
         f"API and MCP review only: {BASE}/market/playground.html",
         f"Dated commercial snapshot: {BASE}/market/network.html",
         f"Service previews and roadmap: {BASE}/market/",
@@ -551,7 +552,7 @@ def build_sitemap():
         (f"{BASE}/llms-full.txt", 0.5, "weekly"),
         (f"{BASE}/agentnet-catalog.json", 0.5, "weekly"),
     ]
-    for slug in [k+".html" for k in market_build["planned"]]+["network.html","orders.html","partners.html","playground.html","", "document_extract.html", "supplier_search.html", "rfq-brief.html",
+    for slug in [k+".html" for k in [*market_build["planned"],*market_build["segments"]]]+["network.html","orders.html","partners.html","playground.html","", "document_extract.html", "supplier_search.html", "rfq-brief.html",
                  "supplier-shortlist.html", "quote-comparison.html", "accounts-payable.html",
                  "procurement.html", "field-services.html", "developers.html", "tools.html",
                  "trust.html", "workspace.html"]:

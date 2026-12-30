@@ -23,6 +23,7 @@ jobs:
           python build_site.py
           git diff --exit-code
           node market/test_logic.cjs
+          node market/test-order.mjs
           node explore/test_market.mjs
           python first-cent/test_pair.py
           python first-cent/check_routes.py

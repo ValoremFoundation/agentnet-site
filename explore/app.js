@@ -8,6 +8,7 @@ function navigate(){
     $('#'+id).hidden = id !== active;
     $('nav a[href="#'+id+'"]').setAttribute('aria-current',String(id===active));
   }
+  if(location.hash==='#batch' && $('#batch'))$('#batch').open=true;
   if(location.hash==='#catalog')$('#catalog').open=true;
   if(location.hash==='#checkout'){
     $('#terms').hidden=false;

@@ -72,3 +72,21 @@ form('listing',()=>{
   el('profile').scrollIntoView({block:'nearest'});
 });
 window.addEventListener('pagehide',clear);
+const templates=[
+ ['Confirm one SKU at one depot. Report quantity and check time. No stock held.','List the depot and the time at which a new count is required.'],
+ ['Quote one equipment class for a defined shift. Confirm capacity, operator and transport separately.','State the service radius, minimum hire, exclusions and cancellation window.'],
+ ['Review one authorized plain-text invoice. Return structured fields and exceptions.','Describe accepted formats, retention and how ambiguous fields are flagged.'],
+ ['Quote one pickup and one drop-off. Confirm timing, weight limit and proof of delivery.','State loading, waiting and redelivery charges.'],
+ ['Provide one dated answer from licensed data with provenance and permitted uses.','Specify refresh frequency, redistribution limits and failure terms.']
+];
+el('apply-template').onclick=()=>{
+ const choice=templates[el('template').selectedIndex-1];
+ if(!choice){el('template-note').textContent='Select a template first.';return}
+ const field=el('listing').elements.service;
+ const prior=field.value.trim();
+ if(!prior){
+   field.value=choice[0];field.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+ el('template-note').textContent=(prior?'Existing service preserved. ':'Draft added. ')+choice[1];
+ field.focus();
+};

@@ -3,6 +3,12 @@
 Public marketplace: https://agentnet.advalorem.io/
 Current public offers: https://agentnet.advalorem.io/catalog.json
 Current offer summary: https://agentnet.advalorem.io/llms.txt
+Invoice text to JSON (free guide): https://agentic.advalorem.io/market/invoice-to-json.html
+Check a batch for duplicate invoices (free guide): https://agentic.advalorem.io/market/duplicate-invoices.html
+Write an equipment rental RFQ (free guide): https://agentic.advalorem.io/market/rental-rfq.html
+Compare delivered prices (free guide): https://agentic.advalorem.io/market/compare-delivered-cost.html
+Offer an inventory check (free guide): https://agentic.advalorem.io/market/sell-stock-checks.html
+Inspect invoice terms through MCP (free guide): https://agentic.advalorem.io/market/agent-invoice-review.html
 API and MCP review only: https://agentic.advalorem.io/market/playground.html
 Dated commercial snapshot: https://agentic.advalorem.io/market/network.html
 Service previews and roadmap: https://agentic.advalorem.io/market/
