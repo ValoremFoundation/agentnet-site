@@ -20,6 +20,21 @@
   "total": "620.00",
   "currency": "USD"
 }</pre><div class="row"><small>DUE NOW</small><strong>0.00 USDC</strong></div></article></section>
+<details id="freight">
+<summary>Freight invoice example · What if a broker bills for a carrier?</summary>
+<div class="workspace"><div class="editor"><small>SYNTHETIC INPUT</small>
+<pre id="freight-input">Invoice number: DEMO-FR-901
+Invoice date: 2026-12-29
+Issuer: Example Freight Broker
+Carrier: Example Trucking
+Total: 620.00
+Currency: USD</pre>
+<a download="freight-example.txt" href="data:text/plain;charset=utf-8,Invoice%20number%3A%20DEMO-FR-901%0AInvoice%20date%3A%202026-12-29%0AIssuer%3A%20Example%20Freight%20Broker%0ACarrier%3A%20Example%20Trucking%0ATotal%3A%20620.00%0ACurrency%3A%20USD%0A">Download sample text ↓</a></div>
+<aside><small>WHAT TO CHECK</small>
+<p>The invoice number becomes the reference. The issuer is the broker. The five-field result has no separate carrier field. Keep the original carrier name for manual review, even if all five fields pass.</p>
+<p>Open the checker and choose the downloaded text file. Try removing the issuer line. The issuer should then need review.</p>
+<a href="../explore/en/index.html#check">Open the free checker →</a>
+<p>This demo works on text. It cannot read emailed PDFs or write to a spreadsheet.</p></aside></div></details>
 <section id="play"><small>01 / DEVELOPERS</small><h2>Inspect checkout in one MCP call</h2>
 <p>After initialization, use this read-only request. The browser displays a recorded local response. Nothing is sent to a server.</p>
 <div class="workspace"><div class="editor"><label for="payload">Tool call · JSON</label>

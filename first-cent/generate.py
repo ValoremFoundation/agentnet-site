@@ -57,6 +57,8 @@ for expected,section in zip(locales,sections,strict=True):
         items.append(f'<details id="answer-{n}-{lang}"><summary>{escape(q)}</summary><p>{escape(a)}</p>'
                      f'<a href="../explore/{lang}/index.html#{path}">{escape(label)} →</a></details>')
     translations.append(f'<section lang="{lang}" id="guide-{lang}"><h3>{escape(title)}</h3>{"".join(items)}</section>')
+example=template.split('<pre id="freight-input">',1)[1].split('</pre>',1)[0]
+template=template.replace('FREIGHT_TEXT',quote(example+'\n',safe=''))
 template=template.replace('REPLAY_DATA',quote(replay,safe=''))
 template=template.replace('<!-- languages -->',''.join(languages)).replace('<!-- translations -->','\n'.join(translations))
 (root/'index.html').write_text(template.replace('<!-- call -->',escape(json.dumps(request,separators=(',',':')),quote=False)).replace('<!-- answers -->','\n'.join(blocks)).replace('<!-- snapshot -->',escape(json.dumps(source,indent=2))),encoding='utf8')

@@ -75,6 +75,34 @@ with sync_playwright() as p:
     page.click('a.cta')
     page.wait_for_selector('#terms')
     assert page.is_disabled('#demo')
+    page.goto((root/'index.html').as_uri())
+    page.click('#freight summary')
+    page.set_viewport_size({'width':320,'height':920})
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    with page.expect_download() as download:
+        page.click('#freight a[download]')
+    body=download.value.path().read_bytes()
+    assert body.decode().strip()==page.inner_text('#freight-input')
+    page.click('#freight aside a')
+    page.set_input_files('#file',{'name':'freight-example.txt','mimeType':'text/plain','buffer':body})
+    page.wait_for_selector('#fields .hit')
+    page.click('#review')
+    for broker in (True,False):
+        if not broker:
+            page.fill('#document','\n'.join(line for line in body.decode().splitlines() if not line.startswith('Issuer:')))
+            page.click('#run')
+            if not page.is_visible('#terms'):
+                page.click('#review')
+        page.click('#demo')
+        result=json.loads(page.text_content('#raw pre'))
+        assert result['mode']=='local_demo'
+        assert result['fields']=={'reference':'DEMO-FR-901','date':'2026-12-29',
+            'issuer':'Example Freight Broker' if broker else None,'total':'620.00','currency':'USD'}
+        assert result['needs_review']==([] if broker else ['issuer'])
+        with page.expect_download() as demo:
+            page.click('#receipt')
+        receipt=json.loads(demo.value.path().read_bytes())
+        assert receipt['paid'] is False and receipt['settled'] is False and receipt['amount_atomic']=='0'
     assert not errors,errors
     browser.close()
-    print('Passed 5 tools × 4 widths, 40 answers, 25 translations, localized checkout links, invalid inputs, recorded MCP review, one-click checkout and no HTTP')
+    print('Passed 5 tools × 4 widths, 40 answers, 25 translations, localized checkout links, invalid inputs, recorded MCP review, one-click checkout, freight broker and missing issuer, zero demo charges and no HTTP')
