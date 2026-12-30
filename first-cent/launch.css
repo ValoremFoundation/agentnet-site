@@ -1,0 +1,33 @@
+.intro{display:grid;grid-template-columns:1.3fr 1fr;gap:5%;align-items:center;background:radial-gradient(ellipse at 75% 45%,#14eb8c1c,transparent 58%),radial-gradient(#305c503f 1px,transparent 1px) 0 0/18px 18px}
+main>section{padding:54px 0;border-bottom:1px solid var(--line)}
+.intro p{max-width:46ch}.intro h1 b{font:inherit;letter-spacing:inherit}.alt{margin:12px;display:inline-block}
+.intro .note,footer{font-size:14px;color:#aac3b8}
+pre,textarea{white-space:pre-wrap;overflow-wrap:anywhere;color:#baf7d8;font:14px/1.6 monospace}
+#payload{height:155px;margin-bottom:16px}#reset{margin-top:12px}
+#snapshot{max-height:305px;overflow:auto}.intro strong{font-size:22px;margin:0}
+#choices{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+#calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:14px;align-items:center}
+#listing{border-top:1px solid var(--line);padding-top:5px;margin-bottom:18px}
+#description{height:9em;resize:vertical}
+#listing p,#copyState{font-size:14px}
+#more{display:inline-block;padding:8px 0}
+#calc label{margin:0}#calc textarea,#calc label:has(textarea){grid-column:1/-1}
+#calc button{align-self:end}#answer{font-size:20px;color:var(--mint)}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px}
+:is(#answers,#translations) details{margin:0;padding:16px 0;border:0;border-top:1px solid var(--line);border-radius:0}
+#answers h3{color:var(--mint)}footer{padding:30px 0}
+@media(max-width:800px){.intro,#answers{grid-template-columns:1fr;gap:16px}main>section{padding:26px 0}nav{gap:6px}header{flex-wrap:wrap}nav a{font-size:12px}}
+.terms,.replay{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+.terms .row{flex-wrap:wrap;padding:5px 0}.terms b{white-space:nowrap;letter-spacing:0;font-size:16px}
+.replay h3{margin:0}.replay p,#play aside p{font-size:15px}
+#freight{margin:16px 0 0}
+#freight .workspace{margin-top:18px}
+#freight summary{color:var(--mint)}
+#play details{margin-top:16px}#play summary{cursor:pointer}
+
+#languages{margin:16px 0;gap:8px}
+#languages a[aria-current]{color:var(--mint);border-color:var(--mint)}
+#translations{max-width:78ch}
+#translations h3{color:var(--mint)}
+#guide :target{scroll-margin-top:12px}

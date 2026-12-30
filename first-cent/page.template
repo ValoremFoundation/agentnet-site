@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://agentic.advalorem.io/first-cent/">
+<title>Try document extraction and review one-cent pricing | AgentNet</title>
+<meta name="description" content="Check an invoice privately, inspect a one-call MCP checkout preview and compare supplier costs with five free browser tools. No wallet required.">
+<link rel="stylesheet" href="../explore/style.css"><link rel="stylesheet" href="launch.css">
+<script src="launch.js" defer></script></head>
+<body><header><a href="../index.html"><b>◈</b> AgentNet</a><nav><a href="#play">Developer playground</a><a href="#tools">Free tools</a><a href="#guide">40 answers</a></nav></header>
+<main><section class="intro"><div><small>DOCUMENT EXTRACTION / FREE PREVIEW</small>
+<h1>From invoice<br>to <b>JSON.</b></h1>
+<p>Check five fields on your device. See what’s missing, inspect the result and download a demo receipt.</p>
+<a class="cta" href="../explore/en/index.html#checkout">Review checkout →</a> <a class="alt" href="../explore/en/index.html#check">Check a document</a>
+<p class="note">Proposed price 0.01 USDC per document. Free demo today. Payments are disabled.</p></div>
+<article><div class="row"><small>SAMPLE / 01</small><span>Local preview</span></div>
+<h2>Supply order</h2>
+<pre>{
+  "reference": "PO-0104",
+  "date": "2026-12-29",
+  "issuer": "Example Co.",
+  "total": "620.00",
+  "currency": "USD"
+}</pre><div class="row"><small>DUE NOW</small><strong>0.00 USDC</strong></div></article></section>
+<details id="freight">
+<summary>Freight invoice example · What if a broker bills for a carrier?</summary>
+<div class="workspace"><div class="editor"><small>SYNTHETIC INPUT</small>
+<pre id="freight-input">Invoice number: DEMO-FR-901
+Invoice date: 2026-12-29
+Issuer: Example Freight Broker
+Carrier: Example Trucking
+Total: 620.00
+Currency: USD</pre>
+<a download="freight-example.txt" href="data:text/plain;charset=utf-8,FREIGHT_TEXT">Download sample text ↓</a></div>
+<aside><small>WHAT TO CHECK</small>
+<p>The invoice number becomes the reference. The issuer is the broker. The five-field result has no separate carrier field. Keep the original carrier name for manual review, even if all five fields pass.</p>
+<p>Open the checker and choose the downloaded text file. Try removing the issuer line. The issuer should then need review.</p>
+<a href="../explore/en/index.html#check">Open the free checker →</a>
+<p>This demo works on text. It cannot read emailed PDFs or write to a spreadsheet.</p></aside></div></details>
+<section id="play"><small>01 / DEVELOPERS</small><h2>Inspect checkout in one MCP call</h2>
+<p>After initialization, use this read-only request. The browser displays a recorded local response. Nothing is sent to a server.</p>
+<div class="workspace"><div class="editor"><label for="payload">Tool call · JSON</label>
+<textarea id="payload" spellcheck="false" autocomplete="off"><!-- call --></textarea>
+<button id="inspect" class="primary">Check request locally</button> <button id="reset">Reset</button>
+<div class="replay"><h3>Run the example locally</h3>
+<p>Save the fixed example in the <a href="https://github.com/ValoremFoundation/agentnet/tree/cb8fe4699392079bb3cb6cdd1e8e0277dc014f75">AgentNet repository root</a>. It includes initialization and the checkout call. Your edits stay here.</p>
+<a download="review.jsonl" href="data:application/octet-stream,REPLAY_DATA">Download MCP example ↓</a>
+<details><summary>Show terminal commands</summary>
+<p>macOS or Linux</p><pre>python3 pilots/server.py &lt; review.jsonl</pre>
+<p>Windows PowerShell</p><pre>Get-Content review.jsonl | py -3.12 pilots/server.py</pre>
+<p>Read the reply with ID 2. Its first text block contains the JSON shown here.</p></details></div></div>
+<aside><small>RECORDED RESULT / LOCAL STDIO</small><div class="terms"><div class="row">Proposed per document <b>0.01 USDC</b></div><div class="row">Due now <b>0.00 USDC</b></div></div>
+<p>Review only. No document upload, wallet signature or payment.</p><output id="verdict" aria-live="polite"></output><pre id="snapshot" tabindex="0" aria-label="Recorded checkout result"><!-- snapshot --></pre></aside></div></section>
+<section id="tools"><small>02 / BUYERS AND PROVIDERS</small><h2>Five free tools</h2>
+<p>Try the example values or enter your own. Calculations stay in the browser. Use the same currency for all amounts in a comparison.</p>
+<div id="choices" role="group" aria-label="Choose a free tool"></div><article id="calculator"><h3></h3><p></p><form id="calc" autocomplete="off"></form><output id="answer" aria-live="polite"></output><div id="listing" hidden>
+<label for="description">Service description for your storefront</label>
+<textarea readonly id="description" spellcheck="false"></textarea>
+<p>Check the text, then copy it into the storefront preview. Enter the service area separately. Evidence and rights notes stay out of the description.</p>
+<button id="copyDraft" type="button">Copy description</button>
+<output id="copyState" aria-live="polite"></output></div>
+<a id="more"></a></article></section>
+<section id="guide"><small>03 / GUIDE</small><h2>40 questions about AgentNet</h2>
+<p>All 40 answers are in English. Five checkout questions are also available in each language below.</p>
+<label>Search questions and answers<input id="filter" type="search" maxlength="100" placeholder="Try invoice, factura, crane or MCP"></label>
+<nav id="languages" aria-label="Checkout questions by language"><a href="#guide-en" lang="en">English</a><!-- languages --></nav>
+<output id="matches" aria-live="polite"></output>
+<div id="translations"><!-- translations --></div><h3 id="guide-en">English</h3>
+<div id="answers"><!-- answers --></div></section>
+</main><footer>AgentNet · <a href="../explore/en/index.html">Explore the catalog</a></footer></body></html>
