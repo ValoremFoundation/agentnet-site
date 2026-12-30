@@ -1,0 +1,30 @@
+name: First cent public verification
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/first-cent-watch.yml
+      - first-cent/watch.py
+permissions:
+  contents: read
+concurrency:
+  group: first-cent-watch-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check discovery and routing fixtures
+        run: |
+          python3 discovery.py
+          python3 first-cent/check_routes.py
+          python3 first-cent/watch.py --test
+      - name: Observe public release without a purchase
+        if: github.event_name != 'pull_request'
+        run: python3 first-cent/watch.py
