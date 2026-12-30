@@ -1,0 +1,34 @@
+es|Español|Revisar la factura|Ver la simulación de pago
+1|¿Cuánto cuesta extraer los datos de una factura?|El precio propuesto es de 0,01 USDC por documento. Por ahora solo puedes probar la vista previa gratuita.
+2|¿Necesito una billetera para probarlo?|No. El importe a pagar hoy es 0,00 USDC. La demostración no solicita ninguna firma.
+7|¿Puedo revisar una factura en PDF?|Copia el texto del PDF y pégalo en el navegador o abre un archivo de texto UTF-8 de hasta 32 KiB. La revisión se hace en tu dispositivo.
+34|¿Puedo enviar la factura por MCP?|No. La herramienta agentnet.checkout solo acepta el identificador document_extract. No incluyas el texto de la factura.
+40|¿El recibo de prueba acredita un pago?|No. El identificador empieza por DEMO-, el importe es cero y tanto paid como settled son false.
+
+pt|Português|Verificar a fatura|Ver a simulação de pagamento
+1|Quanto custa extrair dados de uma fatura?|O preço proposto é de 0,01 USDC por documento. Por enquanto, só é possível testar a prévia gratuita.
+2|Preciso de uma carteira para testar?|Não. O valor a pagar hoje é 0,00 USDC. A demonstração não pede assinatura.
+7|Posso verificar uma fatura em PDF?|Cole o texto do PDF no navegador ou abra um arquivo de texto UTF-8 de até 32 KiB. A verificação ocorre no seu dispositivo.
+34|Posso enviar a fatura pelo MCP?|Não. A ferramenta agentnet.checkout aceita apenas o identificador document_extract. Não inclua o texto da fatura.
+40|O recibo de demonstração comprova o pagamento?|Não. O identificador começa com DEMO-, o valor é zero e os campos paid e settled têm o valor false.
+
+fr|Français|Vérifier la facture|Voir la simulation de paiement
+1|Combien coûte l’extraction des données d’une facture ?|Le tarif proposé est de 0,01 USDC par document. Seul l’aperçu gratuit est disponible pour le moment.
+2|Faut-il un portefeuille pour essayer le service ?|Non. Le montant dû aujourd’hui est de 0,00 USDC. La démonstration ne demande aucune signature.
+7|Puis-je vérifier une facture au format PDF ?|Collez le texte du PDF dans le navigateur ou ouvrez un fichier texte UTF-8 de 32 Kio maximum. La vérification se fait sur votre appareil.
+34|Puis-je transmettre la facture via MCP ?|Non. L’outil agentnet.checkout accepte uniquement l’identifiant document_extract. N’ajoutez pas le texte de la facture.
+40|Le reçu de démonstration prouve-t-il que j’ai payé ?|Non. Son identifiant commence par DEMO-, le montant est nul et les champs paid et settled valent tous deux false.
+
+de|Deutsch|Rechnung prüfen|Zahlungsvorschau öffnen
+1|Was kostet die Datenextraktion aus einer Rechnung?|Der geplante Preis beträgt 0,01 USDC pro Dokument. Zurzeit ist nur die kostenlose Vorschau verfügbar.
+2|Brauche ich zum Testen eine Wallet?|Nein. Heute sind 0,00 USDC fällig. Die Demo verlangt keine Signatur.
+7|Kann ich eine PDF-Rechnung prüfen?|Kopieren Sie den Text aus der PDF-Datei in den Browser oder öffnen Sie eine UTF-8-Textdatei mit höchstens 32 KiB. Die Prüfung erfolgt auf Ihrem Gerät.
+34|Kann ich die Rechnung über MCP senden?|Nein. Das Tool agentnet.checkout akzeptiert nur die Kennung document_extract. Geben Sie keinen Rechnungstext ein.
+40|Ist der Demobeleg ein Zahlungsnachweis?|Nein. Die Kennung beginnt mit DEMO-, der Betrag ist null und die Felder paid und settled haben beide den Wert false.
+
+zh-Hans|简体中文|检查发票|查看付款演示
+1|提取发票数据需要多少钱？|拟定价格为每份文档 0.01 USDC。目前仅提供免费预览。
+2|试用需要钱包吗？|不需要。当前应付金额为 0.00 USDC，演示无需签名。
+7|可以检查 PDF 发票吗？|请将 PDF 中的文字复制并粘贴到浏览器中，或打开不超过 32 KiB 的 UTF-8 文本文件。检查在你的设备上完成。
+34|可以通过 MCP 发送发票吗？|不可以。agentnet.checkout 工具只接受 document_extract 标识符。请勿附上发票内容。
+40|演示收据能证明付款成功吗？|不能。收据编号以 DEMO- 开头，金额为零，paid 和 settled 字段的值均为 false。

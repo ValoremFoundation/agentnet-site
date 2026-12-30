@@ -30,8 +30,33 @@ for i,group in enumerate(groups):
     items=[]
     for j,(q,a) in enumerate(rows[5*i:5*i+5]):
         key='answer-'+str(5*i+j+1)
-        items.append(f'<details id="{key}"><summary>{escape(q)}</summary><p>{escape(a)}</p><a href="{links[i]}">Explore {group.lower()} →</a></details>')
+        target = links[i]
+        label = 'Explore ' + group.lower()
+        if i == 0:
+            target = links[1] if j == 2 else links[-1]
+            label = 'Check a document' if j == 2 else 'Review checkout'
+        if key == 'answer-31':
+            target = 'https://github.com/ValoremFoundation/agentnet/blob/cb8fe4699392079bb3cb6cdd1e8e0277dc014f75/docs/first-cent.md'
+            label = 'Open the developer example'
+        items.append(f'<details id="{key}"><summary>{escape(q)}</summary><p>{escape(a)}</p><a href="{target}">{escape(label)} →</a></details>')
     blocks.append(f'<section><h3>{group}</h3>{"".join(items)}</section>')
 template=(root/'page.template').read_text(encoding='utf8')
+languages,translations=[],[]
+locales=['es','pt','fr','de','zh-Hans']
+sections=(root/'checkout-languages.txt').read_text(encoding='utf8').strip().split('\n\n')
+for expected,section in zip(locales,sections,strict=True):
+    header,*entries=section.splitlines()
+    lang,title,check,review=header.split('|')
+    pairs=[entry.split('|') for entry in entries]
+    if lang!=expected or [n for n,q,a in pairs]!=['1','2','7','34','40']:
+        raise ValueError('Unexpected checkout translation set')
+    languages.append(f'<a href="#guide-{lang}" lang="{lang}">{escape(title)}</a>')
+    items=[]
+    for n,q,a in pairs:
+        path,label=('check',check) if n=='7' else ('checkout',review)
+        items.append(f'<details id="answer-{n}-{lang}"><summary>{escape(q)}</summary><p>{escape(a)}</p>'
+                     f'<a href="../explore/{lang}/index.html#{path}">{escape(label)} →</a></details>')
+    translations.append(f'<section lang="{lang}" id="guide-{lang}"><h3>{escape(title)}</h3>{"".join(items)}</section>')
 template=template.replace('REPLAY_DATA',quote(replay,safe=''))
+template=template.replace('<!-- languages -->',''.join(languages)).replace('<!-- translations -->','\n'.join(translations))
 (root/'index.html').write_text(template.replace('<!-- call -->',escape(json.dumps(request,separators=(',',':')),quote=False)).replace('<!-- answers -->','\n'.join(blocks)).replace('<!-- snapshot -->',escape(json.dumps(source,indent=2))),encoding='utf8')

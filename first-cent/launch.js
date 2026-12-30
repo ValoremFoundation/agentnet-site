@@ -13,26 +13,58 @@ get('inspect').onclick=()=>{
 get('payload').oninput=()=>{get('snapshot').hidden=true;get('verdict').textContent=''};
 get('inspect').click();
 get('reset').onclick=()=>{get('payload').value=sample;get('inspect').click()};
+const normalize=value=>value.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/(\d),(\d)/g,'$1.$2').trim();
+const terms=get('filter');
+const groups=[...document.querySelectorAll('#translations section, #answers section')];
+const menu=[...get('languages').querySelectorAll('a')];
+let locale='en';
 function filter(){
-  let total=0;
-  for(const group of document.querySelectorAll('#answers section')){
+  const words=normalize(terms.value).split(/\s+/).filter(Boolean);
+  let total=0,english=0;
+  for(const group of groups){
+    const lang=group.lang||'en';
     let count=0;
     for(const item of group.querySelectorAll('details')){
-      item.hidden=!item.textContent.toLowerCase().includes(get('filter').value.trim().toLowerCase());
+      const text=normalize([item.querySelector('summary'),item.querySelector('p')].map(n=>n.textContent).join(' '));
+      item.hidden=words.length?!words.every(word=>text.includes(word)):lang!==locale;
       if(!item.hidden)count++;
     }
     group.hidden=!count;
+    if(lang==='en')english+=count;
     total+=count;
   }
-  get('matches').textContent=total+' matching answers';
+  for(const a of menu){
+    if(!words.length&&a.lang===locale)a.setAttribute('aria-current','true');
+    else a.removeAttribute('aria-current');
+  }
+  get('guide-en').hidden=english===0;
+  get('answers').hidden=english===0;
+  get('translations').hidden=total===english;
+  get('matches').textContent=!total?'No matches. Try a shorter term or choose a language.':
+    words.length?total+(total===1?' match':' matches')+' across six languages':'';
 }
-get('filter').oninput=filter;
+terms.oninput=filter;
+function showLanguage(lang){
+  locale=lang;
+  terms.value='';
+  filter();
+}
+for(const a of menu)a.onclick=()=>showLanguage(a.lang);
 function reveal(){
   const item=get(location.hash.slice(1));
-  if(item && item.matches('#answers details')){
-    get('filter').value='';filter();item.open=true;item.scrollIntoView();
+  if(item && item.matches('#answers details, #translations details')){
+    showLanguage(item.closest('section').lang||'en');
+    item.open=true;
+    item.scrollIntoView();
+    return;
+  }
+  const a=menu.find(link=>link.hash===location.hash);
+  if(a){
+    showLanguage(a.lang);
+    item.scrollIntoView({block:'nearest'});
   }
 }
+filter();
 window.addEventListener('hashchange',reveal);reveal();
 const cents=v=>{
   if(!/^\d{1,9}(\.\d{1,2})?$/.test(v)) throw Error();

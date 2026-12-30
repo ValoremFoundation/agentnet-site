@@ -11,6 +11,36 @@ with sync_playwright() as p:
     page.on('request',lambda r:errors.append(r.url) if r.url.startswith('http') else None)
     page.goto((root/'index.html').as_uri())
     assert page.locator('#answers details').count()==40
+    assert page.locator('#translations details').count()==25
+    assert page.locator('#answers details:visible').count()==40
+    for lang,term in [('es','factura'),('pt','fatura'),('fr','facture'),('de','RECHNUNG'),('zh-Hans','发票')]:
+        page.fill('#filter',term)
+        assert page.is_visible('#answer-1-'+lang)
+        page.click(f'#languages a[lang="{lang}"]')
+        assert page.locator('#translations details:visible').count()==5
+        assert page.locator('#answers details:visible').count()==0
+        for n in (1,2,7,34,40):
+            selector=f'#answer-{n}-{lang}'
+            page.locator(selector+' summary').click()
+            target='check' if n==7 else 'checkout'
+            assert page.get_attribute(selector+' a','href')==f'../explore/{lang}/index.html#{target}'
+        page.set_viewport_size({'width':320,'height':900})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.click(f'#answer-1-{lang} a')
+        page.wait_for_selector('#terms')
+        assert page.get_attribute('html','lang')==lang
+        assert '0.00 USDC' in page.inner_text('#terms')
+        assert page.is_disabled('#demo')
+        page.goto((root/'index.html').as_uri()+'#answer-34-'+lang)
+        page.wait_for_selector(f'#answer-34-{lang}[open]')
+    page.fill('#filter','0,01 USDC')
+    assert page.locator('#translations details:visible').count()==5
+    page.fill('#filter','demonstration recu')
+    assert page.is_visible('#answer-40-fr')
+    page.fill('#filter','unmatched-question-1234')
+    assert 'No matches' in page.inner_text('#matches')
+    page.click('#languages a[lang="en"]')
+    assert page.locator('#answers details:visible').count()==40
     for w in [320,390,768,1440]:
         page.set_viewport_size({'width':w,'height':900})
         page.locator('#play details').evaluate('(el)=>el.open=true')
@@ -47,4 +77,4 @@ with sync_playwright() as p:
     assert page.is_disabled('#demo')
     assert not errors,errors
     browser.close()
-    print('Passed 5 tools × 4 widths, 40 answers, invalid inputs, recorded MCP review, one-click checkout and no HTTP')
+    print('Passed 5 tools × 4 widths, 40 answers, 25 translations, localized checkout links, invalid inputs, recorded MCP review, one-click checkout and no HTTP')
