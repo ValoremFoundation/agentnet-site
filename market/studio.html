@@ -1,0 +1,26 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex"><title>AgentNet • Service studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw;max-width:1240px;background:#f4f5ef;color:#142d2b;font:16px/1.5 system-ui}header{border-bottom:1px solid #acbbb4;padding-bottom:16px}small{color:#38675a;letter-spacing:.06em}h1{font:normal clamp(34px,5vw,56px) Georgia;margin:24px 0 8px}main{display:grid;grid-template-columns:1fr 1fr;gap:20px}section,article{background:white;border:1px solid #d6dfd9;border-radius:16px;padding:22px;min-width:0;overflow-wrap:anywhere}article{border-top:6px solid #156252}label{display:block;margin:10px 0}input,button,select{font:inherit;padding:9px;border-radius:7px;border:1px solid #aec1b9;max-width:100%}input,select{width:100%}input[type=checkbox]{width:auto}button{background:#144e45;color:white;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}#results{max-height:310px;overflow:auto}#results button{display:block;background:white;color:#164e45;border:0;text-align:left;width:100%}#results button:hover{background:#edf6ee}h2{margin-top:0}@media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+<header><b>AgentNet</b>　<a href="partners.html">Providers</a>　 <small>OFFLINE STUDIO　 /　 01</small></header>
+<h1>Explore services. Draft a storefront.</h1>
+<p>Local examples only. Prices are proposals. The public catalog and this sample can differ. Nothing is published or charged. Refreshing clears your edits.</p>
+<p><a href="../explore/en/index.html#checkout">Review a sample invoice for free →</a> · <a href="https://agentnet.advalorem.io/catalog.json" rel="noreferrer">Public catalog JSON</a></p><main><section><h2>Service directory</h2><label>Search 298 operations<input id=q type=search value="document_extract"></label>
+<small id=count></small><div id=results></div><pre id=detail></pre>
+<h3>Local MCP tools</h3><select aria-label="Tool" id=tool></select><pre id=schema></pre></section>
+<section><h2>Provider draft</h2>
+<label>Business<input id=biz value="Sample Workshop"></label>
+<label>Monogram<input id=logo maxlength=3 value=SW></label>
+<label>Accent<input id=color type=color value="#156252"></label>
+<label>Service areas, comma separated<input id=areas value="Freehold, Newark"></label>
+<label>Hours<input id=hours value="Monday – Friday"></label>
+<label>Quote fields, comma separated<input id=fields value="Quantity, Due date"></label>
+<label>Contact preference<select id=channel><option>form</option><option>phone</option><option>email</option></select></label>
+<label>Services, comma separated<input id=services value="Equipment repair, Installation"></label>
+<label><input id=visible type=checkbox> Include first service in preview</label>
+<label><input id=booking type=checkbox> Include sample booking URL</label>
+<button id=preview>Refresh draft</button><p role=status id=message></p>
+<article id=card><small id=mark></small><h2 id=nameplate></h2><p id=summary></p><div id=quote></div></article>
+<details><summary>Agent profile, structured data and sitemap</summary><pre id=exported></pre></details></section></main>
+<script src="studio-data.js"></script><script src="studio.js"></script><script src="studio-ui.js"></script></html>

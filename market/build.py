@@ -52,6 +52,9 @@ def fee(k):
 for k,(title,desc,example,notes,cta,anchor) in pages.items():
     target='../first-cent/index.html#tool-quotes' if k=='quote-comparison' else '../explore/en/index.html#'+anchor
     second='<a class="plain" href="../explore/en/index.html#buyer">Request options →</a>' if k in reports else ''
+    if k=='document_extract':
+        second='<a class="plain" href="studio.html">Inspect the local MCP schema →</a>'
+        notes+=' The public catalog lists a price per request. This demo estimates one document per request. Confirm the billing unit, network, fees and receipt terms before paying.'
     terms=esc(reports[k]['acceptance']) if k in reports else 'No purchase or booking occurs. Check the source and review any missing information before relying on a result.'
     code=json.dumps(dict(name='agentnet.describe',arguments={'offer':k}),indent=2)
     related=['supplier_search','quote-comparison'] if k in ('document_extract','rfq-brief','supplier-shortlist') else ['rfq-brief','supplier-shortlist']
