@@ -11,7 +11,10 @@ PATHS = ('/', '/market/', '/market/document_extract.html', '/market/orders.html'
          '/market/market.css', '/market/locale.js', '/market/orders.js',
          '/market/playground.js', '/explore/catalog.js', '/explore/checker.js',
          '/explore/en/index.html', '/first-cent/', '/sitemap.xml',
-         '/market/operation.html?id=document_extract',
+         # The operation page needs its selector script. The invoice entry
+         # page can lag behind the batch checker even when the tool is current.
+         '/market/operation.html?id=document_extract', '/market/operation.js',
+         '/market/accounts-payable.html',
          '/market/playground.html?offer=document_extract',
          '/agentnet-catalog.json', '/.well-known/agentnet-catalog.json')
 
@@ -61,6 +64,22 @@ def run(public, full):
             assert check(ORIGIN, path, canonical)['status'] == 'PASS'
             for wrong in (path.split('?')[0], path.replace('document_extract', 'supplier_search')):
                 assert check(ORIGIN, path, lambda url: (301, DEST + wrong, ''))['status'] == 'FAIL unexpected destination'
+        # Detect a partial rollout in the default sample, without --full.
+        entry = '/market/accounts-payable.html'
+        selector = '/market/operation.js'
+        assert {entry, selector} <= set(release_paths(False))
+
+        def partial_release(url):
+            if url == DEST + selector:
+                return 404, '', ''
+            if url == DEST + entry:
+                return 200, '', local_get(url)[2].replace('#batch', '#checkout')
+            return canonical(url)
+
+        for host in (ORIGIN, DEST):
+            assert check(host, entry, partial_release)['status'] == 'FAIL content mismatch'
+            assert check(host, selector, partial_release)['status'] == 'FAIL HTTP 404'
+            assert check(host, '/explore/checker.js', partial_release)['status'] == 'PASS'
         full_paths=set(release_paths(True))
         assert set(PATHS)<=full_paths
         assert sum(p.startswith('/market/guide-') for p in full_paths)==20
