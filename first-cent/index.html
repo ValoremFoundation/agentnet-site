@@ -36,10 +36,11 @@ Currency: USD</pre>
 <a href="../explore/en/index.html#check">Open the free checker →</a>
 <p>This demo works on text. It cannot read emailed PDFs or write to a spreadsheet.</p></aside></div></details>
 <section id="play"><small>01 / DEVELOPERS</small><h2>Inspect checkout in one MCP call</h2>
-<p>After initialization, use this read-only request. The browser displays a recorded local response. Nothing is sent to a server.</p>
+<p>After initialization, use this read-only request. Check the sample against a recorded response in your browser. Keep documents, credentials and payment details out of the editor.</p>
 <div class="workspace"><div class="editor"><label for="payload">Tool call · JSON</label>
-<textarea id="payload" spellcheck="false" autocomplete="off">{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"agentnet.checkout","arguments":{"offer":"document_extract"}}}</textarea>
+<textarea id="payload" aria-describedby="verdict" spellcheck="false" autocomplete="off">{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"agentnet.checkout","arguments":{"offer":"document_extract"}}}</textarea>
 <button id="inspect" class="primary">Check request locally</button> <button id="reset">Reset</button>
+<output id="verdict" aria-live="polite"></output>
 <div class="replay"><h3>Run the example locally</h3>
 <p>Save the fixed example in the <a href="https://github.com/ValoremFoundation/agentnet/tree/cb8fe4699392079bb3cb6cdd1e8e0277dc014f75">AgentNet repository root</a>. It includes initialization and the checkout call. Your edits stay here.</p>
 <a download="review.jsonl" href="data:application/octet-stream,%7B%22jsonrpc%22%3A%222.0%22%2C%22id%22%3A1%2C%22method%22%3A%22initialize%22%2C%22params%22%3A%7B%22protocolVersion%22%3A%222025-06-18%22%2C%22capabilities%22%3A%7B%7D%2C%22clientInfo%22%3A%7B%22name%22%3A%22first-cent-review%22%2C%22version%22%3A%221%22%7D%7D%7D%0A%7B%22jsonrpc%22%3A%222.0%22%2C%22method%22%3A%22notifications%2Finitialized%22%7D%0A%7B%22jsonrpc%22%3A%222.0%22%2C%22id%22%3A2%2C%22method%22%3A%22tools%2Fcall%22%2C%22params%22%3A%7B%22name%22%3A%22agentnet.checkout%22%2C%22arguments%22%3A%7B%22offer%22%3A%22document_extract%22%7D%7D%7D%0A">Download MCP example ↓</a>
@@ -48,7 +49,7 @@ Currency: USD</pre>
 <p>Windows PowerShell</p><pre>Get-Content review.jsonl | py -3.12 pilots/server.py</pre>
 <p>Read the reply with ID 2. Its first text block contains the JSON shown here.</p></details></div></div>
 <aside><small>RECORDED RESULT / LOCAL STDIO</small><div class="terms"><div class="row">Proposed per document <b>0.01 USDC</b></div><div class="row">Due now <b>0.00 USDC</b></div></div>
-<p>Review only. No document upload, wallet signature or payment.</p><output id="verdict" aria-live="polite"></output><pre id="snapshot" tabindex="0" aria-label="Recorded checkout result">{
+<p>Review only. No document upload, wallet signature or payment.</p><pre id="snapshot" tabindex="0" aria-label="Recorded checkout result">{
   &quot;id&quot;: &quot;document_extract&quot;,
   &quot;mode&quot;: &quot;review_only&quot;,
   &quot;status&quot;: &quot;Local tests&quot;,
