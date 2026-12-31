@@ -22,7 +22,7 @@ with sync_playwright() as p:
         for n in (1,2,7,34,40):
             selector=f'#answer-{n}-{lang}'
             page.locator(selector+' summary').click()
-            target='check' if n==7 else 'checkout'
+            target='check' if n in (7,34) else 'checkout'
             assert page.get_attribute(selector+' a','href')==f'../explore/{lang}/index.html#{target}'
         page.set_viewport_size({'width':320,'height':900})
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -33,6 +33,16 @@ with sync_playwright() as p:
         assert page.is_disabled('#demo')
         page.goto((root/'index.html').as_uri()+'#answer-34-'+lang)
         page.wait_for_selector(f'#answer-34-{lang}[open]')
+    # Search by the canonical ID and the buyer's word for invoice.
+    for lang,term in [('en','invoice'),('es','factura'),('pt','fatura'),('fr','facture'),
+                      ('de','Rechnung'),('zh-Hans','发票')]:
+        selector='#answer-34'+('' if lang=='en' else '-'+lang)
+        page.fill('#filter',term+' MCP document_extract')
+        assert page.is_visible(selector)
+        assert page.get_attribute(selector+' a','href')==f'../explore/{lang}/index.html#check'
+    page.fill('#filter','remote MCP document_extract')
+    assert page.is_visible('#answer-33')
+    assert 'tools/list' in page.text_content('#answer-33 p')
     page.fill('#filter','0,01 USDC')
     assert page.locator('#translations details:visible').count()==5
     page.fill('#filter','demonstration recu')

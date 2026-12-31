@@ -45,8 +45,10 @@ for i,group in enumerate(groups):
             slug,label=tool_links[5*i+j+1]
             target='#tool-'+slug
         if key == 'answer-31':
-            target = 'https://github.com/ValoremFoundation/agentnet/blob/cb8fe4699392079bb3cb6cdd1e8e0277dc014f75/docs/first-cent.md'
+            target = 'https://github.com/ValoremFoundation/agentnet/blob/8d7386ae30c641ce582e482d7a1ffd846170b4ac/docs/first-cent.md'
             label = 'Open the developer example'
+        if key == 'answer-34':
+            target,label=links[1],'Check a document'
         items.append(f'<details id="{key}"><summary>{escape(q)}</summary><p>{escape(a)}</p><a href="{target}">{escape(label)} →</a></details>')
     guide=['document_extract','accounts-payable','rfq-brief','field-services','procurement','workspace','developers','trust'][i]
     blocks.append(f'<section><h3>{group}</h3>{"".join(items)}<a href="../market/{guide}.html">Related guide · {group} →</a></section>')
@@ -63,7 +65,7 @@ for expected,section in zip(locales,sections,strict=True):
     languages.append(f'<a href="#guide-{lang}" lang="{lang}">{escape(title)}</a>')
     items=[]
     for n,q,a in pairs:
-        path,label=('check',check) if n=='7' else ('checkout',review)
+        path,label=('check',check) if n in ('7','34') else ('checkout',review)
         items.append(f'<details id="answer-{n}-{lang}"><summary>{escape(q)}</summary><p>{escape(a)}</p>'
                      f'<a href="../explore/{lang}/index.html#{path}">{escape(label)} →</a></details>')
     translations.append(f'<section lang="{lang}" id="guide-{lang}"><h3>{escape(title)}</h3>{"".join(items)}</section>')
