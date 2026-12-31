@@ -79,14 +79,44 @@ with sync_playwright() as p:
     page.click('#more')
     page.wait_for_selector('#terms')
     assert page.is_disabled('#demo') and '0.00 USDC' in page.inner_text('#terms')
+    page.goto(start+'#tool-quotes')
+    # Correct the named field in place, without losing the rest of the draft.
+    for slug,idx,bad,fix,label,expected in [
+        ('quotes',3,'-1','25','B · Delivery','25.00 less'),
+        ('invoice',2,'641','20','Discount','Totals match'),
+        ('unit-cost',1,'0','250','Usable units','2.4800'),
+        ('usage',0,'2.5','3','Documents','0.03 USDC proposed · 0.00 due now')]:
+        page.click('#tool-'+slug)
+        field=page.locator('#calc input').nth(idx)
+        field.fill(bad)
+        page.click('#calc button')
+        assert label in page.inner_text('#answer')
+        assert field.get_attribute('aria-describedby')=='answer'
+        assert field.get_attribute('aria-invalid')=='true' and field.evaluate('e=>e===document.activeElement')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        field.fill(fix)
+        assert not page.inner_text('#answer') and not page.locator('#calc [aria-invalid]').count()
+        page.click('#calc button')
+        assert expected in page.inner_text('#answer')
     page.goto(start+'#tool-listing')
     page.set_viewport_size({'width':320,'height':900})
     assert page.is_hidden('#listing')
+    page.click('#calc button')
+    assert page.locator('#calc [aria-invalid=true]').count()==2
+    assert page.locator('#calc input').nth(3).evaluate('e=>e===document.activeElement')
     values=['Rigging preview','Sample area','Per lift','Two days','PRIVATE_TEST_NOTE']
     for i,val in enumerate(values):
         page.locator('#calc input').nth(i).fill(val)
     page.click('#calc button')
     assert '5/5' in page.inner_text('#answer')
+    page.click('#tool-usage')
+    page.click('#tool-listing')
+    assert page.is_hidden('#listing') and not page.input_value('#description')
+    assert 'Draft restored' in page.inner_text('#answer')
+    assert page.locator('#calc input').last.input_value()==values[4]
+    assert values[4] not in page.inner_text('#answer')
+    page.click('#calc button')
+    assert page.is_visible('#listing')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     # Stub the clipboard to exercise user consent and denial without actual OS writes.
     page.evaluate("""Object.defineProperty(navigator,'clipboard',{configurable:true,

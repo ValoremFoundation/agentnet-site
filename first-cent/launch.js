@@ -92,14 +92,20 @@ function reveal(){
 }
 filter();
 window.addEventListener('hashchange',reveal);reveal();
-const cents=v=>{
-  if(!/^\d{1,9}(\.\d{1,2})?$/.test(v)) throw Error();
+class FieldError extends Error {
+  constructor(index,message){
+    super(message);
+    this.index=index;
+  }
+}
+const cents=(v,index=0)=>{
+  if(!/^\d{1,9}(\.\d{1,2})?$/.test(v)) throw new FieldError(index,'Enter an amount from 0 to 999,999,999.99 with up to two decimal places.');
   const [whole,fraction='']=v.split('.');
   return Number(whole)*100+Number(fraction.padEnd(2,'0'));
 };
 const money=n=>(n/100).toFixed(2);
-function units(v){
-  if(!/^\d{1,9}$/.test(v)||Number(v)<1) throw Error();
+function units(v,index=0){
+  if(!/^\d{1,9}$/.test(v)||Number(v)<1) throw new FieldError(index,'Enter a whole number from 1 to 999,999,999.');
   return Number(v);
 }
 const tools=[
@@ -109,10 +115,10 @@ const tools=[
  },'buyer','Explore quote reports'],
  ['Invoice arithmetic','Check subtotal plus tax less discount against the stated total. Include other fees in the subtotal.',['Subtotal','Tax','Discount','Stated total'],['600','40','20','620'],v=>{
    const [a,b,c,d]=v.map(cents),x=a+b-c;
-   if(x<0) throw Error();
+   if(x<0) throw new FieldError(2,'The discount cannot exceed the subtotal plus tax.');
    return 'Expected '+money(x)+' · '+(x===d?'Totals match':'Stated minus expected = '+money(d-x));
  },'check','Check invoice fields'],
- ['Unit cost','Divide the delivered total by the number of usable units. Rounded to four decimals.',['Delivered total','Usable units'],['620','250'],v=>(cents(v[0])/100/units(v[1])).toFixed(4)+' per unit','rfq','Prepare a free RFQ'],
+ ['Unit cost','Divide the delivered total by the number of usable units. Rounded to four decimals.',['Delivered total','Usable units'],['620','250'],v=>(cents(v[0])/100/units(v[1],1)).toFixed(4)+' per unit','rfq','Prepare a free RFQ'],
  ['Usage estimate','Proposed rate of 0.01 USDC per document. Excludes network fees. The free review cannot take payment.',['Documents'],['1'],v=>money(units(v[0]))+' USDC proposed · 0.00 due now','checkout','Review checkout'],
  ['Listing readiness','Replace the example with your service details. Describe rights briefly without pasting private evidence. This checklist does not verify or publish your listing.',['Service','Territory','Pricing unit','Lead time','Evidence or rights note'],['Crane rental','Laredo','Per day','',''],v=>{
    const missing=tools[4][2].filter((_,i)=>!v[i]);
@@ -157,26 +163,56 @@ function selectTool(index){
   });
   const button=document.createElement('button');button.textContent=index===4?'Review listing':'Calculate';form.append(button);
   get('more').href='../explore/en/index.html#'+dest;get('more').textContent=link+' →';
+  const answer=get('answer');
+  function clearFeedback(){
+    answer.textContent='';
+    for(const input of inputs){
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    }
+    clearDraft();
+  }
+  function flag(input){
+    input.setAttribute('aria-invalid','true');
+    input.setAttribute('aria-describedby','answer');
+  }
   form.oninput=()=>{
     drafts.set(index,inputs.map(input=>input.value));
-    get('answer').textContent='';
-    clearDraft();
+    clearFeedback();
   };
-  form.onsubmit=e=>{
-    e.preventDefault();
-    clearDraft();
+  function evaluateTool(interactive){
+    clearFeedback();
     const data=inputs.map(input=>input.value.trim());
     try{
-      get('answer').textContent=calculate(data);
-      if(index===4&&data.every(Boolean)){
+      answer.textContent=calculate(data);
+      if(index===4){
+        const missing=inputs.filter((_,i)=>!data[i]);
+        if(missing.length){
+          if(interactive){
+            missing.forEach(flag);
+            missing[0].focus();
+          }
+          return;
+        }
         const [service,,unit,time]=data;
         description.value=[service,'Pricing unit — '+unit,'Lead time — '+time].join('\n');
         listing.hidden=false;
       }
     }
-    catch{get('answer').textContent='Check inputs. Use nonnegative amounts with up to two decimals and positive whole counts.'}
-  };
-  form.requestSubmit();
+    catch(error){
+      if(!(error instanceof FieldError))throw error;
+      const input=inputs[error.index];
+      answer.textContent='Check inputs. '+labels[error.index]+' — '+error.message;
+      flag(input);
+      if(interactive)input.focus();
+    }
+  }
+  form.onsubmit=e=>{e.preventDefault();evaluateTool(true)};
+  if(index===4&&drafts.has(index)){
+    answer.textContent='Draft restored. Select Review listing to prepare your storefront description.';
+  }else{
+    evaluateTool(false);
+  }
 }
 tools.forEach(([name],i)=>{
  const button=document.createElement('button');button.textContent=name;
