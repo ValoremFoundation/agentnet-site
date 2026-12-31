@@ -1,21 +1,13 @@
 """Public observations only. Job success means the probe ran, never that a payment succeeded."""
 from datetime import datetime, timezone
 from functools import lru_cache
-import json
 import os
 from pathlib import Path
 import sys
-from urllib.request import build_opener
-from check_routes import DEST, ORIGIN, NoRedirect, fetch, public_get
+from check_routes import DEST, ORIGIN, fetch, public_get
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from discovery import first_cent, get
-
-
-def reported(data):
-    return (type(data.get('external_fulfilled')) is int and data['external_fulfilled'] >= 1
-            and type(data.get('verified_revenue_usd_micros')) is int
-            and data['verified_revenue_usd_micros'] >= 10000)
 
 
 def route(response):
@@ -30,14 +22,8 @@ def route(response):
 
 
 def observe():
-    try:
-        with build_opener(NoRedirect).open(
-                'https://raw.githubusercontent.com/ValoremFoundation/agentnet/main/catalog/commerce.json',
-                timeout=8) as response:
-            if reported(json.loads(response.read(65536))):
-                return 'External revenue reported. Probes paused pending first-sale reconciliation.'
-    except (OSError, ValueError, AttributeError):
-        pass  # GitHub data unavailable. Continue with fixed public reads.
+    # Aggregate totals cannot identify a specific purchase. Keep observing
+    # until a reviewed workflow change retires the schedule after reconciliation.
     rows = {(h,p):get((h,p)) for h in ('agentnet','agentic') for p in ('catalog.json','llms.txt')}
     state = first_cent(rows)
     reader = lru_cache(maxsize=12)(public_get)
@@ -54,9 +40,26 @@ def observe():
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['--test']:
-        assert not reported(dict(external_fulfilled=0, verified_revenue_usd_micros=10000))
-        assert not reported(dict(external_fulfilled=True, verified_revenue_usd_micros=10000))
-        assert reported(dict(external_fulfilled=1, verified_revenue_usd_micros=10000))
+        from io import BytesIO
+        from unittest.mock import patch
+
+        # A positive aggregate could be from a different product. Even then,
+        # both hosts must be checked. No outbound requests in this regression.
+        totals = b'{"external_fulfilled":1,"verified_revenue_usd_micros":10000}'
+        page = '<div id="terms">Payment unavailable</div><textarea id="document"></textarea>'
+        with patch('urllib.request.OpenerDirector.open', return_value=BytesIO(totals)) as network, \
+                patch('__main__.get', return_value=(503, '', '', '')) as discovery, \
+                patch('__main__.public_get', return_value=(200, '', page)) as read:
+            result = observe()
+            network.assert_not_called()
+            for host in ('agentnet', 'agentic'):
+                for path in ('catalog.json', 'llms.txt'):
+                    discovery.assert_any_call((host, path))
+            for host in (DEST, ORIGIN):
+                read.assert_any_call(host + '/explore/en/index.html')
+                read.assert_any_call(host + '/market/operation.html?id=document_extract')
+                assert host + ' checkout: preview only' in result
+                assert host + ' product: unexpected page' in result
         assert route('FAIL unexpected destination').startswith('FAIL')
         assert route(('', '<html>home</html>')) == 'unexpected page'
         assert route(('', 'id="terms" id="document" Payment unavailable')) == 'preview only'
