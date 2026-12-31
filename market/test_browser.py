@@ -132,8 +132,20 @@ with sync_playwright() as pw:
     p.fill('#listing textarea','Preserve this')
     p.click('#apply-template')
     assert p.input_value('#listing textarea')=='Preserve this'
-    p.goto((root.parent/'explore/en/index.html').as_uri()+'#batch')
-    assert p.locator('#batch textarea').is_visible()
+    # Follow the buyer's actual entry point rather than jumping straight to the checker.
+    p.goto((root/'accounts-payable.html').as_uri())
+    assert p.get_attribute('.hero .plain','href')=='../first-cent/index.html#tool-invoice'
+    p.click('.hero .action')
+    assert p.url==(root.parent/'explore/en/index.html').as_uri()+'#batch'
+    batch=p.locator('#batch')
+    assert batch.locator('textarea').is_visible()
+    batch.get_by_role('button',name='Load example').click()
+    batch.get_by_role('button',name='Check batch').click()
+    rows=batch.locator('pre').inner_text().splitlines()
+    assert len(rows)==3 and 'Possible duplicate #1' in rows[1]
+    assert 'Possible duplicate' not in rows[0]+rows[2]
+    batch.get_by_role('button',name='Clear',exact=True).click()
+    assert not batch.locator('textarea').input_value() and not batch.locator('pre').text_content()
     p.set_viewport_size({'width':390,'height':844})
     for path in sorted(root.glob('guide-*.html')):
         p.goto(path.as_uri()+'#q-40')
