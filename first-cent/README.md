@@ -66,5 +66,16 @@ operation, operation_id, product_id or offer_id. An empty catalog, an
 unrecognized identifier, multiple candidates or a listing explicitly
 marked unavailable requires review. A listing can coexist with a routing
 error. Read both the listing and errors fields. A zero exit confirms
-discovery only. Verify the price, recipient, network, authorization,
-settlement, delivered result and receipt separately.
+discovery only.
+
+For a listed offer, the first-cent check also compares the catalog price
+with the linked document entry in `llms.txt`. It expects integer
+`price_micros` of 10000, currency `USDC`, billing unit `per_request`,
+price policy `paid` and a single matching link ending in `$0.01 /request`.
+A price mismatch keeps `listing` at `listed` and adds a specific error.
+Check the error list even when the offer is visible. If the text feed
+cannot be read, its price is unknown.
+
+Before a purchase, independently verify the actual challenge, asset,
+recipient, network, fees, expiry and authorization. A listing cannot
+establish settlement, delivery, a retrievable receipt or reconciliation.

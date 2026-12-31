@@ -24,6 +24,26 @@ def get(key):
     except Exception as e:
         return (0, '', type(e).__name__, '')
 
+def check_first_cent_price(offer, summary):
+    """Check the advertised price only. A matching listing cannot authorize payment."""
+    errors = []
+    if (type(offer.get('price_micros')) is not int or offer['price_micros'] != 10000
+            or offer.get('currency') != 'USDC' or offer.get('billing_unit') != 'per_request'
+            or offer.get('price_policy') != 'paid'):
+        errors.append('document_extract expected paid 10000 USDC micros per request in catalog.json')
+
+    # Check the linked offer only. Another offer with the same price cannot satisfy this check.
+    if summary is None:
+        errors.append('document_extract price unknown in llms.txt')
+    else:
+        link = '](/catalog.json#offer-document_extract)'
+        lines = [line for line in summary.splitlines() if link in line]
+        if (len(lines) != 1 or lines[0].count('$') != 1 or lines[0].count('](') != 1
+                or not re.search(r'\s\$0\.01\s*/request\s*$', lines[0].partition(link)[2])):
+            errors.append('document_extract expected one linked $0.01 /request entry in llms.txt')
+    return errors
+
+
 def first_cent(rows):
     """Inspect a listing only. Do not call URLs supplied by the feed."""
     result = check(rows)
@@ -56,6 +76,9 @@ def first_cent(rows):
                 state = 'explicitly_unavailable'
             else:
                 state = 'listed'
+                summary = (rows[('agentnet', 'llms.txt')][2]
+                           if 'agentnet-text' in result['public_counts'] else None)
+                result['errors'].extend(check_first_cent_price(row, summary))
     result['listing'] = state
     if state != 'listed':
         result['errors'].append('document_extract ' + state)
@@ -136,6 +159,8 @@ if __name__ == '__main__':
     print(len(cases) + 1, 'offline cases passed')
 
     # The empty feed is structurally valid but cannot satisfy a launch check.
+    price = dict(price_micros=10000, currency='USDC', billing_unit='per_request', price_policy='paid')
+    entry = '- [Document Extract](/catalog.json#offer-document_extract): Extract fields. $0.01 /request'
     listing_cases = [
         ([], 'empty'),
         ([None], 'invalid_rows'),
@@ -145,13 +170,13 @@ if __name__ == '__main__':
         ([{'id':'document_extract', 'payable':'false'}], 'explicitly_unavailable'),
         ([{'id':'document_extract', 'mode':'review_only'}], 'explicitly_unavailable'),
         ([{'operation_id':'document_extract'}] * 2, 'multiple_matches_review_required'),
-        ([{'id':'document_extract'}], 'listed'),
-        ([{'id':'other'}, {'product_id':'document_extract'}], 'listed'),
+        ([dict(price, id='document_extract')], 'listed'),
+        ([{'id':'other'}, dict(price, product_id='document_extract')], 'listed'),
     ]
     for offers, expected in listing_cases:
         n = len(offers)
         feed = json.dumps(dict(offers=offers, offer_count=n))
-        summary = f"{n} published public offer" + ("" if n == 1 else "s")
+        summary = f"{n} published public offer" + ("" if n == 1 else "s") + "\n" + entry
         fixture = {**x, ('agentnet','catalog.json'):(200,'application/json',feed,''),
                    ('agentnet','llms.txt'):(200,'text/plain',summary,'')}
         outcome = first_cent(fixture)
@@ -159,3 +184,30 @@ if __name__ == '__main__':
         assert bool(outcome['errors']) == (expected != 'listed'), outcome
         assert not outcome['payment_verified'] and not outcome['fulfillment_verified']
     print(len(listing_cases), 'first-cent listing cases passed')
+
+    # A listing remains visible even if its price fails review. Preserve the output schema.
+    def price_case(terms, text):
+        data = json.dumps(dict(offer_count=1, offers=[dict(terms, offer_id='document_extract')]))
+        outcome = first_cent({**x, ('agentnet','catalog.json'):(200,'application/json',data,''),
+                              ('agentnet','llms.txt'):(200,'text/plain','1 published public offer\n'+text,'')})
+        assert outcome['listing'] == 'listed'
+        assert not outcome['payment_verified'] and not outcome['fulfillment_verified']
+        return outcome['errors']
+
+    other = entry.replace('document_extract', 'supplier_search')
+    assert not price_case(price, entry)
+    bad_terms = [{}, dict(price, price_micros=100000), dict(price, price_micros='10000'),
+                 dict(price, price_micros=10000.0), dict(price, price_micros=True),
+                 dict(price, currency='USD'), dict(price, billing_unit='per_page'),
+                 dict(price, price_policy='free')]
+    for terms in bad_terms:
+        errors = price_case(terms, entry)
+        assert len(errors) == 1 and 'catalog.json' in errors[0], errors
+    bad_text = [other, entry.split('$')[0] + other, entry + '\n' + entry,
+                entry.replace('/request', '/page'), entry.replace('0.01', '0.10') + '\n' + other,
+                entry.replace('0.01', '0.011'), entry.replace('$0.01', '$0.02 or $0.01')]
+    for text in bad_text:
+        errors = price_case(price, text)
+        assert len(errors) == 1 and 'llms.txt' in errors[0], errors
+    assert check_first_cent_price(price, None) == ['document_extract price unknown in llms.txt']
+    print(2 + len(bad_terms) + len(bad_text), 'first-cent advertised price cases passed')
