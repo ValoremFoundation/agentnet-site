@@ -1,18 +1,44 @@
 'use strict';
 const get=id=>document.getElementById(id);
-const sample=get('payload').defaultValue;
-const equal=(x,y)=>x===y || (x && y && typeof x==='object' && typeof y==='object' &&
- !Array.isArray(x) && Object.keys(x).length===Object.keys(y).length &&
- Object.keys(y).every(k=>Object.hasOwn(x,k)&&equal(x[k],y[k])));
+const payload=get('payload'),verdict=get('verdict'),snapshot=get('snapshot');
+const sample=payload.defaultValue,expected=JSON.parse(sample);
+const exactKeys=(obj,ref)=>obj!==null && typeof obj==='object' && !Array.isArray(obj) &&
+ Object.keys(obj).length===Object.keys(ref).length && Object.keys(ref).every(k=>Object.hasOwn(obj,k));
+
+// After syntax validation, count object members outside quoted strings.
+// JSON.parse keeps only the last value of a repeated key, even an escaped one.
+const memberCount=text=>text.replace(/"(?:\\.|[^"\\])*"/g,'').split(':').length-1;
+function requestError(text){
+  let call;
+  try{call=JSON.parse(text)}catch{return 'Enter one JSON object. Check the quotes, commas and braces.'}
+  if(!exactKeys(call,expected) || call.jsonrpc!==expected.jsonrpc ||
+     call.id!==expected.id || call.method!==expected.method)
+    return 'Use the sample envelope with jsonrpc "2.0", numeric id 2, method "tools/call" and params only.';
+  if(!exactKeys(call.params,expected.params) || call.params.name!==expected.params.name)
+    return 'In params, use the name "agentnet.checkout" and an arguments object only.';
+  const args=call.params.arguments;
+  if(!exactKeys(args,expected.params.arguments))
+    return 'Include only offer in arguments. Leave out documents, credentials and payment details.';
+  if(args.offer!==expected.params.arguments.offer)
+    return 'Set offer to "document_extract" for this review.';
+  // The complete shape now matches, so extra members can only be duplicates.
+  if(memberCount(text)!==memberCount(sample))
+    return 'Remove duplicate keys. Include each field just once.';
+  return '';
+}
 get('inspect').onclick=()=>{
-  let ok=false;
-  try{ok=equal(JSON.parse(get('payload').value),JSON.parse(sample))}catch{}
-  get('snapshot').hidden=!ok;
-  get('verdict').textContent=ok?'Matches this example. Recorded response below.':'Use the sample request only. No documents, payment arguments or other tools.';
+  const error=requestError(payload.value);
+  snapshot.hidden=Boolean(error);
+  payload.setAttribute('aria-invalid',String(Boolean(error)));
+  verdict.textContent=error||'Matches this example. The recorded response is visible.';
 };
-get('payload').oninput=()=>{get('snapshot').hidden=true;get('verdict').textContent=''};
+payload.oninput=()=>{
+  snapshot.hidden=true;
+  verdict.textContent='';
+  payload.removeAttribute('aria-invalid');
+};
 get('inspect').click();
-get('reset').onclick=()=>{get('payload').value=sample;get('inspect').click()};
+get('reset').onclick=()=>{payload.value=sample;get('inspect').click()};
 const normalize=value=>value.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/(\d),(\d)/g,'$1.$2').trim();
 const terms=get('filter');
 const groups=[...document.querySelectorAll('#translations section, #answers section')];

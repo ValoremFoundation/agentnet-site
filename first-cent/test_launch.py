@@ -112,13 +112,37 @@ with sync_playwright() as p:
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     page.click('#inspect')
     assert json.loads(page.inner_text('#snapshot'))['checkout_enabled'] is False
-    page.fill('#payload','{"pay":true}')
+    sample=page.input_value('#payload')
+    # Formatting and member order do not change the call.
+    reordered=json.dumps(dict(reversed(list(json.loads(sample).items()))),indent=2)
+    page.fill('#payload',reordered)
+    assert page.is_hidden('#snapshot')
     page.click('#inspect')
-    assert not page.is_visible('#snapshot')
+    assert page.is_visible('#snapshot') and page.get_attribute('#payload','aria-invalid')=='false'
+    page.set_viewport_size({'width':320,'height':900})
+    for invalid,hint in [
+        ('{','JSON object'),
+        ('{"pay":true}','tools/call'),
+        (sample.replace('"id":2','"id":"2"'),'numeric id'),
+        (sample.replace('agentnet.checkout','agentnet.purchase'),'agentnet.checkout'),
+        (sample.replace('document_extract','other'),'document_extract'),
+        (sample.replace('"id":2','"id":3,"id":2'),'duplicate keys'),
+        (sample.replace('"offer":',r'"off\u0065r":"other","offer":'),'duplicate keys'),
+        (sample.replace('"offer":','"offer":"other","offer":'),'duplicate keys'),
+        (sample.replace('"offer":','"document":"PRIVATE_TEST_NOTE","offer":'),'only offer'),
+    ]:
+        page.fill('#payload',invalid)
+        assert page.is_hidden('#snapshot') and not page.text_content('#verdict')
+        assert page.get_attribute('#payload','aria-invalid') is None
+        page.click('#inspect')
+        assert page.is_hidden('#snapshot') and page.get_attribute('#payload','aria-invalid')=='true'
+        assert hint in page.inner_text('#verdict') and 'PRIVATE_TEST_NOTE' not in page.inner_text('#verdict')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     with page.expect_download() as download:
         page.click('a[download="review.jsonl"]')
     assert download.value.path().read_bytes()==replay
     page.click('#reset')
+    assert page.input_value('#payload')==sample and page.get_attribute('#payload','aria-invalid')=='false'
     assert page.is_visible('#snapshot')
     page.fill('#filter','invoice')
     assert 0<page.locator('#answers details:visible').count()<40
