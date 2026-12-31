@@ -42,7 +42,7 @@ Currency: USD</pre>
 <button id="inspect" class="primary">Check request locally</button> <button id="reset">Reset</button>
 <output id="verdict" aria-live="polite"></output>
 <div class="replay"><h3>Run the example locally</h3>
-<p>Save the fixed example in the <a href="https://github.com/ValoremFoundation/agentnet/tree/cb8fe4699392079bb3cb6cdd1e8e0277dc014f75">AgentNet repository root</a>. It includes initialization and the checkout call. Your edits stay here.</p>
+<p>Save the fixed example in the <a href="https://github.com/ValoremFoundation/agentnet/tree/8d7386ae30c641ce582e482d7a1ffd846170b4ac">AgentNet repository root</a>. It includes initialization and the checkout call. Your edits stay here.</p>
 <a download="review.jsonl" href="data:application/octet-stream,REPLAY_DATA">Download MCP example ↓</a>
 <details><summary>Show terminal commands</summary>
 <p>macOS or Linux</p><pre>python3 pilots/server.py &lt; review.jsonl</pre>
