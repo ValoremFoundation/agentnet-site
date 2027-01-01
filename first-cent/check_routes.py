@@ -39,8 +39,18 @@ def public_get(url):
             body = response.read(512001)
             if len(body) > 512000:
                 raise OSError('response too large')
-            if urlsplit(url).path.endswith('.js') and response.headers.get_content_type() not in (
-                    'text/javascript', 'application/javascript', 'application/x-javascript'):
+            path = urlsplit(url).path
+            mime = response.headers.get_content_type()
+            allowed = None
+            if path.endswith('.js'):
+                allowed = ('text/javascript', 'application/javascript', 'application/x-javascript')
+            elif path.endswith('.css'):
+                allowed = ('text/css',)
+            elif path.endswith('.json'):
+                allowed = ('application/json',)
+                if path == '/docs/server.json':
+                    allowed += ('application/mcp-server+json',)
+            if allowed is not None and mime not in allowed:
                 return 200, '', ''  # wrong content type cannot match the release
             return response.status, '', body.decode('utf-8')
     except HTTPError as error:
@@ -170,6 +180,33 @@ def local_get(url):
 
 
 def regressions():
+    # Even identical bytes must not pass as JSON or CSS with HTML MIME.
+    from io import BytesIO
+    import sys
+    from email.message import Message
+    from unittest.mock import patch
+
+    class Response(BytesIO):
+        status = 200
+        def __init__(self, body, mime):
+            super().__init__(body)
+            self.headers = Message()
+            self.headers['Content-Type'] = mime
+
+    for path, mimes in (
+            ('/docs/server.json', ('application/json', 'application/mcp-server+json')),
+            ('/docs/operations.json', ('application/json',)),
+            ('/.well-known/ai-catalog.json', ('application/json',)),
+            ('/docs/docs.css', ('text/css',)),
+            ('/docs/docs.js', ('application/javascript', 'text/javascript'))):
+        body = local_get(DEST + path)[2].encode()
+        for mime in (*mimes, 'text/html', 'text/plain'):
+            with patch.object(sys.modules[__name__], 'build_opener') as opener:
+                opener.return_value.open.return_value = Response(body, mime)
+                result = public_get(DEST + path)
+                assert result == (200, '', body.decode() if mime in mimes else ''), (path, mime)
+    print('Static discovery MIME cases passed')
+
     def redirect(url):
         if url.startswith(ORIGIN + '/'):
             return 301, DEST + urlsplit(url).path, ''
