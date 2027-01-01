@@ -38,6 +38,62 @@ def direct_checkout(page, path):
     assert 'AN-0001' not in json.dumps(save(page,'#receipt'))
     page.click('#again')
 
+def acceptance(page, path):
+    """Eight AN-0001 preview cases. Also exercise file selection and stale reads."""
+    page.goto(path.resolve().as_uri()+'#checkout')
+    invoice='Invoice: AN-0001\nIssuer: AgentNet Test Supplier\nDate: 2026-12-30\nTotal: 1250.00\nCurrency: USD'
+    fields=dict(reference='AN-0001',issuer='AgentNet Test Supplier',
+                date='2026-12-30',total='1250.00',currency='USD')
+    prefix=invoice+'\nNote: '
+    chars=prefix.ljust(20000,'a')
+    wide=(prefix+'界'*8384).ljust(16000,'a')
+    assert len(wide.encode())==32768
+    seen=set()
+    for text, expected in [
+        (invoice, fields),
+        (invoice.replace('Total:', 'Subtotal: 1200.00\nTax: 50.00\nTotal:'), fields),
+        (invoice.split('\nTotal')[0], dict(fields,total=None,currency=None)),
+        (invoice+'\nTotal: 1500.00', dict(fields,total=None)),
+        (chars, fields), (chars+'a', None), (wide, fields), (wide+'a', None)
+    ]:
+        page.fill('#document',text)
+        assert page.is_hidden('#delivery') and not page.text_content('#raw pre')
+        assert not page.text_content('#demoId') and page.is_hidden('#download')
+        page.click('#run')
+        if expected is None:
+            assert page.inner_text('#error') and page.is_disabled('#demo')
+            assert page.is_hidden('#download') and page.is_hidden('#delivery')
+            continue
+        page.click('#demo')
+        result=save(page,'#save')
+        assert result['fields']==expected and not result['sample']
+        receipt=save(page,'#receipt')
+        assert receipt==save(page,'#receipt')
+        assert receipt['demo_id']==result['demo_id'] and result['demo_id'] not in seen
+        seen.add(result['demo_id'])
+        assert receipt['paid'] is False and receipt['settled'] is False
+        assert receipt['amount_atomic']=='0' and receipt['payment_reference'] is None
+        assert 'AN-0001' not in json.dumps(receipt) and 'fields' not in receipt
+    def upload(text):
+        page.set_input_files('#file',dict(name='invoice.txt',mimeType='text/plain',buffer=text.encode()))
+    upload(chars)
+    page.wait_for_selector('#download')
+    upload(chars+'a')
+    page.wait_for_function("document.querySelector('#error').textContent.length > 0")
+    assert not page.input_value('#document') and page.is_hidden('#download')
+    # Finish a pending file read only after the buyer has cleared the form.
+    page.evaluate("""() => {
+        const read = File.prototype.arrayBuffer;
+        File.prototype.arrayBuffer = function(){
+            File.prototype.arrayBuffer = read;
+            return new Promise(resolve => { window.finishRead = async () => { resolve(await read.call(this)); }; });
+        };
+    }""")
+    upload(invoice)
+    page.click('#clear')
+    page.evaluate("() => window.finishRead()")
+    assert not page.input_value('#document') and page.is_hidden('#download')
+
 def exercise(page):
     page.click('#review')
     assert page.is_disabled('#demo')
@@ -89,6 +145,7 @@ if __name__=='__main__':
             page.goto(path.resolve().as_uri())
             exercise(page)
             direct_checkout(page,path)
+        acceptance(page,Path(__file__).parent/'en/index.html')
         assert errors==[],errors
         browser.close()
         print('6 locales, 24 layouts, repeat demo, result/receipt, reset and no HTTP passed')

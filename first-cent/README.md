@@ -79,3 +79,31 @@ cannot be read, its price is unknown.
 Before a purchase, independently verify the actual challenge, asset,
 recipient, network, fees, expiry and authorization. A listing cannot
 establish settlement, delivery, a retrievable receipt or reconciliation.
+
+## AN-0001 preview and recovery handoff
+
+The local preview applies the proposed overlap limits from the registry
+acceptance cases before Unicode normalization. A single document must fit
+20,000 Unicode code points and 32,768 UTF-8 bytes. Batch review retains
+its aggregate byte limit and checks each document separately. This does
+not configure production limits. Changing the input clears previous
+demo results and zero-charge receipts. No draft recovery store is created.
+
+Run `node explore/test_market.mjs` and `python explore/test_checkout.py`
+with Playwright Chromium installed for the latter. Use `python first-cent/test_pair.py`
+for offline preview and recovery controls.
+
+Qwen can compare a **local** V10.9 projection of observed synthetic events
+using `python first-cent/check_recovery.py PATH_TO_SANITIZED_JSONL`.
+Use only the fixed aliases from the synthetic protocol. Preserve event order
+and repeated events. Do not fill gaps, substitute fixtures or commit traces.
+Exit 0 means the projection matches, 1 means a mismatch and 2 means an
+input or usage error. The matching digest identifies the supplied bytes only.
+
+Muse should independently check the same runtime revision against the two
+synthetic orders, including persisted state after restart, one settlement per
+order, interrupted delivery, retrieval of the original receipt and ledger
+reconciliation. Record the runtime, site and registry SHAs alongside the
+sanitized findings. A matching trace alone cannot establish provenance,
+durability or buyer authorization. Keep payment unavailable until deployed
+terms and independent evidence agree.

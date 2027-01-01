@@ -44,7 +44,25 @@ for(const lang of ['en','fr','es','pt','de','zh-Hans']){
   assert(result.textContent.split('\n')[1].includes('#1'));
   assert(!result.textContent.includes('INV-'));
   for(const invalid of ['one','x\n---\n','a\n---\n'+'é'.repeat(16384),Array(11).fill('a').join('\n---\n')]){
-    area.value=invalid;check.onclick();assert.equal(result.textContent,run('labels[18]'));
+    area.value=invalid;check.onclick();assert(result.textContent.startsWith(run('labels[18]')));
+  }
+  area.value='Invoice: AN-0001'.padEnd(20001,'x')+'\n---\nIssuer: Other';
+  check.onclick();assert(result.textContent.startsWith(run('labels[18]')));
+  area.value='Issuer: A\n'.padEnd(12000,'x')+'\n---\n'+'Issuer: B\n'.padEnd(12000,'x');
+  check.onclick();assert(result.textContent.includes('#2'));
+  const input=el('#document');
+  el('#score').scrollIntoView=()=>{};
+  function checkInput(value,accepted){
+    input.value=value;input.oninput();el('#run').onclick();
+    assert.equal(el('#demo').disabled,!accepted);
+    assert.equal(el('#download').hidden,!accepted);
+    assert.equal(Boolean(el('#error').textContent),!accepted);
+  }
+  const prefix='Invoice: AN-0001\nNote: ';
+  for(const body of [prefix.padEnd(20000,'a'),(prefix+'界'.repeat(8384)).padEnd(16000,'a'),
+                     prefix.padEnd(19999,'a')+'😀',prefix.padEnd(19999,'a')+'ﬃ']){
+    checkInput(body,true);
+    checkInput(body+'a',false);
   }
   clear.onclick();assert.equal(result.textContent,'');assert.equal(area.value,'');
   console.log(lang,'passed');
