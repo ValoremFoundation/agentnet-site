@@ -1,6 +1,8 @@
 """Offline release checks. Run after build_site.py."""
 import json
 import re
+import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree
@@ -72,3 +74,9 @@ assert ai["entries"][0]["type"] == "application/mcp-server+json"
 assert not json.loads(read("docs/server.json")).get("remotes")
 assert 'href="./docs/"' in read("index.html")
 print("Guide parity and local-only catalog passed")
+
+# The hosted lookup example is independent from the local registry. Test its
+# pinned read-only protocol offline; production checks are opt-in by users.
+assert 'href="remote_guide.py" download' in read("docs/index.html")
+assert 'https://agentnet.advalorem.io/chatgpt/mcp' in read("docs/index.html")
+subprocess.run([sys.executable, "-B", str(root / "docs/test_remote_guide.py")], check=True)
