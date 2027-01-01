@@ -26,7 +26,7 @@ const marketLogic=(()=>{
     ['Provider earnings',['Completed jobs','Gross per job (USD)','Variable cost per job (USD)','Total other fees and refunds (USD)'],['10','29','6','2'],([q,p,c,f])=>{
       const gross=count(q)*number(p),net=gross-count(q)*number(c)-number(f);
       return 'Scenario only\nGross '+dollars(gross)+'\nContribution '+dollars(net)+' before fixed costs and taxes.';
-    },'workspace.html#provider','Build a storefront'],
+    },'workspace.html#provider','Prepare a private listing draft'],
     ['Processing cost comparison',['Monthly documents','Current price per document (USD)','Other monthly cost for proposed workflow (USD)'],['1000','0.04','3'],([q,p,f])=>{
       const n=count(q),old=n*number(p),next=n+number(f);
       return 'Hypothetical 1 USDC = 1 USD\nCurrent '+dollars(old)+'\nProposed '+dollars(next)+' including entered costs\nDifference (current − proposed) '+dollars(old-next)+'. Check output quality and actual fees separately.';
