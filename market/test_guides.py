@@ -36,3 +36,18 @@ for code,guide,faq,planned,local,request,*names in labels:
         target=root/(name or file)
         assert target.is_file() and (not anchor or f'id="{anchor}"' in target.read_text()),(code,path)
 print('PASS 20 review guides, 800 answers, 460 product entries, prices, availability, anchors and noindex')
+
+# Public offer discovery is dynamic; the generated preview must not
+# misrepresent its disabled checkout as a current runtime offer count.
+network=(root/'network.html').read_text(encoding='utf8')
+baseline=json.loads((root/'commerce.json').read_text(encoding='utf8'))
+assert 'This preview build</small><h2>Review only</h2>' in network
+assert 'These are not live offer counts.' in network
+assert 'Public catalog state' not in network and '0 payable' not in network
+assert 'href="https://agentnet.advalorem.io/catalog.json"' in network
+assert 'A listed price is not proof of an executable checkout.' in network
+assert 'href="../first-cent/index.html"' in network
+assert 'Commercial data · '+baseline['as_of'] in network
+assert 'Current conversion, revenue and contribution are unknown' in network
+assert 'confirmed settlement, delivery, receipt and reconciliation' in network
+print('PASS preview availability, current catalog link and dated commercial evidence')
