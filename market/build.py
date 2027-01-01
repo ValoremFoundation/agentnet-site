@@ -140,10 +140,10 @@ def metric(value,money=False):
     if value is None:return 'Unknown'
     if type(value)!=int or (not money and value<0):raise ValueError('Invalid aggregate')
     return f'USD {Decimal(value)/1000000:,.6f}' if money else f'{value:,}'
-page('network','Network activity','Dated public catalog and commercial evidence.',f'''<section><small>Published evidence / Snapshot</small><h1>What can I use?</h1><p>Catalog coverage and verified commerce are tracked separately. This page has no connection to live order telemetry.</p></section>
+page('network','Network activity','Dated public catalog and commercial evidence.',f'''<section><small>Published evidence / Snapshot</small><h1>Network activity</h1><p>Service descriptions, published offers and completed purchases are different measures. This page reports a static preview and a dated commercial baseline, not live order telemetry.</p></section>
 <div class="grid"><article><small>Roadmap operations</small><h2>{len(ops)}</h2><p>{len(families)} families · {len(planned)+len(pages)} priority products</p></article>
-<article><small>Public catalog state</small><h2>0 payable</h2><p>2 local tests · 3 request only · 293 planned</p></article>
-<article><small>Commercial data · {stamp}</small><h2>{metric(commerce['external_fulfilled'])} fulfilled</h2><p>Externally funded purchases in the reported baseline</p><b>{metric(commerce['verified_revenue_usd_micros'],True)}</b><p>Verified revenue in that report. Current revenue and contribution are unknown.</p></article></div>
+<article><small>This preview build</small><h2>Review only</h2><p>2 local tests · 3 request only · 293 planned. These are not live offer counts.</p><a href="https://agentnet.advalorem.io/catalog.json">Check current published offers →</a><p>A listed price is not proof of an executable checkout.</p><a href="../first-cent/index.html">Try the free document review →</a></article>
+<article><small>Commercial data · {stamp}</small><h2>{metric(commerce['external_fulfilled'])} fulfilled</h2><p>Externally funded purchases in the reported baseline</p><b>{metric(commerce['verified_revenue_usd_micros'],True)}</b><p>Verified revenue in that report. Current conversion, revenue and contribution are unknown; this page does not measure visits, previews or purchases.</p></article></div>
 <section><h2>How a purchase counts</h2><p>Only externally funded orders with confirmed settlement, delivery, receipt and reconciliation qualify. Samples, failed orders, self-payments and test networks are excluded. Refunds reduce recognized revenue.</p><a href="https://github.com/ValoremFoundation/agentnet/blob/main/catalog/commerce.json">View the latest source record →</a></section>''')
 locales=records('locales.txt',14)
 draftlangs=records('languages.txt',4)
