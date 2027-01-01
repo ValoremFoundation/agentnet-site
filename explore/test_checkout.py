@@ -65,12 +65,18 @@ def acceptance(page, path):
             assert page.is_hidden('#download') and page.is_hidden('#delivery')
             continue
         page.click('#demo')
-        result=save(page,'#save')
+        # Inspect the rendered JSON for every case. Exercise actual downloads
+        # on the first invoice without triggering a burst of browser downloads.
+        result=json.loads(page.text_content('#raw pre'))
         assert result['fields']==expected and not result['sample']
+        assert page.inner_text('#demoId')==result['demo_id'] and result['demo_id'] not in seen
+        seen.add(result['demo_id'])
+        if text!=invoice:
+            continue
+        assert result==save(page,'#save')
         receipt=save(page,'#receipt')
         assert receipt==save(page,'#receipt')
-        assert receipt['demo_id']==result['demo_id'] and result['demo_id'] not in seen
-        seen.add(result['demo_id'])
+        assert receipt['demo_id']==result['demo_id']
         assert receipt['paid'] is False and receipt['settled'] is False
         assert receipt['amount_atomic']=='0' and receipt['payment_reference'] is None
         assert 'AN-0001' not in json.dumps(receipt) and 'fields' not in receipt
@@ -145,6 +151,11 @@ if __name__=='__main__':
             page.goto(path.resolve().as_uri())
             exercise(page)
             direct_checkout(page,path)
+        page.close()
+        page=browser.new_page()
+        page.set_default_timeout(4000)
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.on('request',lambda r:errors.append(r.url) if r.url.startswith('http') else None)
         acceptance(page,Path(__file__).parent/'en/index.html')
         assert errors==[],errors
         browser.close()
