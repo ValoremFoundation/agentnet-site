@@ -30,14 +30,29 @@ by('copy').onclick=async()=>{
 };
 refresh();
 const sample={operation:'document_extract',asset:'USDC',decimals:6,amount_atomic:'10000'};
+const mock=by('mock'),decision=by('decision');
+// The accepted object is flat and all values are primitives. Count member
+// separators outside JSON strings, including strings with escaped quotes.
+// JSON.parse alone would silently retain the last of any duplicate keys.
+function checkSample(text){
+  if(text.length>500)return 'Reject · sample exceeds 500 characters. No purchase.';
+  let x;
+  try{x=JSON.parse(text)}catch{return 'Reject · enter one valid JSON object. No purchase.'}
+  if(x===null||typeof x!=='object'||Array.isArray(x)||
+     Object.keys(x).length!==4||!Object.keys(sample).every(k=>Object.hasOwn(x,k)&&x[k]===sample[k]))
+    return 'Reject · missing, extra or changed fields. No purchase.';
+  if(text.replace(/"(?:\\.|[^"\\])*"/g,'').split(':').length-1!==4)
+    return 'Reject · duplicate fields. Include each field once. No purchase.';
+  return '';
+}
 by('validate').onclick=()=>{
-  let ok=false;
-  try{
-    const x=JSON.parse(by('mock').value);
-    ok=Object.keys(x).length===4&&Object.keys(sample).every(k=>x[k]===sample[k]);
-  }catch{}
-  by('decision').textContent=ok?'Four fields match. Authorization blocked. No verified production terms.':'Reject · missing, extra or changed fields. No purchase.';
+  const error=checkSample(mock.value);
+  mock.setAttribute('aria-invalid',String(Boolean(error)));
+  decision.textContent=error||'Four fields match. Authorization blocked. No verified production terms.';
 };
-by('mock').oninput=()=>by('decision').textContent='';
-by('restore').onclick=()=>{by('mock').value=JSON.stringify(sample,null,2);by('validate').click()};
+mock.oninput=()=>{
+  decision.textContent='';
+  mock.removeAttribute('aria-invalid');
+};
+by('restore').onclick=()=>{mock.value=JSON.stringify(sample,null,2);by('validate').click()};
 by('restore').click();
