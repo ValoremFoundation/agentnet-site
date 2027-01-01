@@ -18,6 +18,13 @@ PATHS = ('/', '/market/', '/market/document_extract.html', '/market/orders.html'
          '/market/playground.html?offer=document_extract',
          '/agentnet-catalog.json', '/.well-known/agentnet-catalog.json')
 
+# Guide metadata and directory assets are a separate deployable surface.
+# A SPA fallback with status 200 is not a discoverable connector.
+DISCOVERY_PATHS = ('/docs/', '/docs/docs.js', '/docs/docs.css',
+                   '/docs/server.json', '/docs/operations.json',
+                   '/.well-known/ai-catalog.json', '/directories/')
+PATHS += DISCOVERY_PATHS
+
 # Keep the default public comparison small. The full set is opt-in.
 PATHS += ('/market/guide-en.html', '/market/guide-ar.html', '/market/guide.js',
           '/explore/app.js', '/explore/sourcing.js', '/explore/style.css',
@@ -80,6 +87,24 @@ def run(public, full):
             assert check(host, entry, partial_release)['status'] == 'FAIL content mismatch'
             assert check(host, selector, partial_release)['status'] == 'FAIL HTTP 404'
             assert check(host, '/explore/checker.js', partial_release)['status'] == 'PASS'
+        # The public guide can fail independently of a functioning preview.
+        # Test the default sample as well as the full comparison.
+        assert set(DISCOVERY_PATHS) <= set(release_paths(False))
+        def partial_discovery(url):
+            if url == ORIGIN + '/.well-known/ai-catalog.json':
+                return 403, '', ''
+            if url.startswith(DEST) and url[len(DEST):] in DISCOVERY_PATHS:
+                return 200, '', '<html>Generic app shell</html>'
+            return canonical(url)
+
+        for host in (ORIGIN, DEST):
+            for path in DISCOVERY_PATHS:
+                status = check(host, path, partial_discovery)['status']
+                expected = ('UNKNOWN access' if host == ORIGIN
+                            and path == '/.well-known/ai-catalog.json'
+                            else 'FAIL content mismatch')
+                assert status == expected, (host, path, status)
+            assert check(host, '/explore/checker.js', partial_discovery)['status'] == 'PASS'
         full_paths=set(release_paths(True))
         assert set(PATHS)<=full_paths
         assert sum(p.startswith('/market/guide-') for p in full_paths)==20
