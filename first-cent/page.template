@@ -60,9 +60,9 @@ Currency: USD</pre>
 <output id="copyState" aria-live="polite"></output></div>
 <a id="more"></a></article></section>
 <section id="guide"><small>03 / GUIDE</small><h2>40 questions about AgentNet</h2>
-<p>All 40 answers are in English. Five checkout questions are also available in each language below.</p>
+<p>All 40 answers are in English. Six questions about checkout and MCP are also available in each language below.</p>
 <label>Search questions and answers<input id="filter" type="search" maxlength="100" placeholder="Try invoice, factura, crane or MCP"></label>
-<nav id="languages" aria-label="Checkout questions by language"><a href="#guide-en" lang="en">English</a><!-- languages --></nav>
+<nav id="languages" aria-label="Checkout and MCP questions by language"><a href="#guide-en" lang="en">English</a><!-- languages --></nav>
 <output id="matches" aria-live="polite"></output>
 <div id="translations"><!-- translations --></div><h3 id="guide-en">English</h3>
 <div id="answers"><!-- answers --></div></section>
