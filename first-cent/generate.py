@@ -47,6 +47,8 @@ for i,group in enumerate(groups):
         if key == 'answer-31':
             target = 'https://github.com/ValoremFoundation/agentnet/blob/8d7386ae30c641ce582e482d7a1ffd846170b4ac/docs/first-cent.md'
             label = 'Open the developer example'
+        if key == 'answer-33':
+            target,label='../docs/index.html','Read the MCP guide'
         if key == 'answer-34':
             target,label=links[1],'Check a document'
         items.append(f'<details id="{key}"><summary>{escape(q)}</summary><p>{escape(a)}</p><a href="{target}">{escape(label)} →</a></details>')
@@ -55,19 +57,25 @@ for i,group in enumerate(groups):
 template=(root/'page.template').read_text(encoding='utf8')
 languages,translations=[],[]
 locales=['es','pt','fr','de','zh-Hans']
+mcp_labels={'es':'Guía de MCP (en inglés)','pt':'Guia de MCP (em inglês)',
+            'fr':'Guide MCP (en anglais)','de':'MCP-Leitfaden (Englisch)',
+            'zh-Hans':'MCP 指南（英语）'}
 sections=(root/'checkout-languages.txt').read_text(encoding='utf8').strip().split('\n\n')
 for expected,section in zip(locales,sections,strict=True):
     header,*entries=section.splitlines()
     lang,title,check,review=header.split('|')
     pairs=[entry.split('|') for entry in entries]
-    if lang!=expected or [n for n,q,a in pairs]!=['1','2','7','34','40']:
+    if lang!=expected or [n for n,q,a in pairs]!=['1','2','7','33','34','40']:
         raise ValueError('Unexpected checkout translation set')
     languages.append(f'<a href="#guide-{lang}" lang="{lang}">{escape(title)}</a>')
     items=[]
     for n,q,a in pairs:
         path,label=('check',check) if n in ('7','34') else ('checkout',review)
+        target=f'../explore/{lang}/index.html#{path}'
+        if n=='33':
+            target,label='../docs/index.html',mcp_labels[lang]
         items.append(f'<details id="answer-{n}-{lang}"><summary>{escape(q)}</summary><p>{escape(a)}</p>'
-                     f'<a href="../explore/{lang}/index.html#{path}">{escape(label)} →</a></details>')
+                     f'<a href="{target}">{escape(label)} →</a></details>')
     translations.append(f'<section lang="{lang}" id="guide-{lang}"><h3>{escape(title)}</h3>{"".join(items)}</section>')
 example=template.split('<pre id="freight-input">',1)[1].split('</pre>',1)[0]
 template=template.replace('FREIGHT_TEXT',quote(example+'\n',safe=''))
