@@ -10,3 +10,5 @@ const demo={mode:'local_demo',demo_id:'DEMO-0123456789abcdef',operation:'documen
 assert.equal(receipt(demo).id,demo.demo_id);
 for(const [field,v] of Object.entries({paid:true,settled:true,amount_atomic:'10000',payment_reference:'x',mode:'live',created_at:'?',demo_id:[demo.demo_id],operation:'other',asset:'USD',decimals:2}))assert.throws(()=>receipt({...demo,[field]:v}));
 console.log('PASS five tools, invalid inputs, cents and demo receipts');
+
+require('./test-tool-navigation.cjs');
