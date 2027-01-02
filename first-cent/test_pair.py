@@ -3,6 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from check_pair import HERE, read_example, same, verify
+from test_recovery import RecoveryTest  # Run in the existing offline preview job.
 
 
 class PairTest(unittest.TestCase):

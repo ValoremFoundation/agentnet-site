@@ -5,6 +5,15 @@
   const input=el('document');
   const size=value=>new TextEncoder().encode(value).length;
   const limit=32768;
+  // Match the AN-0001 preflight profile before NFKC expansion. Count Unicode
+  // code points, not UTF-16 units. This is not a production order limit.
+  const maxChars=20000;
+  const unit=({en:'characters',es:'caracteres',pt:'caracteres',fr:'caractères',
+    de:'Zeichen','zh-Hans':'字符'})[document.documentElement.lang] || 'characters';
+  const charHint=maxChars+' '+unit;
+  function fits(text){
+    return size(text)<=limit && Array.from(text).length<=maxChars;
+  }
   const keys=['reference','date','issuer','total','currency'];
   const fieldPatterns=[
     /^(?:reference|ref\.?|invoice(?:\s*(?:no\.?|number|#))?|po(?: number)?|purchase order|rfq|quote|referencia|referência|référence|referenz|rechnungsnummer|编号|发票号)$/iu,
@@ -46,7 +55,7 @@
   function batchFlags(text){
     if(size(text)>limit || /[\x00-\x08\x0B\x0C\x0E-\x1F]/.test(text))return null;
     const docs=text.split(/^[ \t]*---[ \t]*\r?$/m);
-    if(docs.length<2 || docs.length>10 || docs.some(d=>!d.trim()))return null;
+    if(docs.length<2 || docs.length>10 || docs.some(d=>!d.trim() || !fits(d)))return null;
     const seen=new Map();
     return docs.map((doc,i)=>{
       const {flags,values}=analyze(doc);
@@ -81,9 +90,9 @@
       '#'+(i+1)+' · '+labels[24]+' '+(5-missing.length)+'/5'+
       (duplicate?' · '+labels[20]+' #'+duplicate:'')+
       (missing.length?' · '+labels[21]+' '+missing.map(k=>words[10+keys.indexOf(k)]).join(', '):'')
-    ).join('\n'):labels[18];
+    ).join('\n'):labels[18]+' · '+charHint;
   };
-  batch.append(element('summary',labels[17]),element('p',labels[18]+' '+labels[16]),
+  batch.append(element('summary',labels[17]),element('p',labels[18]+' · '+charHint+' / '+words[6]+'. '+labels[16]),
     area,sampleBatch,checkBatch,clearBatch,result);
   el('check').append(batch);
   window.addEventListener('pagehide',clearBatch.onclick);
@@ -131,7 +140,10 @@
     sample=isSample;
     el('error').textContent='';
     el('source').textContent=words[sample?23:28];
-    el('size').textContent=(size(input.value)/1024).toFixed(1)+' / 32 KiB';
+    const value=input.value;
+    const bytes=size(value);
+    el('size').textContent=bytes+' / '+limit+' B · '+
+      (bytes>limit?'':Array.from(value).length+' / ')+charHint;
     el('terms').hidden=location.hash!=='#checkout';
     el('review').setAttribute('aria-expanded',String(!el('terms').hidden));
     paint(null);
@@ -139,9 +151,9 @@
   }
   function run(){
     const value=input.value;
-    if(!value.trim() || size(value)>limit || /[\x00-\x08\x0B\x0C\x0E-\x1F]/.test(value)){
+    if(!value.trim() || !fits(value) || /[\x00-\x08\x0B\x0C\x0E-\x1F]/.test(value)){
       invalidate();
-      el('error').textContent=words[22];
+      el('error').textContent=words[22]+' · '+charHint;
       return;
     }
     if(!extraction){
@@ -188,11 +200,13 @@
       if(!/\.txt$/i.test(file.name)||file.size>limit) throw Error();
       const data=await file.arrayBuffer();
       if(id!==revision) return;
-      input.value=new TextDecoder('utf-8',{fatal:true}).decode(data);
+      const decoded=new TextDecoder('utf-8',{fatal:true}).decode(data);
+      if(!fits(decoded)) throw Error();
+      input.value=decoded;
       invalidate();
       run();
     }catch{
-      if(id===revision) el('error').textContent=words[22];
+      if(id===revision) el('error').textContent=words[22]+' · '+charHint;
     }
   };
   function download(data,name){
