@@ -4,18 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AgentNet MCP directories | AdValorem</title>
-<meta name="description" content="Find the official AgentNet connector, installation instructions and independent directory listings.">
+<meta name="description" content="Compare hosted read-only AgentNet service discovery with the local MCP connector, installation instructions and independent directory listings.">
 <meta name="referrer" content="no-referrer">
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:48rem;padding:2rem 5%;font:1.05rem/1.6 system-ui,sans-serif;color:#162b36;background:#f7faf9}a{color:#005e55;text-underline-offset:4px}header,li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}header{font-weight:650}h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.1;letter-spacing:-.04em;margin-top:3rem}h2{margin-top:2rem;font-size:1.3rem}ul{padding:0}li{border-top:1px solid #c6d7d4;padding:1rem 0}li span{font-size:.95rem}img{display:block;max-width:100%}small{display:block;color:#43575b}a:focus-visible{outline:3px solid #c7750a;outline-offset:4px}
+*{box-sizing:border-box}body{margin:auto;max-width:48rem;padding:2rem 5%;font:1.05rem/1.6 system-ui,sans-serif;color:#162b36;background:#f7faf9}a{color:#005e55;text-underline-offset:4px}header,li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}header{font-weight:650}h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.1;letter-spacing:-.04em;margin-top:3rem}h2{margin-top:2rem;font-size:1.3rem}ul{padding:0}li{border-top:1px solid #c6d7d4;padding:1rem 0}li span{font-size:.95rem}img{display:block;max-width:100%}small{display:block;color:#43575b}dd{margin:0 0 .75rem}dt{font-weight:650}code{overflow-wrap:anywhere}a:focus-visible{outline:3px solid #c7750a;outline-offset:4px}
 </style>
 </head>
 <body>
 <header><a href="/">AgentNet</a><span>AdValorem</span></header>
 <main>
 <h1>Find AgentNet MCP</h1>
-<p>Use eight read-only tools to find services, draft a request for quotes or check proposed invoice extraction terms. The free connector runs locally with Python 3.10 or later. It cannot upload invoices, contact suppliers or make payments.</p>
-<p><a href="https://github.com/ValoremFoundation/agentnet-mcp/blob/main/llms-install.md">Install the connector</a> · <a href="https://github.com/ValoremFoundation/agentnet-mcp">Review the source and MIT license</a></p>
+<h2>Hosted service lookup</h2>
+<p>For assistants that support Streamable HTTP, AgentNet Service Guide provides two read-only public catalog tools without authentication. Direct lookup was checked on January 2, 2027; this does not establish directory or ChatGPT publication.</p>
+<dl>
+<dt>MCP endpoint</dt><dd><code>https://agentnet.advalorem.io/chatgpt/mcp</code></dd>
+<dt>Discover</dt><dd><code>agentnet.discover</code> with <code>{"query":"invoice"}</code></dd>
+<dt>Describe</dt><dd><code>agentnet.describe</code> with <code>{"offer":"document_extract"}</code></dd>
+</dl>
+<p>Initialize the client, check <code>tools/list</code> and use only the advertised read-only tools. The invoice result is labeled Local tests, not paid or production-certified. The same guide describes <code>supplier_availability</code> as Planned; a listing does not confirm availability. Do not send documents, credentials or wallet details. The hosted guide does not expose checkout.</p>
+<p><a href="https://github.com/ValoremFoundation/agentnet/blob/d262e80cf1a4f76b5e1fc335dabd552fa44f6b57/connectors/tools.json">Inspect the read-only tool definitions</a> · <a href="https://agentnet.advalorem.io/chatgpt/privacy">Privacy</a> · <a href="https://agentnet.advalorem.io/chatgpt/terms">Terms</a> · <a href="https://agentnet.advalorem.io/chatgpt/support">Support</a></p>
+<h2>Local development connector</h2>
+<p>Use eight local read-only tools to find services, draft a request for quotes or check proposed invoice extraction terms. The free connector runs locally with Python 3.10 or later. It cannot upload invoices, contact suppliers or make payments. Its checkout tool is review-only and is not part of the hosted guide.</p>
+<p><a href="https://github.com/ValoremFoundation/agentnet-mcp/blob/main/llms-install.md">Install the local connector</a> · <a href="https://github.com/ValoremFoundation/agentnet-mcp">Review the source and MIT license</a></p>
+<h2>Try the workflow in your browser</h2>
+<p><a href="../explore/en/index.html#check">Check an invoice privately</a> or <a href="../first-cent/">open the developer playground</a>. These are local previews with zero due today, not live checkout or evidence of a sale.</p>
 <h2>Directory listings</h2>
 <ul>
 <li><a href="https://grok-build.directory/plugins/agentnet-mcp">Grok Build Directory</a><span>Community listing</span></li>
