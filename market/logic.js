@@ -24,8 +24,15 @@ const marketLogic=(()=>{
     },'../explore/en/index.html#rfq','Open RFQ builder'],
     ['Negotiation limit',['Budget (USD)','Quote (USD)','Other fees (USD)'],['4000','3850','225'],v=>compare(...v),'workspace.html#mission','Draft a counteroffer'],
     ['Provider earnings',['Completed jobs','Gross per job (USD)','Variable cost per job (USD)','Total other fees and refunds (USD)'],['10','29','6','2'],([q,p,c,f])=>{
-      const gross=count(q)*number(p),net=gross-count(q)*number(c)-number(f);
-      return 'Scenario only\nGross '+dollars(gross)+'\nContribution '+dollars(net)+' before fixed costs and taxes.';
+      const jobs=count(q),price=number(p),cost=number(c),fees=number(f);
+      const gross=jobs*price,net=gross-jobs*cost-fees;
+      // Round the modeled break-even unit price up to a whole cent.
+      const floor=cost+Math.ceil(fees/jobs);
+      const guidance=net<0?'Below modeled break-even. Review price and costs before drafting terms.':
+        net===0?'No modeled contribution remains for fixed costs or taxes.':
+        'Review fixed costs, taxes and unmodeled charges before choosing listing terms.';
+      return 'Scenario only · not a payout or profit estimate\nGross '+dollars(gross)+'\nContribution '+dollars(net)+
+        ' before fixed costs and taxes.\nBreak-even price per completed job '+dollars(floor)+' (entered costs only).\n'+guidance;
     },'workspace.html#provider','Prepare a private listing draft'],
     ['Processing cost comparison',['Monthly documents','Current price per document (USD)','Other monthly cost for proposed workflow (USD)'],['1000','0.04','3'],([q,p,f])=>{
       const n=count(q),old=n*number(p),next=n+number(f);
