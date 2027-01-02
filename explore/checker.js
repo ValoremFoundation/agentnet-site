@@ -22,7 +22,10 @@
     /^(?:total|grand total|amount due|gesamtbetrag|gesamt|montant total|总额|合计)$/iu,
     /^(?:currency|moneda|moeda|devise|währung|币种)$/iu
   ];
-  const money=/\b(?:USD|EUR|GBP|CAD|AUD|BRL|CNY|JPY|MXN|INR|CHF)\b/gi;
+  const moneyCode='(?:USD|EUR|GBP|CAD|AUD|BRL|CNY|JPY|MXN|INR|CHF)';
+  const money=new RegExp('\\b'+moneyCode+'\\b','gi');
+  const moneyPrefix=new RegExp('^(?:[€$£¥]\\s*|'+moneyCode+'\\s+){0,2}','i');
+  const moneySuffix=new RegExp('(?:\\s*[€$£¥]|\\s+'+moneyCode+'){0,2}$','i');
   const placeholder=/^(?:n\/?a|none|null|unknown|tbd|[-?]+)$/i;
   function dateOK(value){
     const m=/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(value);
@@ -40,13 +43,24 @@
     }
     const single=buckets.map(list=>list.length===1 && !placeholder.test(list[0])?list[0]:'');
     const codes=[...new Set([...buckets[3],...buckets[4]].flatMap(v=>v.toUpperCase().match(money)||[]))];
-    const amount=single[3].replace(money,'').replace(/[€$£¥]/g,'').trim();
+    // A currency marker is a label, not a digit separator. Do not turn
+    // '12$50' into 1250 or imply that € and USD are compatible.
+    const symbols=buckets[3].flatMap(v=>v.match(/[€$£¥]/g)||[]);
+    const compatible={'€':['EUR'],'$':['USD','CAD','AUD','MXN'],'£':['GBP'],'¥':['JPY','CNY']};
+    const codeCount=(single[3].match(money)||[]).length;
+    const symbolCount=(single[3].match(/[€$£¥]/g)||[]).length;
+    const amount=single[3].replace(moneyPrefix,'').replace(moneySuffix,'').trim();
+    // Symbols alone do not identify an ISO currency.
+    const amountMarkersOK=codeCount<=1 && symbolCount<=1;
+    const currencyOK=codes.length===1 &&
+      (!buckets[4].length || single[4].toUpperCase()===codes[0]) &&
+      symbols.every(symbol=>compatible[symbol].includes(codes[0]));
     const flags=[
       /^[\p{L}\d][\p{L}\d./_#-]{0,79}$/u.test(single[0]),
       dateOK(single[1]),
       /\p{L}/u.test(single[2]) && single[2].length<=160 && !/[<>]/.test(single[2]),
-      /^(?:\d{1,15}|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$|^\d{1,15},\d{1,2}$/.test(amount),
-      codes.length===1 && (!buckets[4].length || single[4].toUpperCase()===codes[0])
+      amountMarkersOK && /^(?:\d{1,15}|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$|^\d{1,15},\d{1,2}$/.test(amount),
+      currencyOK
     ];
     single[4]=codes[0];
     return {flags, values:keys.map((key,i)=>flags[i]?single[i]:null)};
