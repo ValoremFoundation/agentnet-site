@@ -56,9 +56,45 @@ with sync_playwright() as pw:
     p.select_option('#offer','document_extract')
     p.select_option('#method','agentnet.checkout')
     assert json.loads(p.inner_text('#rpc'))['params']=={'name':'agentnet.checkout','arguments':{'offer':'document_extract'}}
-    p.fill('#mock','{}')
+    # The payment fields lab is a synthetic comparison, never authorization.
+    sample=p.input_value('#mock')
+    assert 'Authorization blocked' in p.inner_text('#decision')
+    assert '/v1/document-extract' not in p.inner_text('#http')
+    invalid=[
+        '{}','null','[]','"text"','{"operation":"document_extract",}',
+        sample.replace('"10000"','10000'),
+        sample.replace('"10000"','"10001"'),
+        sample.replace('"USDC"','"USD"'),
+        sample.replace('"decimals": 6','"decimals": "6"'),
+        sample.replace('"asset": "USDC"', '"asset": "USDC", "recipient": "unknown"'),
+        sample.replace('"asset": "USDC"', '"asset": "STRK", "asset": "USDC"'),
+        sample.replace('"asset": "USDC"', '"asset": "USDC", "asset": "USDC"'),
+        sample.replace('"asset": "USDC"', r'"\u0061sset": "STRK", "asset": "USDC"'),
+        sample.replace('"amount_atomic": "10000"', '"amount_atomic": "99999", "amount_atomic": "10000"'),
+        sample.replace('"operation": "document_extract"', r'"operation": "unexpected:\\\"quoted", "operation": "document_extract"'),
+    ]
+    # Each duplicate test would pass a last-key-wins JSON comparison.
+    for text in invalid[10:]:
+        assert json.loads(text)==json.loads(sample)
+    for text in invalid:
+        p.fill('#mock',text)
+        assert not p.inner_text('#decision')
+        assert p.get_attribute('#mock','aria-invalid') is None
+        p.click('#validate')
+        assert p.inner_text('#decision').startswith('Reject'),text
+        assert p.get_attribute('#mock','aria-invalid')=='true'
+    # Exercise the guard even if a scripted edit bypasses maxlength.
+    p.eval_on_selector('#mock', '(el, value) => {el.value=value; el.dispatchEvent(new Event("input", {bubbles:true}))}',sample+' '*501)
     p.click('#validate')
-    assert p.inner_text('#decision').startswith('Reject')
+    assert 'exceeds 500 characters' in p.inner_text('#decision')
+    # Escaped spelling of a single key is valid JSON, unlike duplicate aliases.
+    p.fill('#mock',sample.replace('"asset"',r'"\u0061sset"'))
+    p.click('#validate')
+    assert 'Authorization blocked' in p.inner_text('#decision')
+    assert p.get_attribute('#mock','aria-invalid')=='false'
+    p.click('#restore')
+    assert p.input_value('#mock')==sample
+    assert 'Authorization blocked' in p.inner_text('#decision')
     p.goto((root/'orders.html').as_uri())
     for scenario,end,steps in [('ok','Sample delivered',2),('fail','Sample delivered',3),('refund','Refund simulated',4),('unknown','Sample delivered',3),('invalid','Ineligible',0),('decline','Declined',1)]:
         p.select_option('#scenario',scenario)
