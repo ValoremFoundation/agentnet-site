@@ -25,6 +25,8 @@ jobs:
           python first-cent/generate.py
           python build_site.py
           git diff --exit-code
+          node market/test-studio.cjs
+          node market/test-studio-integration.cjs
           node market/test_logic.cjs
           node market/test-order.mjs
           python market/test_guides.py
