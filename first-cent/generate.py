@@ -65,12 +65,12 @@ for expected,section in zip(locales,sections,strict=True):
     header,*entries=section.splitlines()
     lang,title,check,review=header.split('|')
     pairs=[entry.split('|') for entry in entries]
-    if lang!=expected or [n for n,q,a in pairs]!=['1','2','7','33','34','40']:
+    if lang!=expected or [n for n,q,a in pairs]!=['1','2','7','8','33','34','40']:
         raise ValueError('Unexpected checkout translation set')
     languages.append(f'<a href="#guide-{lang}" lang="{lang}">{escape(title)}</a>')
     items=[]
     for n,q,a in pairs:
-        path,label=('check',check) if n in ('7','34') else ('checkout',review)
+        path,label=('check',check) if n in ('7','8','34') else ('checkout',review)
         target=f'../explore/{lang}/index.html#{path}'
         if n=='33':
             target,label='../docs/index.html',mcp_labels[lang]

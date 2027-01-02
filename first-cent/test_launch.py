@@ -11,18 +11,18 @@ with sync_playwright() as p:
     page.on('request',lambda r:errors.append(r.url) if r.url.startswith('http') else None)
     page.goto((root/'index.html').as_uri())
     assert page.locator('#answers details').count()==40
-    assert page.locator('#translations details').count()==30
+    assert page.locator('#translations details').count()==35
     assert page.locator('#answers details:visible').count()==40
     for lang,term in [('es','factura'),('pt','fatura'),('fr','facture'),('de','RECHNUNG'),('zh-Hans','发票')]:
         page.fill('#filter',term)
         assert page.is_visible('#answer-1-'+lang)
         page.click(f'#languages a[lang="{lang}"]')
-        assert page.locator('#translations details:visible').count()==6
+        assert page.locator('#translations details:visible').count()==7
         assert page.locator('#answers details:visible').count()==0
-        for n in (1,2,7,33,34,40):
+        for n in (1,2,7,8,33,34,40):
             selector=f'#answer-{n}-{lang}'
             page.locator(selector+' summary').click()
-            target='check' if n in (7,34) else 'checkout'
+            target='check' if n in (7,8,34) else 'checkout'
             expected='../docs/index.html' if n==33 else f'../explore/{lang}/index.html#{target}'
             assert page.get_attribute(selector+' a','href')==expected
         page.set_viewport_size({'width':320,'height':900})
@@ -55,6 +55,18 @@ with sync_playwright() as p:
         assert page.get_attribute('#answer-33-'+lang+' a','href')=='../docs/index.html'
     page.fill('#filter','0,01 USDC')
     assert page.locator('#translations details:visible').count()==5
+    # Both limits and currency ambiguity are disclosed in all six languages.
+    page.fill('#filter','12$50')
+    assert page.locator('#answers details:visible').count()==1
+    assert page.locator('#translations details:visible').count()==5
+    for lang in ('en','es','pt','fr','de','zh-Hans'):
+        suffix='' if lang=='en' else '-'+lang
+        seven=page.text_content('#answer-7'+suffix+' p')
+        digits=seven.replace(',', '').replace(' ', '').replace('\u00a0', '')
+        assert '20000' in digits and '32768' in digits and 'UTF-8' in seven
+        eight='#answer-8'+suffix
+        assert page.is_visible(eight) and '€1250 USD' in page.text_content(eight+' p')
+        assert page.get_attribute(eight+' a','href')==f'../explore/{lang}/index.html#check'
     page.fill('#filter','demonstration recu')
     assert page.is_visible('#answer-40-fr')
     page.fill('#filter','unmatched-question-1234')
@@ -237,4 +249,4 @@ with sync_playwright() as p:
         assert receipt['paid'] is False and receipt['settled'] is False and receipt['amount_atomic']=='0'
     assert not errors,errors
     browser.close()
-    print('Passed direct links, private storefront export, clipboard fallback, 5 tools × 4 widths, 40 answers, 30 translations, localized checkout and MCP links, invalid inputs, recorded MCP review, one-click checkout, freight broker and missing issuer, zero demo charges and no HTTP')
+    print('Passed direct links, private storefront export, clipboard fallback, 5 tools × 4 widths, 40 answers, 35 translations, localized checkout and MCP links, invalid inputs, recorded MCP review, one-click checkout, freight broker and missing issuer, zero demo charges and no HTTP')
