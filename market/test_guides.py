@@ -51,3 +51,28 @@ assert 'Commercial data · '+baseline['as_of'] in network
 assert 'Current conversion, revenue and contribution are unknown' in network
 assert 'confirmed settlement, delivery, receipt and reconciliation' in network
 print('PASS preview availability, current catalog link and dated commercial evidence')
+
+# Even a positive aggregate is a dated report, not an order or proof of first cent.
+from commerce_view import render_baseline
+assert render_baseline(baseline) in network
+assert escape(baseline['reference']) in network
+assert 'Aggregate totals cannot establish a specific document_extract purchase.' in network
+assert '0 USDC due in this preview' in network
+positive=render_baseline({**baseline,'external_fulfilled':1,'verified_revenue_usd_micros':10000,
+                          'reference':'Synthetic aggregate <not a receipt>'})
+assert '1 fulfilled' in positive and 'USD 0.010000' in positive
+assert 'Synthetic aggregate &lt;not a receipt&gt;' in positive
+assert 'Current conversion, revenue and contribution are unknown' in positive
+assert 'Aggregate totals cannot establish a specific document_extract purchase.' in positive
+unknown=render_baseline({**baseline,'external_fulfilled':None,'verified_revenue_usd_micros':None})
+assert 'Fulfilled count unknown' in unknown and 'Revenue unknown' in unknown
+assert '0 fulfilled' not in unknown and 'USD 0.000000' not in unknown
+# A negative recognized-revenue aggregate may represent refunds; preserve it.
+assert 'USD -0.010000' in render_baseline({**baseline,'verified_revenue_usd_micros':-10000})
+for mismatch in [{'coverage':'live'},{'as_of':'20261229'},{'external_fulfilled':True},
+                 {'external_fulfilled':-1},{'verified_revenue_usd_micros':False},
+                 {'verified_revenue_usd_micros':0.01},{'reference':''}]:
+    try: render_baseline({**baseline,**mismatch})
+    except ValueError: pass
+    else: raise AssertionError(mismatch)
+print('PASS commercial provenance, missing versus zero, positive aggregate and invalid evidence fixtures')

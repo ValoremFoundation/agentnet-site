@@ -133,17 +133,13 @@ for slug,title,desc,dep in [
  ('playground','Agent playground','Inspect read-only MCP requests and sample payment terms.','<script defer src="../explore/catalog.js"></script><script>const publicTerms='+json.dumps(terms)+'</script>')]:
     page(slug,title,desc,(root/(slug+'.template')).read_text(encoding='utf8'),dep+'<script defer src="'+slug+'.js"></script>')
 commerce=json.loads((root/'commerce.json').read_text())
-from datetime import date
-from decimal import Decimal
-stamp=date.fromisoformat(commerce['as_of'])
-def metric(value,money=False):
-    if value is None:return 'Unknown'
-    if type(value)!=int or (not money and value<0):raise ValueError('Invalid aggregate')
-    return f'USD {Decimal(value)/1000000:,.6f}' if money else f'{value:,}'
+# Use the same pure renderer in the build and offline evidence fixtures.
+from runpy import run_path
+render_baseline=run_path(str(root/'commerce_view.py'))['render_baseline']
 page('network','Network activity','Dated public catalog and commercial evidence.',f'''<section><small>Published evidence / Snapshot</small><h1>Network activity</h1><p>Service descriptions, published offers and completed purchases are different measures. This page reports a static preview and a dated commercial baseline, not live order telemetry.</p></section>
 <div class="grid"><article><small>Roadmap operations</small><h2>{len(ops)}</h2><p>{len(families)} families · {len(planned)+len(pages)} priority products</p></article>
-<article><small>This preview build</small><h2>Review only</h2><p>2 local tests · 3 request only · 293 planned. These are not live offer counts.</p><a href="https://agentnet.advalorem.io/catalog.json">Check current published offers →</a><p>A listed price is not proof of an executable checkout.</p><a href="../first-cent/index.html">Try the free document review →</a></article>
-<article><small>Commercial data · {stamp}</small><h2>{metric(commerce['external_fulfilled'])} fulfilled</h2><p>Externally funded purchases in the reported baseline</p><b>{metric(commerce['verified_revenue_usd_micros'],True)}</b><p>Verified revenue in that report. Current conversion, revenue and contribution are unknown; this page does not measure visits, previews or purchases.</p></article></div>
+<article><small>This preview build</small><h2>Review only</h2><p>2 local tests · 3 request only · 293 planned. These are not live offer counts.</p><a href="https://agentnet.advalorem.io/catalog.json">Check current published offers →</a><p>A listed price is not proof of an executable checkout.</p><a href="../first-cent/index.html">Try the free document review →</a><p>Review the proposed 0.01 USDC terms; 0 USDC due in this preview. No authorization or settlement can be initiated here.</p></article>
+{render_baseline(commerce)}</div>
 <section><h2>How a purchase counts</h2><p>Only externally funded orders with confirmed settlement, delivery, receipt and reconciliation qualify. Samples, failed orders, self-payments and test networks are excluded. Refunds reduce recognized revenue.</p><a href="https://github.com/ValoremFoundation/agentnet/blob/main/catalog/commerce.json">View the latest source record →</a></section>''')
 locales=records('locales.txt',14)
 draftlangs=records('languages.txt',4)
