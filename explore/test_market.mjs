@@ -58,6 +58,31 @@ for(const lang of ['en','fr','es','pt','de','zh-Hans']){
     assert.equal(el('#download').hidden,!accepted);
     assert.equal(Boolean(el('#error').textContent),!accepted);
   }
+  // Exercise the actual published acquisition-guide examples, not a separately
+  // maintained copy. This prevents instructions from drifting from the tool.
+  function guideSample(slug,anchor){
+    const html=read('../market/'+slug+'.html');
+    assert(html.includes('href="../explore/en/index.html#'+anchor+'"'));
+    assert(html.includes('Worked example · Sample only'));
+    const sample=html.match(/<small>Worked example · Sample only<\/small><pre>([^<]+)<\/pre>/);
+    assert(sample,slug);
+    return sample[1];
+  }
+  const example=guideSample('invoice-to-json','check');
+  checkInput(example,true);
+  assert(el('#score').textContent.includes('4 / 5'));
+  assert.equal(el('#fields').children[4].children[1].className,'miss');
+  checkInput(example+'\nCurrency: USD',true);
+  assert(el('#score').textContent.includes('5 / 5'));
+  assert(el('#fields').children.every(row=>row.children[1].className==='hit'));
+  area.value=guideSample('duplicate-invoices','batch');check.onclick();
+  const guideReport=result.textContent.split('\n');
+  assert.equal(guideReport.length,3);
+  assert(guideReport.every(line=>line.includes('5/5')));
+  assert(!guideReport[0].includes(run('labels[20]'))&&!guideReport[1].includes(run('labels[20]')));
+  assert(guideReport[2].includes(run('labels[20]')+' #1'));
+  assert(!result.textContent.includes('AN-0001')&&!result.textContent.includes('Example Works'));
+  clear.onclick();
   const prefix='Invoice: AN-0001\nNote: ';
   for(const body of [prefix.padEnd(20000,'a'),(prefix+'界'.repeat(8384)).padEnd(16000,'a'),
                      prefix.padEnd(19999,'a')+'😀',prefix.padEnd(19999,'a')+'ﬃ']){
