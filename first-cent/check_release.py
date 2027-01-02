@@ -25,6 +25,13 @@ DISCOVERY_PATHS = ('/docs/', '/docs/docs.js', '/docs/docs.css',
                    '/.well-known/ai-catalog.json', '/directories/')
 PATHS += DISCOVERY_PATHS
 
+# A healthy landing page does not prove its downstream free tools or the
+# commercial evidence page were deployed. Sample their actual dependencies.
+CONVERSION_PATHS = ('/market/tools.html', '/market/tools.js', '/market/logic.js',
+                    '/market/partners.js', '/market/workspace.js',
+                    '/market/network.html')
+PATHS += CONVERSION_PATHS
+
 # Keep the default public comparison small. The full set is opt-in.
 PATHS += ('/market/guide-en.html', '/market/guide-ar.html', '/market/guide.js',
           '/explore/app.js', '/explore/sourcing.js', '/explore/style.css',
@@ -105,6 +112,30 @@ def run(public, full):
                             else 'FAIL content mismatch')
                 assert status == expected, (host, path, status)
             assert check(host, '/explore/checker.js', partial_discovery)['status'] == 'PASS'
+        # The reviewed calculator and network source can lag independently.
+        # Exercise real release files rather than a fabricated successful response.
+        assert set(CONVERSION_PATHS) <= set(release_paths(False))
+        def partial_conversion(url):
+            if url == DEST + '/market/logic.js':
+                return 200, '', '/* prior calculator release */'
+            if url == DEST + '/market/network.html':
+                return 200, '', '<html>Old network report</html>'
+            if url == DEST + '/market/tools.js':
+                return 404, '', ''
+            if url == DEST + '/market/partners.js':
+                return 503, '', ''
+            return canonical(url)
+
+        for host in (ORIGIN, DEST):
+            for path, status in (
+                    ('/market/logic.js', 'FAIL content mismatch'),
+                    ('/market/network.html', 'FAIL content mismatch'),
+                    ('/market/tools.js', 'FAIL HTTP 404'),
+                    ('/market/partners.js', 'UNKNOWN access'),
+                    ('/market/tools.html', 'PASS'),
+                    ('/market/workspace.js', 'PASS'),
+                    ('/first-cent/', 'PASS')):
+                assert check(host, path, partial_conversion)['status'] == status, (host, path, status)
         full_paths=set(release_paths(True))
         assert set(PATHS)<=full_paths
         assert sum(p.startswith('/market/guide-') for p in full_paths)==20
