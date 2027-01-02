@@ -18,6 +18,20 @@ PATHS = ('/', '/market/', '/market/document_extract.html', '/market/orders.html'
          '/market/playground.html?offer=document_extract',
          '/agentnet-catalog.json', '/.well-known/agentnet-catalog.json')
 
+# Guide metadata and directory assets are a separate deployable surface.
+# A SPA fallback with status 200 is not a discoverable connector.
+DISCOVERY_PATHS = ('/docs/', '/docs/docs.js', '/docs/docs.css',
+                   '/docs/server.json', '/docs/operations.json',
+                   '/.well-known/ai-catalog.json', '/directories/')
+PATHS += DISCOVERY_PATHS
+
+# A healthy landing page does not prove its downstream free tools or the
+# commercial evidence page were deployed. Sample their actual dependencies.
+CONVERSION_PATHS = ('/market/tools.html', '/market/tools.js', '/market/logic.js',
+                    '/market/partners.js', '/market/workspace.js',
+                    '/market/network.html')
+PATHS += CONVERSION_PATHS
+
 # Keep the default public comparison small. The full set is opt-in.
 PATHS += ('/market/guide-en.html', '/market/guide-ar.html', '/market/guide.js',
           '/explore/app.js', '/explore/sourcing.js', '/explore/style.css',
@@ -80,6 +94,48 @@ def run(public, full):
             assert check(host, entry, partial_release)['status'] == 'FAIL content mismatch'
             assert check(host, selector, partial_release)['status'] == 'FAIL HTTP 404'
             assert check(host, '/explore/checker.js', partial_release)['status'] == 'PASS'
+        # The public guide can fail independently of a functioning preview.
+        # Test the default sample as well as the full comparison.
+        assert set(DISCOVERY_PATHS) <= set(release_paths(False))
+        def partial_discovery(url):
+            if url == ORIGIN + '/.well-known/ai-catalog.json':
+                return 403, '', ''
+            if url.startswith(DEST) and url[len(DEST):] in DISCOVERY_PATHS:
+                return 200, '', '<html>Generic app shell</html>'
+            return canonical(url)
+
+        for host in (ORIGIN, DEST):
+            for path in DISCOVERY_PATHS:
+                status = check(host, path, partial_discovery)['status']
+                expected = ('UNKNOWN access' if host == ORIGIN
+                            and path == '/.well-known/ai-catalog.json'
+                            else 'FAIL content mismatch')
+                assert status == expected, (host, path, status)
+            assert check(host, '/explore/checker.js', partial_discovery)['status'] == 'PASS'
+        # The reviewed calculator and network source can lag independently.
+        # Exercise real release files rather than a fabricated successful response.
+        assert set(CONVERSION_PATHS) <= set(release_paths(False))
+        def partial_conversion(url):
+            if url == DEST + '/market/logic.js':
+                return 200, '', '/* prior calculator release */'
+            if url == DEST + '/market/network.html':
+                return 200, '', '<html>Old network report</html>'
+            if url == DEST + '/market/tools.js':
+                return 404, '', ''
+            if url == DEST + '/market/partners.js':
+                return 503, '', ''
+            return canonical(url)
+
+        for host in (ORIGIN, DEST):
+            for path, status in (
+                    ('/market/logic.js', 'FAIL content mismatch'),
+                    ('/market/network.html', 'FAIL content mismatch'),
+                    ('/market/tools.js', 'FAIL HTTP 404'),
+                    ('/market/partners.js', 'UNKNOWN access'),
+                    ('/market/tools.html', 'PASS'),
+                    ('/market/workspace.js', 'PASS'),
+                    ('/first-cent/', 'PASS')):
+                assert check(host, path, partial_conversion)['status'] == status, (host, path, status)
         full_paths=set(release_paths(True))
         assert set(PATHS)<=full_paths
         assert sum(p.startswith('/market/guide-') for p in full_paths)==20
