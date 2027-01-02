@@ -64,6 +64,32 @@ for(const lang of ['en','fr','es','pt','de','zh-Hans']){
     checkInput(body,true);
     checkInput(body+'a',false);
   }
+  // Do not concatenate digits separated by currency markers or infer
+  // a currency from a symbol. The original amount string stays unchanged.
+  for(const [total,currency,amountFound,currencyFound] of [
+    ['1250.00','USD',true,true],['1250.00 USD','',true,true],
+    ['USD $1,250.00','',true,true],['€1250,00','EUR',true,true],
+    ['¥1250','CNY',true,true],['$1250','',true,false],
+    ['12$50','USD',false,true],['12 USD 50','USD',false,true],
+    ['12 USD USD','USD',false,true],['$12$','USD',false,true],
+    ['€1250 USD','',true,false],['£1250','EUR',true,false],
+    ['1250 XYZ','',false,false]
+  ]){
+    const body='Invoice: AN-0001\nIssuer: Example Co.\nDate: 2027-01-02\nTotal: '+total+
+      (currency?'\nCurrency: '+currency:'');
+    checkInput(body,true);
+    const rows=el('#fields').children;
+    assert.equal(rows[3].children[1].className,amountFound?'hit':'miss',lang+' '+total);
+    assert.equal(rows[4].children[1].className,currencyFound?'hit':'miss',lang+' '+total);
+  }
+  const batchBody='Invoice: AN-0001\nIssuer: Example Co.\nDate: 2027-01-02\nCurrency: USD\nTotal: ';
+  area.value=batchBody+'12$50\n---\n'+batchBody+'€1250.00';
+  check.onclick();
+  const lines=result.textContent.split('\n');
+  assert.equal(lines.length,2);
+  assert(lines[0].includes('4/5') && lines[0].includes(JSON.parse(el('#check').dataset.copy)[13]));
+  assert(lines[1].includes('4/5') && lines[1].includes(JSON.parse(el('#check').dataset.copy)[14]));
+  assert(!result.textContent.includes('12$50')&&!result.textContent.includes('€1250.00'));
   clear.onclick();assert.equal(result.textContent,'');assert.equal(area.value,'');
   console.log(lang,'passed');
 }
