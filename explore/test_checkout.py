@@ -39,7 +39,7 @@ def direct_checkout(page, path):
     page.click('#again')
 
 def acceptance(page, path):
-    """Eight AN-0001 preview cases. Also exercise file selection and stale reads."""
+    """AN-0001 preview and currency-marker cases, file selection and stale reads."""
     page.goto(path.resolve().as_uri()+'#checkout')
     invoice='Invoice: AN-0001\nIssuer: AgentNet Test Supplier\nDate: 2026-12-30\nTotal: 1250.00\nCurrency: USD'
     fields=dict(reference='AN-0001',issuer='AgentNet Test Supplier',
@@ -54,6 +54,10 @@ def acceptance(page, path):
         (invoice.replace('Total:', 'Subtotal: 1200.00\nTax: 50.00\nTotal:'), fields),
         (invoice.split('\nTotal')[0], dict(fields,total=None,currency=None)),
         (invoice+'\nTotal: 1500.00', dict(fields,total=None)),
+        (invoice.replace('1250.00','12$50'), dict(fields,total=None)),
+        (invoice.replace('1250.00','12 USD 50'), dict(fields,total=None)),
+        (invoice.replace('1250.00','€1250.00'), dict(fields,total='€1250.00',currency=None)),
+        (invoice.replace('1250.00','USD $1,250.00'), dict(fields,total='USD $1,250.00')),
         (chars, fields), (chars+'a', None), (wide, fields), (wide+'a', None)
     ]:
         page.fill('#document',text)
